@@ -54,7 +54,7 @@ a {
 .topnav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   font-size: 0.95rem;
 }
 
@@ -108,9 +108,7 @@ h1 {
 }
 
 .section-block {
-  margin-bottom: 3rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
 }
 
 .section-num {
@@ -129,6 +127,26 @@ h1 {
   color: var(--muted);
   max-width: 820px;
   margin-bottom: 1.25rem;
+}
+
+.thin-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.phase-block {
+  padding: 0.5rem 0;
+}
+
+.phase-heading {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.phase-heading span {
+  color: var(--accent);
 }
 
 .item-list {
