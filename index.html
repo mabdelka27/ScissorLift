@@ -1,1220 +1,231 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OverheadLift Table | Senior Design Capstone</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            garage: {
-              950: '#070b12',
-              900: '#0b0f17',
-              850: '#101724',
-              800: '#161f30',
-              700: '#233047',
-            },
-            ambermech: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            },
-            steelcyan: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
-            },
-          },
-        },
-      },
-    };
-  </script>
+  <title>Liftable Under-Car Tool Table | Home</title>
   <style>
-    /* Subtle industrial grid pattern for visual depth */
-    .bg-shop-grid {
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --border: #334155;
     }
-
-    /* Custom range slider styling for the lift simulator */
-    input[type="range"].mech-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.5rem;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .nav-menus {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    details.dropdown {
+      position: relative;
+    }
+    details.dropdown > summary {
+      list-style: none;
       cursor: pointer;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
     }
-    input[type="range"].mech-slider::-webkit-slider-runnable-track {
-      height: 10px;
-      border-radius: 9999px;
-      background: #1e293b;
-      border: 1px solid #334155;
+    details.dropdown > summary::-webkit-details-marker { display: none; }
+    details.dropdown[open] > summary,
+    details.dropdown > summary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
-    input[type="range"].mech-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: #f59e0b;
-      border: 3px solid #0b0f17;
-      margin-top: -8px;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+    .dropdown-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.4rem);
+      min-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.4rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      z-index: 100;
     }
-    input[type="range"].mech-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.08);
-      background: #fbbf24;
+    .dropdown-menu a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.92rem;
     }
-    input[type="range"].mech-slider::-moz-range-track {
-      height: 10px;
-      border-radius: 9999px;
-      background: #1e293b;
-      border: 1px solid #334155;
+    .dropdown-menu a:hover {
+      background: var(--surface-2);
+      color: var(--accent);
     }
-    input[type="range"].mech-slider::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background: #f59e0b;
-      border: 3px solid #0b0f17;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+    .hero {
+      padding: 4.5rem 1.5rem 3.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
     }
-
-    /* Smooth modal/drawer entrance */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
     }
-    .animate-panel {
-      animation: fadeSlideUp 0.22s ease-out forwards;
+    h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .subtitle { max-width: 680px; margin: 0 auto 2rem; color: var(--muted); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    main { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card h2 { margin-bottom: 0.5rem; font-size: 1.2rem; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .card a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
   </style>
 </head>
-<body class="bg-garage-900 text-slate-100 font-sans antialiased selection:bg-ambermech-500/30 selection:text-ambermech-400">
+<body>
+  <nav class="navbar" aria-label="Primary Navigation">
+    <a class="brand-link" href="index.html" title="Back to Home">
+      <span class="brand-icon" aria-hidden="true">&#9881;</span>
+      <span>LiftTable Capstone</span>
+    </a>
 
-  <!-- Top Customizable Placeholder Notice Banner -->
-  <div class="bg-garage-850 border-b border-garage-700/80 text-xs sm:text-sm text-slate-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-[11px] font-semibold bg-ambermech-500/15 text-ambermech-400 border border-ambermech-500/30">
-          CAPSTONE TEMPLATE
-        </span>
-        <span>Placeholder engineering data shown—replace specs, photos, and team info with your capstone results before final submission.</span>
-      </div>
-      <button
-        type="button"
-        onclick="openExportModal()"
-        class="font-mono text-xs text-steelcyan-400 hover:text-ambermech-400 underline underline-offset-4 transition-colors"
-      >
-        Export HTML for GitHub →
-      </button>
-    </div>
-  </div>
-
-  <!-- Sticky Top Navigation -->
-  <header class="sticky top-0 z-40 bg-garage-900/90 backdrop-blur-md border-b border-garage-700/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Brand Mark -->
-        <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-9 h-9 rounded-lg bg-ambermech-500/15 border border-ambermech-500/40 flex items-center justify-center text-ambermech-400 group-hover:bg-ambermech-500 group-hover:text-garage-950 transition-colors">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 17h18" />
-              <path d="M6 17l3-8h6l3 8" />
-              <path d="M5 7h14" />
-              <circle cx="7" cy="19.5" r="1.5" />
-              <circle cx="17" cy="19.5" r="1.5" />
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <span class="font-bold tracking-tight text-white block text-sm sm:text-base">DECKLIFT <span class="text-ambermech-400">ME-490</span></span>
-            <span class="font-mono text-[11px] text-slate-400 hidden sm:block">UNDER-CAR TOOL WORKSTATION</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
-          <a href="#concept" class="hover:text-ambermech-400 transition-colors">Concept</a>
-          <a href="#simulator" class="hover:text-ambermech-400 transition-colors">Lift Simulator</a>
-          <a href="#specs" class="hover:text-ambermech-400 transition-colors">Specs</a>
-          <a href="#gallery" class="hover:text-ambermech-400 transition-colors">CAD &amp; Build</a>
-          <a href="#team" class="hover:text-ambermech-400 transition-colors">Team</a>
-        </nav>
-
-        <!-- Action Buttons & Mobile Menu Trigger -->
-        <div class="flex items-center gap-2.5">
-          <button
-            type="button"
-            onclick="openExportModal()"
-            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-ambermech-500 text-garage-950 hover:bg-ambermech-400 transition-all shadow-sm shadow-ambermech-500/20 flex items-center gap-1.5"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6" />
-              <polyline points="8 6 2 12 8 18" />
-            </svg>
-            <span>Export Code</span>
-          </button>
-
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            onclick="toggleMobileMenu()"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            aria-label="Toggle navigation menu"
-            class="md:hidden p-2 rounded-lg bg-garage-800 border border-garage-700 text-slate-200 hover:border-ambermech-500/50 transition-colors"
-          >
-            <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-            <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
+    <div class="nav-menus">
+      <details class="dropdown">
+        <summary>Design</summary>
+        <div class="dropdown-menu">
+          <a href="design/overview.html">Concept &amp; Overhead Use</a>
+          <a href="design/lift-mechanism.html">Lift &amp; Lock Mechanism</a>
+          <a href="design/clearance.html">Under-Car Clearance</a>
         </div>
-      </div>
+      </details>
 
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden py-3 border-t border-garage-700/80 space-y-1">
-        <a href="#concept" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-garage-800 hover:text-ambermech-400">Concept</a>
-        <a href="#simulator" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-garage-800 hover:text-ambermech-400">Lift Simulator</a>
-        <a href="#specs" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-garage-800 hover:text-ambermech-400">Technical Specs</a>
-        <a href="#gallery" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-garage-800 hover:text-ambermech-400">CAD &amp; Build</a>
-        <a href="#team" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-garage-800 hover:text-ambermech-400">Team &amp; Deliverables</a>
-      </div>
+      <details class="dropdown">
+        <summary>Specs &amp; Testing</summary>
+        <div class="dropdown-menu">
+          <a href="specs/dimensions.html">Dimensions &amp; Capacity</a>
+          <a href="specs/safety.html">Safety &amp; Load Testing</a>
+          <a href="specs/bom.html">Bill of Materials</a>
+        </div>
+      </details>
+
+      <details class="dropdown">
+        <summary>Team &amp; Files</summary>
+        <div class="dropdown-menu">
+          <a href="team/members.html">Team Members</a>
+          <a href="team/deliverables.html">CAD, Poster &amp; Report</a>
+        </div>
+      </details>
     </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">Senior Design Capstone</div>
+    <h1>Adjustable Under-Vehicle Tool Table</h1>
+    <p class="subtitle">
+      A standalone overview for our height-adjustable overhead tool table. Use the top menus
+      to open dedicated pages for design details, test specs, and team deliverables.
+    </p>
+    <a href="design/overview.html" class="btn">Open Design Overview</a>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-shop-grid border-b border-garage-700/80 pt-14 pb-16 sm:pt-20 sm:pb-24">
-      <div class="absolute -top-24 right-0 w-96 h-96 bg-steelcyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-ambermech-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left Column: Value Proposition & CTAs -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-garage-800 border border-garage-700 text-xs font-mono text-steelcyan-400">
-              <span class="w-2 h-2 rounded-full bg-ambermech-400 animate-pulse"></span>
-              SENIOR DESIGN CAPSTONE &bull; MECHANICAL &amp; ERGONOMIC SYSTEM
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-              Liftable Under-Car <span class="text-ambermech-400">Overhead Tool Table</span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              A low-clearance rolling workstation engineered to glide beneath a raised vehicle and elevate wrenches, sockets, fasteners, and task lighting overhead—acting as a practical <span class="text-white font-semibold">makeshift tool ceiling</span> while you work underneath.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-3.5 pt-1">
-              <a
-                href="#simulator"
-                class="px-5 py-3 rounded-xl bg-ambermech-500 hover:bg-ambermech-400 text-garage-950 font-bold text-sm sm:text-base transition-all shadow-lg shadow-ambermech-500/20"
-              >
-                Launch Lift Simulator
-              </a>
-              <a
-                href="#specs"
-                class="px-5 py-3 rounded-xl bg-garage-800 hover:bg-garage-700 text-white border border-garage-700 font-semibold text-sm sm:text-base transition-colors"
-              >
-                View Engineering Specs
-              </a>
-            </div>
-
-            <p class="text-xs text-slate-400 font-mono">
-              * Edit [CUSTOMIZE] tags across this file to insert your team's real test numbers, CAD links, and capstone deliverables.
-            </p>
-          </div>
-
-          <!-- Right Column: Quick Telemetry / Key Capstone Metrics Card -->
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-garage-850/95 border border-garage-700 p-6 shadow-2xl">
-              <div class="flex items-center justify-between pb-4 mb-5 border-b border-garage-700/80">
-                <div>
-                  <span class="font-mono text-xs uppercase tracking-wider text-ambermech-400">Prototype Target Metrics</span>
-                  <h2 class="text-lg font-bold text-white mt-0.5">System Snapshot</h2>
-                </div>
-                <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-steelcyan-400/10 text-steelcyan-400 border border-steelcyan-400/30">
-                  REV 2.1 [SAMPLE]
-                </span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-4">
-                <div class="p-4 rounded-xl bg-garage-900/90 border border-garage-700/70">
-                  <div class="font-mono text-xs text-slate-400">COLLAPSED ROLL HEIGHT</div>
-                  <div class="text-2xl font-extrabold text-white mt-1 font-mono">5.5 <span class="text-sm font-normal text-slate-400">in</span></div>
-                  <div class="text-xs text-steelcyan-400 mt-1">Slides under low sills</div>
-                </div>
-
-                <div class="p-4 rounded-xl bg-garage-900/90 border border-garage-700/70">
-                  <div class="font-mono text-xs text-slate-400">MAX LIFT ELEVATION</div>
-                  <div class="text-2xl font-extrabold text-ambermech-400 mt-1 font-mono">22.0 <span class="text-sm font-normal text-slate-400">in</span></div>
-                  <div class="text-xs text-slate-400 mt-1">Overhead chest/head zone</div>
-                </div>
-
-                <div class="p-4 rounded-xl bg-garage-900/90 border border-garage-700/70">
-                  <div class="font-mono text-xs text-slate-400">DECK PAYLOAD RATING</div>
-                  <div class="text-2xl font-extrabold text-white mt-1 font-mono">65 <span class="text-sm font-normal text-slate-400">lbs</span></div>
-                  <div class="text-xs text-slate-400 mt-1">Tools + magnetic trays + light</div>
-                </div>
-
-                <div class="p-4 rounded-xl bg-garage-900/90 border border-garage-700/70">
-                  <div class="font-mono text-xs text-slate-400">LOCKING MECHANISM</div>
-                  <div class="text-lg font-bold text-emerald-400 mt-1.5 font-mono">DUAL-PAWL</div>
-                  <div class="text-xs text-slate-400 mt-1">Mechanical fail-safe stops</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Problem & Overhead Concept Section -->
-    <section id="concept" class="py-16 sm:py-24 border-b border-garage-700/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
-          <span class="font-mono text-xs uppercase tracking-widest text-ambermech-400">01 / Problem &amp; Concept</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-            Stop Crawling Out Just to Grab the Right Tool
-          </h2>
-          <p class="text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
-            Under-vehicle maintenance—like exhaust work, suspension swaps, transmission service, or oil changes—often forces mechanics to repeatedly slide out from beneath the car just to reach sockets, torque wrenches, or a drop light. Putting tools on the garage floor wastes space and risks rolling parts under tires or creepers.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="rounded-2xl bg-garage-850 border border-garage-700 p-6 hover:border-ambermech-500/40 transition-colors">
-            <div class="w-11 h-11 rounded-xl bg-ambermech-500/15 border border-ambermech-500/30 flex items-center justify-center text-ambermech-400 mb-4 font-mono font-bold">
-              01
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Low-Profile Entry</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              With its scissor/linkage lift collapsed, the table rolls smoothly under vehicles supported on jack stands or ramps without snagging pinch welds or exhaust routing.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-garage-850 border border-garage-700 p-6 hover:border-steelcyan-400/40 transition-colors">
-            <div class="w-11 h-11 rounded-xl bg-steelcyan-400/15 border border-steelcyan-400/30 flex items-center justify-center text-steelcyan-400 mb-4 font-mono font-bold">
-              02
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Makeshift Tool Ceiling</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              Once positioned beneath the chassis, the top deck raises to a comfortable overhead reach—keeping organized tools, hardware bins, and lighting suspended right above your workspace.
-            </p>
-          </div>
-
-          <div class="rounded-2xl bg-garage-850 border border-garage-700 p-6 hover:border-ambermech-500/40 transition-colors">
-            <div class="w-11 h-11 rounded-xl bg-ambermech-500/15 border border-ambermech-500/30 flex items-center justify-center text-ambermech-400 mb-4 font-mono font-bold">
-              03
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Positive Mechanical Lock</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              Designed around redundant mechanical lock positions and wheel brakes so the elevated deck stays stable and predictable while you work directly below it.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Lift & Clearance Simulator -->
-    <section id="simulator" class="py-16 sm:py-24 bg-garage-850/50 border-b border-garage-700/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-steelcyan-400">02 / Interactive Design Simulator</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-              Lift Height, Underbody Clearance &amp; Load Visualizer
-            </h2>
-          </div>
-          <p class="text-sm text-slate-400 max-w-md">
-            Test how deck elevation, under-car clearance, tool load, and safety lock state interact in our conceptual capstone model.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left Controls Panel -->
-          <div class="lg:col-span-5 rounded-2xl bg-garage-850 border border-garage-700 p-6 space-y-6">
-            <!-- Height Slider -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label for="deck-height-slider" class="text-sm font-semibold text-white">
-                  Overhead Deck Height
-                </label>
-                <span id="deck-height-readout" class="font-mono text-sm font-bold text-ambermech-400">
-                  16.0 in
-                </span>
-              </div>
-              <input
-                id="deck-height-slider"
-                type="range"
-                min="5.5"
-                max="22.0"
-                step="0.5"
-                value="16.0"
-                oninput="updateSimulator()"
-                class="w-full mech-slider"
-              />
-              <div class="flex justify-between font-mono text-[11px] text-slate-400 mt-1.5">
-                <span>5.5" Roll</span>
-                <span>14.0" Mid</span>
-                <span>22.0" Max</span>
-              </div>
-            </div>
-
-            <!-- Vehicle Chassis Clearance Slider -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label for="chassis-clearance-slider" class="text-sm font-semibold text-white">
-                  Vehicle Underbody Clearance
-                </label>
-                <span id="chassis-clearance-readout" class="font-mono text-sm font-bold text-steelcyan-400">
-                  24.0 in
-                </span>
-              </div>
-              <input
-                id="chassis-clearance-slider"
-                type="range"
-                min="12.0"
-                max="34.0"
-                step="0.5"
-                value="24.0"
-                oninput="updateSimulator()"
-                class="w-full mech-slider"
-              />
-              <div class="flex justify-between font-mono text-[11px] text-slate-400 mt-1.5">
-                <span>12.0" Low</span>
-                <span>23.0" Sedan/Jack</span>
-                <span>34.0" Truck/Lift</span>
-              </div>
-            </div>
-
-            <!-- Tool Deck Payload Slider -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label for="tool-load-slider" class="text-sm font-semibold text-white">
-                  Tool Deck Payload
-                </label>
-                <span id="tool-load-readout" class="font-mono text-sm font-bold text-white">
-                  35 lbs
-                </span>
-              </div>
-              <input
-                id="tool-load-slider"
-                type="range"
-                min="0"
-                max="80"
-                step="5"
-                value="35"
-                oninput="updateSimulator()"
-                class="w-full mech-slider"
-              />
-              <div class="flex justify-between font-mono text-[11px] text-slate-400 mt-1.5">
-                <span>0 lbs</span>
-                <span>65 lbs Rated</span>
-                <span>80 lbs Overload</span>
-              </div>
-            </div>
-
-            <!-- Safety Lock Toggle -->
-            <div class="pt-2 border-t border-garage-700/80 flex items-center justify-between gap-4">
-              <div>
-                <div class="text-sm font-semibold text-white">Mechanical Safety Lock</div>
-                <div id="lock-subtext" class="text-xs text-emerald-400 font-mono mt-0.5">ENGAGED &bull; PAWLS SEATED</div>
-              </div>
-              <button
-                id="safety-lock-btn"
-                type="button"
-                onclick="toggleSafetyLock()"
-                aria-pressed="true"
-                class="px-4 py-2 rounded-xl font-mono text-xs font-bold border transition-all bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25"
-              >
-                LOCKED: ON
-              </button>
-            </div>
-
-            <!-- Quick Preset Buttons -->
-            <div class="pt-2 border-t border-garage-700/80">
-              <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-2.5">Quick Presets</div>
-              <div class="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onclick="applyPreset('slide')"
-                  class="px-2.5 py-2 rounded-lg bg-garage-900 hover:bg-garage-700 border border-garage-700 text-xs font-medium text-slate-200 transition-colors"
-                >
-                  Slide Under
-                </button>
-                <button
-                  type="button"
-                  onclick="applyPreset('overhead')"
-                  class="px-2.5 py-2 rounded-lg bg-garage-900 hover:bg-garage-700 border border-garage-700 text-xs font-medium text-slate-200 transition-colors"
-                >
-                  Overhead Reach
-                </button>
-                <button
-                  type="button"
-                  onclick="applyPreset('overload')"
-                  class="px-2.5 py-2 rounded-lg bg-garage-900 hover:bg-garage-700 border border-garage-700 text-xs font-medium text-ambermech-400 transition-colors"
-                >
-                  Test Limit
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Visual Side-Elevation Diagram & Live Status Readout -->
-          <div class="lg:col-span-7 rounded-2xl bg-garage-850 border border-garage-700 p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Side-Profile Clearance Diagram</span>
-              <span id="sim-status-badge" class="px-3 py-1 rounded-full font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                NOMINAL CLEARANCE &amp; SAFE
-              </span>
-            </div>
-
-            <!-- Interactive SVG Cross-Section -->
-            <div class="rounded-xl bg-garage-950 border border-garage-700/90 p-3 sm:p-4 overflow-hidden">
-              <svg id="clearance-svg" viewBox="0 0 640 290" class="w-full h-auto select-none" role="img" aria-label="Interactive diagram showing vehicle underbody clearance, liftable tool table height, and mechanic working below">
-                <!-- Background reference lines -->
-                <line x1="20" y1="250" x2="620" y2="250" stroke="#334155" stroke-width="3" />
-                <text x="24" y="268" fill="#64748b" font-size="11" font-family="JetBrains Mono, monospace">GARAGE FLOOR (0.0 in)</text>
-
-                <!-- Vertical height scale markers on left -->
-                <line x1="70" y1="35" x2="70" y2="250" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="4 4" />
-                <text x="24" y="42" fill="#64748b" font-size="10" font-family="JetBrains Mono, monospace">34"</text>
-                <text x="24" y="145" fill="#64748b" font-size="10" font-family="JetBrains Mono, monospace">17"</text>
-
-                <!-- Overhead Vehicle Underbody Line (moves vertically with chassis clearance) -->
-                <g id="svg-chassis-group" transform="translate(0, 88)">
-                  <rect x="115" y="-12" width="470" height="12" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
-                  <!-- Suspension / frame blocks -->
-                  <rect x="165" y="0" width="38" height="10" rx="2" fill="#334155" />
-                  <rect x="495" y="0" width="38" height="10" rx="2" fill="#334155" />
-                  <text id="svg-chassis-label" x="350" y="-18" text-anchor="middle" fill="#38bdf8" font-size="11" font-family="JetBrains Mono, monospace">
-                    VEHICLE UNDERBODY: 24.0 in
-                  </text>
-                </g>
-
-                <!-- Mechanic silhouette working below the table -->
-                <g id="svg-mechanic" transform="translate(245, 250)">
-                  <!-- Legs / creeper pad -->
-                  <rect x="-42" y="-12" width="84" height="8" rx="4" fill="#1e293b" stroke="#475569" />
-                  <circle cx="-26" cy="-2" r="3" fill="#94a3b8" />
-                  <circle cx="26" cy="-2" r="3" fill="#94a3b8" />
-                  <!-- Torso & head looking upward -->
-                  <rect x="-12" y="-36" width="24" height="24" rx="5" fill="#334155" stroke="#64748b" />
-                  <circle cx="14" cy="-43" r="8" fill="#cbd5e1" />
-                  <!-- Upward gaze line -->
-                  <line x1="22" y1="-45" x2="58" y2="-75" stroke="#38bdf8" stroke-width="1" stroke-dasharray="2 3" opacity="0.7" />
-                </g>
-
-                <!-- Liftable Tool Table Assembly (moves vertically with deck height) -->
-                <g id="svg-table-group" transform="translate(0, 148)">
-                  <!-- Scissor/support struts from base to deck -->
-                  <line id="svg-strut-a" x1="330" y1="102" x2="455" y2="0" stroke="#64748b" stroke-width="4" stroke-linecap="round" />
-                  <line id="svg-strut-b" x1="455" y1="102" x2="330" y2="0" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-
-                  <!-- Lock indicator pin on strut -->
-                  <circle id="svg-lock-indicator" cx="392" cy="51" r="6" fill="#10b981" stroke="#070b12" stroke-width="2" />
-
-                  <!-- Overhead Tool Deck Platform -->
-                  <rect id="svg-deck-bar" x="295" y="-10" width="195" height="10" rx="3" fill="#f59e0b" />
-                  <!-- Tool items sitting on top of the deck -->
-                  <rect x="312" y="-18" width="28" height="8" rx="2" fill="#fbbf24" opacity="0.9" />
-                  <rect x="348" y="-16" width="44" height="6" rx="2" fill="#38bdf8" opacity="0.85" />
-                  <circle cx="412" cy="-14" r="4" fill="#e2e8f0" />
-                  <rect x="426" y="-20" width="34" height="10" rx="2" fill="#f59e0b" opacity="0.8" />
-
-                  <text id="svg-deck-label" x="392" y="20" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace">
-                    DECK: 16.0 in
-                  </text>
-                </g>
-
-                <!-- Rolling Base Frame on Garage Floor -->
-                <g transform="translate(0, 250)">
-                  <rect x="290" y="-14" width="205" height="8" rx="3" fill="#475569" />
-                  <circle cx="312" cy="-4" r="4" fill="#f59e0b" />
-                  <circle cx="472" cy="-4" r="4" fill="#f59e0b" />
-                </g>
-              </svg>
-            </div>
-
-            <!-- Live Engineering Feedback Box -->
-            <div id="sim-feedback-box" class="rounded-xl bg-garage-900 border border-garage-700 p-4">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3 font-mono text-xs">
-                <div>
-                  <span class="text-slate-400 block">GAP TO UNDERBODY</span>
-                  <span id="gap-readout" class="text-base font-bold text-white">8.0 in</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block">PAYLOAD UTILIZATION</span>
-                  <span id="load-pct-readout" class="text-base font-bold text-steelcyan-400">54% (35 / 65 lbs)</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block">LOCK STATUS</span>
-                  <span id="lock-status-readout" class="text-base font-bold text-emerald-400">LOCKED</span>
-                </div>
-              </div>
-              <p id="sim-feedback-text" class="text-sm text-slate-300 leading-relaxed">
-                Deck is positioned overhead with 8.0 in of clearance below the vehicle chassis and mechanical locks engaged.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Engineering Highlights & Technical Specifications Table -->
-    <section id="specs" class="py-16 sm:py-24 border-b border-garage-700/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
-          <span class="font-mono text-xs uppercase tracking-widest text-ambermech-400">03 / Architecture &amp; Specifications</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-            Engineering Highlights &amp; Baseline Specs
-          </h2>
-          <p class="text-slate-300 mt-3 text-base">
-            Replace the bracketed <span class="font-mono text-xs text-ambermech-400">[CUSTOMIZE]</span> figures below with your final CAD mass properties, FEA results, and physical prototype measurements.
-          </p>
-        </div>
-
-        <!-- 4 Engineering Highlight Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-          <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-            <div class="font-mono text-xs text-steelcyan-400 mb-1.5">SUBSYSTEM A</div>
-            <h3 class="font-bold text-white text-lg mb-2">Low-Profile Chassis</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Thin welded steel perimeter base with low-profile caster wheels to slip under jacked vehicles cleanly.
-            </p>
-          </div>
-
-          <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-            <div class="font-mono text-xs text-ambermech-400 mb-1.5">SUBSYSTEM B</div>
-            <h3 class="font-bold text-white text-lg mb-2">Scissor / Lead-Screw Lift</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Smooth vertical elevation from floor-level entry to overhead reach without tipping or lateral sway.
-            </p>
-          </div>
-
-          <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-            <div class="font-mono text-xs text-steelcyan-400 mb-1.5">SUBSYSTEM C</div>
-            <h3 class="font-bold text-white text-lg mb-2">Fail-Safe Indexing</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Indexed stop positions prevent accidental drop during tool loading or unexpected vibration.
-            </p>
-          </div>
-
-          <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-            <div class="font-mono text-xs text-ambermech-400 mb-1.5">SUBSYSTEM D</div>
-            <h3 class="font-bold text-white text-lg mb-2">Tool Deck &amp; Lighting</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Lip-rimmed tray with non-slip mat, magnetic fastener zones, and mount point for a rechargeable work light.
-            </p>
-          </div>
-        </div>
-
-        <!-- Technical Specifications Table -->
-        <div class="rounded-2xl bg-garage-850 border border-garage-700 overflow-hidden">
-          <div class="px-6 py-4 bg-garage-900/80 border-b border-garage-700 flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-white">Technical Specification Sheet</h3>
-            <span class="font-mono text-xs text-slate-400">UNITS: IMPERIAL [CUSTOMIZE]</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-garage-700 bg-garage-900/40 font-mono text-xs uppercase text-slate-400">
-                  <th class="py-3.5 px-6">Parameter</th>
-                  <th class="py-3.5 px-6">Target / Design Value</th>
-                  <th class="py-3.5 px-6">Verification Method</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-garage-700/70 text-slate-200">
-                <tr class="hover:bg-garage-900/40">
-                  <td class="py-3.5 px-6 font-medium text-white">Collapsed Height</td>
-                  <td class="py-3.5 px-6 font-mono text-ambermech-400">5.5 in [CUSTOMIZE]</td>
-                  <td class="py-3.5 px-6 text-slate-300">Physical caliper/tape measurement at lowest stop</td>
-                </tr>
-                <tr class="hover:bg-garage-900/40">
-                  <td class="py-3.5 px-6 font-medium text-white">Maximum Lift Height</td>
-                  <td class="py-3.5 px-6 font-mono text-ambermech-400">22.0 in [CUSTOMIZE]</td>
-                  <td class="py-3.5 px-6 text-slate-300">Full extension stroke test on prototype frame</td>
-                </tr>
-                <tr class="hover:bg-garage-900/40">
-                  <td class="py-3.5 px-6 font-medium text-white">Safe Working Load (SWL)</td>
-                  <td class="py-3.5 px-6 font-mono text-steelcyan-400">65 lbs (Safety Factor &ge; 2.0) [CUSTOMIZE]</td>
-                  <td class="py-3.5 px-6 text-slate-300">Static load test + CAD structural / FEA stress check</td>
-                </tr>
-                <tr class="hover:bg-garage-900/40">
-                  <td class="py-3.5 px-6 font-medium text-white">Deck Footprint</td>
-                  <td class="py-3.5 px-6 font-mono text-slate-200">24 in &times; 18 in [CUSTOMIZE]</td>
-                  <td class="py-3.5 px-6 text-slate-300">CAD assembly &amp; underbody clearance envelope check</td>
-                </tr>
-                <tr class="hover:bg-garage-900/40">
-                  <td class="py-3.5 px-6 font-medium text-white">Primary Frame Material</td>
-                  <td class="py-3.5 px-6 font-mono text-slate-200">A36 Steel / 6061-T6 Alum [CUSTOMIZE]</td>
-                  <td class="py-3.5 px-6 text-slate-300">Bill of Materials (BOM) &amp; prototype weight log</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Prototyping & CAD Gallery Placeholders -->
-    <section id="gallery" class="py-16 sm:py-24 bg-garage-850/50 border-b border-garage-700/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-steelcyan-400">04 / CAD &amp; Prototyping</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-              Design Iterations &amp; Shop Build Log
-            </h2>
-          </div>
-          <p class="text-sm text-slate-400 max-w-md">
-            Swap these placeholder cards with exported SolidWorks/Fusion renders, shop photos, or test rig images hosted in a <span class="font-mono text-xs text-slate-200">./images/</span> folder on GitHub.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Card 1 -->
-          <article class="rounded-2xl bg-garage-850 border border-garage-700 overflow-hidden flex flex-col">
-            <div class="aspect-video bg-garage-950 flex items-center justify-center border-b border-garage-700 relative p-4">
-              <img
-                src="https://placehold.co/640x360/070b12/f59e0b?text=CAD+Assembly+Render+%5BCUSTOMIZE%5D"
-                alt="Placeholder CAD assembly render for the liftable under-car tool table"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x360/070b12/f59e0b?text=CAD+Render';"
-                class="w-full h-full object-cover rounded-lg"
-              />
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="font-mono text-[11px] text-ambermech-400">CAD MODEL &bull; ALPHA</span>
-                <h3 class="text-lg font-bold text-white mt-1">Full Linkage &amp; Deck Assembly</h3>
-                <p class="text-sm text-slate-300 mt-2">
-                  [CUSTOMIZE] Describe your CAD motion study, joint clearances, and tool tray layout here.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="rounded-2xl bg-garage-850 border border-garage-700 overflow-hidden flex flex-col">
-            <div class="aspect-video bg-garage-950 flex items-center justify-center border-b border-garage-700 relative p-4">
-              <img
-                src="https://placehold.co/640x360/070b12/38bdf8?text=FEA+%26+Load+Analysis+%5BCUSTOMIZE%5D"
-                alt="Placeholder structural load analysis visual for the lift mechanism"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x360/070b12/38bdf8?text=Load+Analysis';"
-                class="w-full h-full object-cover rounded-lg"
-              />
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="font-mono text-[11px] text-steelcyan-400">ANALYSIS &bull; VERIFICATION</span>
-                <h3 class="text-lg font-bold text-white mt-1">Deflection &amp; Pin Stress Check</h3>
-                <p class="text-sm text-slate-300 mt-2">
-                  [CUSTOMIZE] Add peak stress values, safety factors, or deflection limits under full tool load.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="rounded-2xl bg-garage-850 border border-garage-700 overflow-hidden flex flex-col">
-            <div class="aspect-video bg-garage-950 flex items-center justify-center border-b border-garage-700 relative p-4">
-              <img
-                src="https://placehold.co/640x360/070b12/f59e0b?text=Shop+Prototype+%5BCUSTOMIZE%5D"
-                alt="Placeholder physical prototype photo in workshop"
-                onerror="this.onerror=null;this.src='https://placehold.co/640x360/070b12/f59e0b?text=Shop+Prototype';"
-                class="w-full h-full object-cover rounded-lg"
-              />
-            </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
-              <div>
-                <span class="font-mono text-[11px] text-ambermech-400">HARDWARE &bull; BUILD</span>
-                <h3 class="text-lg font-bold text-white mt-1">Fabrication &amp; Under-Car Test</h3>
-                <p class="text-sm text-slate-300 mt-2">
-                  [CUSTOMIZE] Highlight welding, machining, caster selection, and real under-vehicle fitment trials.
-                </p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Team & Capstone Deliverables Section -->
-    <section id="team" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <!-- Team Members -->
-          <div class="lg:col-span-7">
-            <span class="font-mono text-xs uppercase tracking-widest text-ambermech-400">05 / Capstone Team</span>
-            <h2 class="text-3xl font-extrabold text-white mt-2 mb-6">Project Team</h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-                <div class="font-mono text-xs text-steelcyan-400">LEAD MECHANICAL [CUSTOMIZE]</div>
-                <h3 class="text-base font-bold text-white mt-1">[Teammate Name 1]</h3>
-                <p class="text-xs text-slate-300 mt-1">Lift linkage geometry, CAD assembly, and structural calculations.</p>
-              </div>
-
-              <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-                <div class="font-mono text-xs text-ambermech-400">FABRICATION &amp; SAFETY [CUSTOMIZE]</div>
-                <h3 class="text-base font-bold text-white mt-1">[Teammate Name 2]</h3>
-                <p class="text-xs text-slate-300 mt-1">Locking mechanism, weldments, casters, and shop prototyping.</p>
-              </div>
-
-              <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-                <div class="font-mono text-xs text-ambermech-400">ERGONOMICS &amp; DECK [CUSTOMIZE]</div>
-                <h3 class="text-base font-bold text-white mt-1">[Teammate Name 3]</h3>
-                <p class="text-xs text-slate-300 mt-1">Tool organization layout, lighting integration, and user testing.</p>
-              </div>
-
-              <div class="rounded-xl bg-garage-850 border border-garage-700 p-5">
-                <div class="font-mono text-xs text-steelcyan-400">TESTING &amp; DOCS [CUSTOMIZE]</div>
-                <h3 class="text-base font-bold text-white mt-1">[Teammate Name 4]</h3>
-                <p class="text-xs text-slate-300 mt-1">Load testing protocols, BOM tracking, and capstone reporting.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Capstone Deliverables & GitHub Readiness -->
-          <div class="lg:col-span-5">
-            <span class="font-mono text-xs uppercase tracking-widest text-steelcyan-400">Deliverables</span>
-            <h2 class="text-3xl font-extrabold text-white mt-2 mb-6">Capstone Artifacts</h2>
-
-            <div class="rounded-2xl bg-garage-850 border border-garage-700 p-6 space-y-4">
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Link your final presentation slides, design review report, poster PDF, or BOM spreadsheet here once uploaded to your GitHub repository or course drive.
-              </p>
-
-              <ul class="space-y-2.5 text-sm font-mono">
-                <li class="p-3 rounded-xl bg-garage-900 border border-garage-700/80 flex items-center justify-between text-slate-200">
-                  <span>Final Design Report [PDF]</span>
-                  <span class="text-xs text-ambermech-400">ADD LINK</span>
-                </li>
-                <li class="p-3 rounded-xl bg-garage-900 border border-garage-700/80 flex items-center justify-between text-slate-200">
-                  <span>Bill of Materials [CSV/XLSX]</span>
-                  <span class="text-xs text-steelcyan-400">ADD LINK</span>
-                </li>
-                <li class="p-3 rounded-xl bg-garage-900 border border-garage-700/80 flex items-center justify-between text-slate-200">
-                  <span>Capstone Expo Poster</span>
-                  <span class="text-xs text-ambermech-400">ADD LINK</span>
-                </li>
-              </ul>
-
-              <button
-                type="button"
-                onclick="openExportModal()"
-                class="w-full mt-2 py-3 px-4 rounded-xl bg-ambermech-500 hover:bg-ambermech-400 text-garage-950 font-bold text-sm transition-colors"
-              >
-                Copy / Download HTML for GitHub
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <main>
+    <div class="grid">
+      <article class="card">
+        <h2>Design Pages</h2>
+        <p>Explore how the table positions tools above your workspace without crowding the garage floor.</p>
+        <a href="design/overview.html">Go to Concept &rarr;</a>
+      </article>
+      <article class="card">
+        <h2>Specs &amp; Testing</h2>
+        <p>Review height travel, clearance, weight limits, and safety checks on dedicated pages.</p>
+        <a href="specs/dimensions.html">Go to Dimensions &rarr;</a>
+      </article>
+      <article class="card">
+        <h2>Team &amp; Deliverables</h2>
+        <p>Meet the capstone team and access project documentation, CAD files, and presentations.</p>
+        <a href="team/members.html">Go to Team &rarr;</a>
+      </article>
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-garage-950 border-t border-garage-700/80 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
-      <div>
-        <span class="font-semibold text-slate-200">Liftable Under-Car Tool Table Capstone</span> &bull; [University / Course Name]
-      </div>
-      <div class="font-mono text-xs">
-        Ready for GitHub Pages (<span class="text-steelcyan-400">index.html</span>)
-      </div>
-    </div>
+  <footer>
+    Senior Design Capstone Project &bull; Hosted on GitHub Pages
   </footer>
-
-  <!-- Export / Copy Code Modal -->
-  <div
-    id="export-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="export-modal-title"
-  >
-    <div class="animate-panel w-full max-w-3xl rounded-2xl bg-garage-850 border border-garage-700 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-garage-900 border-b border-garage-700 flex items-center justify-between gap-4">
-        <div>
-          <h2 id="export-modal-title" class="text-lg font-bold text-white">Export Standalone HTML for GitHub</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Save as <span class="font-mono text-ambermech-400">index.html</span> and upload to your GitHub repository.</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeExportModal()"
-          aria-label="Close export dialog"
-          class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-garage-800 transition-colors"
-        >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-6 overflow-y-auto space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div id="export-feedback-banner" class="text-xs font-mono text-steelcyan-400">
-            Click Copy Code or Download index.html below.
-          </div>
-          <div class="flex items-center gap-2.5">
-            <button
-              type="button"
-              onclick="copyPageSource()"
-              class="px-4 py-2 rounded-lg bg-ambermech-500 hover:bg-ambermech-400 text-garage-950 font-bold text-xs sm:text-sm transition-colors"
-            >
-              Copy Code
-            </button>
-            <button
-              type="button"
-              onclick="downloadIndexHtml()"
-              class="px-4 py-2 rounded-lg bg-garage-900 hover:bg-garage-700 text-white border border-garage-700 font-semibold text-xs sm:text-sm transition-colors"
-            >
-              Download index.html
-            </button>
-          </div>
-        </div>
-
-        <pre class="rounded-xl bg-garage-950 border border-garage-700 p-4 overflow-x-auto text-xs font-mono text-slate-200 max-h-80"><code id="source-code-preview"></code></pre>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /**
-     * Application state for the interactive lift & clearance simulator
-     * and mobile navigation menu.
-     */
-    const simState = {
-      deckHeightIn: 16.0,
-      chassisClearanceIn: 24.0,
-      toolLoadLbs: 35,
-      ratedLoadLbs: 65,
-      safetyLocked: true,
-    };
-
-    /**
-     * Updates the SVG side-elevation diagram and engineering status feedback
-     * whenever sliders or lock toggles change.
-     */
-    function updateSimulator() {
-      const deckSlider = document.getElementById('deck-height-slider');
-      const chassisSlider = document.getElementById('chassis-clearance-slider');
-      const loadSlider = document.getElementById('tool-load-slider');
-
-      simState.deckHeightIn = parseFloat(deckSlider.value);
-      simState.chassisClearanceIn = parseFloat(chassisSlider.value);
-      simState.toolLoadLbs = parseInt(loadSlider.value, 10);
-
-      // Update numeric readouts
-      document.getElementById('deck-height-readout').textContent = `${simState.deckHeightIn.toFixed(1)} in`;
-      document.getElementById('chassis-clearance-readout').textContent = `${simState.chassisClearanceIn.toFixed(1)} in`;
-      document.getElementById('tool-load-readout').textContent = `${simState.toolLoadLbs} lbs`;
-
-      // Map inches (0 to 34 in) to SVG y-coordinates (floor is y = 250, top scale is y = 35)
-      const floorY = 250;
-      const maxInches = 34;
-      const pxPerInch = (floorY - 35) / maxInches;
-
-      const deckY = floorY - simState.deckHeightIn * pxPerInch;
-      const chassisY = floorY - simState.chassisClearanceIn * pxPerInch;
-
-      // Move vehicle underbody and liftable tool deck in SVG
-      const chassisGroup = document.getElementById('svg-chassis-group');
-      const tableGroup = document.getElementById('svg-table-group');
-      chassisGroup.setAttribute('transform', `translate(0, ${chassisY.toFixed(1)})`);
-      tableGroup.setAttribute('transform', `translate(0, ${deckY.toFixed(1)})`);
-
-      // Update SVG labels
-      document.getElementById('svg-chassis-label').textContent =
-        `VEHICLE UNDERBODY: ${simState.chassisClearanceIn.toFixed(1)} in`;
-      document.getElementById('svg-deck-label').textContent =
-        `DECK: ${simState.deckHeightIn.toFixed(1)} in`;
-
-      // Adjust scissor/linkage strut endpoints between base (y = 250) and deck (deckY)
-      const relativeFloorY = floorY - deckY;
-      const strutA = document.getElementById('svg-strut-a');
-      const strutB = document.getElementById('svg-strut-b');
-      const lockPin = document.getElementById('svg-lock-indicator');
-
-      strutA.setAttribute('y1', relativeFloorY.toFixed(1));
-      strutB.setAttribute('y1', relativeFloorY.toFixed(1));
-      lockPin.setAttribute('cy', (relativeFloorY * 0.5).toFixed(1));
-
-      // Calculate clearance gap and payload utilization
-      const gapIn = simState.chassisClearanceIn - simState.deckHeightIn;
-      const loadPct = Math.round((simState.toolLoadLbs / simState.ratedLoadLbs) * 100);
-
-      document.getElementById('gap-readout').textContent = `${gapIn.toFixed(1)} in`;
-      document.getElementById('load-pct-readout').textContent =
-        `${loadPct}% (${simState.toolLoadLbs} / ${simState.ratedLoadLbs} lbs)`;
-
-      const lockStatusReadout = document.getElementById('lock-status-readout');
-      const lockBtn = document.getElementById('safety-lock-btn');
-      const lockSubtext = document.getElementById('lock-subtext');
-
-      if (simState.safetyLocked) {
-        lockStatusReadout.textContent = 'LOCKED';
-        lockStatusReadout.className = 'text-base font-bold text-emerald-400';
-        lockPin.setAttribute('fill', '#10b981');
-        lockSubtext.textContent = 'ENGAGED • PAWLS SEATED';
-        lockSubtext.className = 'text-xs text-emerald-400 font-mono mt-0.5';
-        lockBtn.textContent = 'LOCKED: ON';
-        lockBtn.setAttribute('aria-pressed', 'true');
-        lockBtn.className =
-          'px-4 py-2 rounded-xl font-mono text-xs font-bold border transition-all bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25';
-      } else {
-        lockStatusReadout.textContent = 'UNLOCKED';
-        lockStatusReadout.className = 'text-base font-bold text-ambermech-400';
-        lockPin.setAttribute('fill', '#f59e0b');
-        lockSubtext.textContent = 'DISENGAGED • ADJUSTMENT MODE';
-        lockSubtext.className = 'text-xs text-ambermech-400 font-mono mt-0.5';
-        lockBtn.textContent = 'LOCKED: OFF';
-        lockBtn.setAttribute('aria-pressed', 'false');
-        lockBtn.className =
-          'px-4 py-2 rounded-xl font-mono text-xs font-bold border transition-all bg-ambermech-500/15 text-ambermech-300 border-ambermech-500/40 hover:bg-ambermech-500/25';
-      }
-
-      // Evaluate overall safety & clearance status
-      const badge = document.getElementById('sim-status-badge');
-      const feedbackText = document.getElementById('sim-feedback-text');
-      const deckBar = document.getElementById('svg-deck-bar');
-
-      const isOverloaded = simState.toolLoadLbs > simState.ratedLoadLbs;
-      const isContactOrTight = gapIn <= 0.5;
-      const isElevatedUnlocked = simState.deckHeightIn > 7.0 && !simState.safetyLocked;
-
-      if (isContactOrTight) {
-        badge.textContent = 'CLEARANCE CONFLICT';
-        badge.className =
-          'px-3 py-1 rounded-full font-mono text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40';
-        deckBar.setAttribute('fill', '#f43f5e');
-        feedbackText.textContent =
-          `Warning: Deck height (${simState.deckHeightIn.toFixed(1)} in) meets or exceeds vehicle underbody clearance (${simState.chassisClearanceIn.toFixed(1)} in). Lower the deck or raise the vehicle.`;
-      } else if (isOverloaded) {
-        badge.textContent = 'EXCEEDS RATED PAYLOAD';
-        badge.className =
-          'px-3 py-1 rounded-full font-mono text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/40';
-        deckBar.setAttribute('fill', '#f43f5e');
-        feedbackText.textContent =
-          `Warning: ${simState.toolLoadLbs} lbs exceeds the ${simState.ratedLoadLbs} lbs rated working load. Reduce deck tools or verify higher structural capacity in your capstone analysis.`;
-      } else if (isElevatedUnlocked) {
-        badge.textContent = 'ELEVATED • ENGAGE LOCK';
-        badge.className =
-          'px-3 py-1 rounded-full font-mono text-xs font-semibold bg-ambermech-500/20 text-ambermech-300 border border-ambermech-500/40';
-        deckBar.setAttribute('fill', '#f59e0b');
-        feedbackText.textContent =
-          `Deck is raised to ${simState.deckHeightIn.toFixed(1)} in (${gapIn.toFixed(1)} in below chassis) with mechanical locks disengaged. Engage the safety lock before working underneath.`;
-      } else {
-        badge.textContent = 'NOMINAL CLEARANCE & SAFE';
-        badge.className =
-          'px-3 py-1 rounded-full font-mono text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        deckBar.setAttribute('fill', '#f59e0b');
-        feedbackText.textContent =
-          `Overhead deck is at ${simState.deckHeightIn.toFixed(1)} in with ${gapIn.toFixed(1)} in of clearance below the chassis and ${simState.toolLoadLbs} lbs of tools supported.`;
-      }
-    }
-
-    /**
-     * Toggles the mechanical safety lock state and refreshes the simulator.
-     */
-    function toggleSafetyLock() {
-      simState.safetyLocked = !simState.safetyLocked;
-      updateSimulator();
-    }
-
-    /**
-     * Applies preset scenarios for quick testing of clearance and load states.
-     */
-    function applyPreset(presetName) {
-      const deckSlider = document.getElementById('deck-height-slider');
-      const chassisSlider = document.getElementById('chassis-clearance-slider');
-      const loadSlider = document.getElementById('tool-load-slider');
-
-      if (presetName === 'slide') {
-        deckSlider.value = '5.5';
-        chassisSlider.value = '22.0';
-        loadSlider.value = '20';
-        simState.safetyLocked = false;
-      } else if (presetName === 'overhead') {
-        deckSlider.value = '17.5';
-        chassisSlider.value = '26.0';
-        loadSlider.value = '40';
-        simState.safetyLocked = true;
-      } else if (presetName === 'overload') {
-        deckSlider.value = '18.0';
-        chassisSlider.value = '24.0';
-        loadSlider.value = '75';
-        simState.safetyLocked = true;
-      }
-
-      updateSimulator();
-    }
-
-    /**
-     * Toggles the responsive mobile navigation menu.
-     */
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn = document.getElementById('mobile-menu-btn');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
-
-      const willOpen = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !willOpen);
-      btn.setAttribute('aria-expanded', String(willOpen));
-      openIcon.classList.toggle('hidden', willOpen);
-      closeIcon.classList.toggle('hidden', !willOpen);
-    }
-
-    /**
-     * Closes the mobile navigation menu when a link is selected.
-     */
-    function closeMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn = document.getElementById('mobile-menu-btn');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
-
-      menu.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-      openIcon.classList.remove('hidden');
-      closeIcon.classList.add('hidden');
-    }
-
-    /**
-     * Retrieves full standalone HTML source of the document for copying or download.
-     */
-    function getFullHtmlSource() {
-      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    }
-
-    /**
-     * Opens the Export / Copy Code modal and populates the code preview.
-     */
-    function openExportModal() {
-      const modal = document.getElementById('export-modal');
-      const preview = document.getElementById('source-code-preview');
-      const banner = document.getElementById('export-feedback-banner');
-
-      preview.textContent = getFullHtmlSource();
-      banner.textContent = 'Click Copy Code or Download index.html below.';
-      banner.className = 'text-xs font-mono text-steelcyan-400';
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    /**
-     * Closes the Export / Copy Code modal.
-     */
-    function closeExportModal() {
-      const modal = document.getElementById('export-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    /**
-     * Copies the full HTML code to the clipboard using document.execCommand fallback
-     * so it works reliably inside embedded preview frames.
-     */
-    function copyPageSource() {
-      const banner = document.getElementById('export-feedback-banner');
-      const fullCode = getFullHtmlSource();
-
-      try {
-        const tempTextarea = document.createElement('textarea');
-        tempTextarea.value = fullCode;
-        tempTextarea.setAttribute('readonly', '');
-        tempTextarea.style.position = 'fixed';
-        tempTextarea.style.top = '-9999px';
-        document.body.appendChild(tempTextarea);
-        tempTextarea.select();
-        const copied = document.execCommand('copy');
-        document.body.removeChild(tempTextarea);
-
-        if (copied) {
-          banner.textContent = 'Copied full index.html code to clipboard!';
-          banner.className = 'text-xs font-mono text-emerald-400';
-        } else {
-          banner.textContent = 'Select code inside the box and press Ctrl+C / Cmd+C.';
-          banner.className = 'text-xs font-mono text-ambermech-400';
-        }
-      } catch (err) {
-        banner.textContent = 'Could not auto-copy—use Download index.html or manual copy.';
-        banner.className = 'text-xs font-mono text-ambermech-400';
-      }
-    }
-
-    /**
-     * Triggers a browser download of the page as index.html.
-     */
-    function downloadIndexHtml() {
-      const banner = document.getElementById('export-feedback-banner');
-      try {
-        const blob = new Blob([getFullHtmlSource()], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'index.html';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-
-        banner.textContent = 'Downloaded index.html—ready to upload to your GitHub repo!';
-        banner.className = 'text-xs font-mono text-emerald-400';
-      } catch (err) {
-        banner.textContent = 'Download blocked in preview—use Copy Code and paste into a new index.html file.';
-        banner.className = 'text-xs font-mono text-ambermech-400';
-      }
-    }
-
-    // Close modal when clicking outside the inner dialog panel
-    document.getElementById('export-modal').addEventListener('click', function (event) {
-      if (event.target === this) {
-        closeExportModal();
-      }
-    });
-
-    // Close modal on Escape key
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeExportModal();
-      }
-    });
-
-    // Initialize simulator state on load
-    window.addEventListener('DOMContentLoaded', function () {
-      updateSimulator();
-    });
-  </script>
 </body>
 </html>
