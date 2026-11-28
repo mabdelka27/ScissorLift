@@ -3,219 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liftable Under-Car Tool Table | Home</title>
+  <title>LiftTable Capstone | Overview</title>
   <link rel="stylesheet" href="styles.css" />
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.9rem 1.5rem;
-      background: #0b1120;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .brand-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--accent);
-      font-weight: 800;
-    }
-    .nav-menus {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-    details.dropdown {
-      position: relative;
-    }
-    details.dropdown > summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-    details.dropdown > summary::-webkit-details-marker { display: none; }
-    details.dropdown[open] > summary,
-    details.dropdown > summary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .dropdown-menu {
-      position: absolute;
-      right: 0;
-      top: calc(100% + 0.4rem);
-      min-width: 210px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.4rem;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      z-index: 100;
-    }
-    .dropdown-menu a {
-      display: block;
-      padding: 0.55rem 0.75rem;
-      color: var(--muted);
-      text-decoration: none;
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-    .dropdown-menu a:hover {
-      background: var(--surface-2);
-      color: var(--accent);
-    }
-    .hero {
-      padding: 4.5rem 1.5rem 3.5rem;
-      text-align: center;
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
-    .subtitle { max-width: 680px; margin: 0 auto 2rem; color: var(--muted); }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #0f172a;
-      font-weight: 700;
-      text-decoration: none;
-      padding: 0.75rem 1.5rem;
-      border-radius: 8px;
-    }
-    .btn:hover { background: var(--accent-dark); }
-    main { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-    .card h2 { margin-bottom: 0.5rem; font-size: 1.2rem; color: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
-    .card a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
-    .card a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
 </head>
 <body>
-  <nav class="navbar" aria-label="Primary Navigation">
-    <a class="brand-link" href="index.html" title="Back to Home">
-      <span class="brand-icon" aria-hidden="true">&#9881;</span>
-      <span>LiftTable Capstone</span>
-    </a>
-
-    <div class="nav-menus">
-      <details class="dropdown">
-        <summary>Design</summary>
-        <div class="dropdown-menu">
-          <a href="design/overview.html">Concept &amp; Overhead Use</a>
-          <a href="design/lift-mechanism.html">Lift &amp; Lock Mechanism</a>
-          <a href="design/clearance.html">Under-Car Clearance</a>
-        </div>
-      </details>
-
-      <details class="dropdown">
-        <summary>Specs &amp; Testing</summary>
-        <div class="dropdown-menu">
-          <a href="specs/dimensions.html">Dimensions &amp; Capacity</a>
-          <a href="specs/safety.html">Safety &amp; Load Testing</a>
-          <a href="specs/bom.html">Bill of Materials</a>
-        </div>
-      </details>
-
-      <details class="dropdown">
-        <summary>Team &amp; Files</summary>
-        <div class="dropdown-menu">
-          <a href="team/members.html">Team Members</a>
-          <a href="team/deliverables.html">CAD, Poster &amp; Report</a>
-        </div>
-      </details>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="badge">Senior Design Capstone</div>
-    <h1>Adjustable Under-Vehicle Tool Table</h1>
-    <p class="subtitle">
-      A standalone overview for our height-adjustable overhead tool table. Use the top menus
-      to open dedicated pages for design details, test specs, and team deliverables.
-    </p>
-    <a href="design/overview.html" class="btn">Open Design Overview</a>
+  <header class="topbar">
+    <a class="brand" href="index.html">LiftTable <span>Capstone</span></a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a href="evolution.html">Evolution</a>
+      <a href="portfolio.html">Portfolio</a>
+    </nav>
   </header>
 
-  <main>
-    <div class="grid">
-      <article class="card">
-        <h2>Design Pages</h2>
-        <p>Explore how the table positions tools above your workspace without crowding the garage floor.</p>
-        <a href="design/overview.html">Go to Concept &rarr;</a>
-      </article>
-      <article class="card">
-        <h2>Specs &amp; Testing</h2>
-        <p>Review height travel, clearance, weight limits, and safety checks on dedicated pages.</p>
-        <a href="specs/dimensions.html">Go to Dimensions &rarr;</a>
-      </article>
-      <article class="card">
-        <h2>Team &amp; Deliverables</h2>
-        <p>Meet the capstone team and access project documentation, CAD files, and presentations.</p>
-        <a href="team/members.html">Go to Team &rarr;</a>
-      </article>
-    </div>
-  </main>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Senior Design Capstone</div>
+      <h1>Liftable Under-Vehicle Tool Table</h1>
+      <p class="lead">
+        A height-adjustable workstation that slides beneath a vehicle and holds tools overhead
+        like a makeshift ceiling during under-car repairs.
+      </p>
+    </section>
 
-  <footer>
-    Senior Design Capstone Project &bull; Hosted on GitHub Pages
-  </footer>
+    <section class="section-block">
+      <div class="section-num">01</div>
+      <h2 class="section-title">Project Overview</h2>
+      <p class="section-summary">
+        Working under a vehicle often means repeatedly sliding out to reach tools, parts, and
+        lights on the floor. Our liftable tool table positions essential gear overhead within
+        easy reach while keeping the floor clear.
+      </p>
+    </section>
+  </main>
 </body>
 </html>
