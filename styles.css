@@ -544,3 +544,28 @@ h1 {
   }
 }
 
+.viewer-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(20, 24, 30, 0.72);
+  border: 1px solid var(--steel-border);
+  border-radius: 6px;
+}
+
+.viewer-sliders label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.viewer-sliders input[type="range"] {
+  width: 100%;
+  accent-color: var(--amber-bright);
+  cursor: pointer;
+}
