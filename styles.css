@@ -521,3 +521,26 @@ h1 {
   }
 }
 
+.viewer-panel {
+  background: linear-gradient(155deg, #353b47 0%, #262b35 60%, #1f232b 100%);
+  border: 1px solid var(--steel-edge);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 28px var(--shadow-heavy);
+}
+
+.viewer-panel model-viewer {
+  width: 100%;
+  height: 540px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 25%, #3b4250 0%, #1e2229 85%);
+}
+
+@media (max-width: 640px) {
+  .viewer-panel model-viewer {
+    height: 380px;
+  }
+}
+
