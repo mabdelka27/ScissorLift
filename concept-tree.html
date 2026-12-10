@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable Capstone | B3 — Concept Tree</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>LiftTable <span>Capstone</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a class="active" href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+          <li><a href="phase-b-social-impact.html"><span class="sidebar-code">B7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase B &bull; B3</div>
+      <h1>Concept Tree</h1>
+      <p class="lead">
+        Organizing candidate tool-storage and positioning concepts by support and carrying
+        architecture, gap-inspection expansions, hybrid connections to ScissorBoard, and
+        key design tradeoffs.
+      </p>
+
+      <!-- [INSERT CONCTREE HERE] -->
+      <figure class="media-card" id="conctree">
+        <img src="assets/conctree.png" alt="Concept Tree diagram organizing automotive tool-storage concepts by support and carrying method" />
+        <figcaption>
+          <strong>Figure 1. Concept Tree Diagram.</strong> Categorizing explored tool-storage and
+          positioning concepts across vehicle-mounted, worker-attached, ground-supported, and
+          tool-integrated/modular branches.
+        </figcaption>
+      </figure>
+
+      <section class="content-section" id="tree-overview">
+        <h2>Concept Tree Overview</h2>
+        <p>
+          The concept tree organizes the possible solutions we explored by where the tool organizer
+          is supported or how it is carried. These categories represent different design principles,
+          although a final concept may combine ideas from multiple branches. The overall function is
+          to keep tools and small hardware organized, retained, and within reach during automotive
+          work.
+        </p>
+      </section>
+
+      <section class="content-section" id="branch-1-vehicle-mounted">
+        <h2>Branch 1.0 &mdash; Vehicle-Mounted Systems</h2>
+        <p>
+          Vehicle-mounted concepts attach storage directly to the vehicle using magnets, clamps,
+          suction or adhesive, or suspended straps and nets. Their main advantage is keeping tools
+          near the work area without taking up additional floor space. Their main challenges are
+          attachment reliability, compatibility with different vehicle surfaces, vibration, and the
+          risk of contacting painted, hot, or moving components. A magnetic approach is useful only
+          where a suitable ferrous surface is available. Hanging concepts may offer flexible
+          positioning, but their attachment must be secure and must not interfere with the repair
+          task.
+        </p>
+        <p>
+          This branch helped us explore ways to keep tools close to the user without requiring a
+          separate ground-supported structure. However, we did not select vehicle attachment as the
+          primary architecture for ScissorBoard because of the potential limitations associated with
+          vehicle compatibility and attachment reliability.
+        </p>
+      </section>
+
+      <section class="content-section" id="branch-2-worker-attached">
+        <h2>Branch 2.0 &mdash; Worker-Attached Systems</h2>
+        <p>
+          Worker-attached concepts carry tools on a harness, lower-body mount, wristband, or arm
+          sleeve. They move with the user and may provide immediate access without requiring a
+          separate cart or vehicle attachment. However, they may add carried weight, snag on nearby
+          components, or interfere with movement.
+        </p>
+        <p>
+          The research supports access and interruptions more strongly than comfort as a leading
+          need. In our survey, <strong>75%</strong> of respondents identified lost time as an
+          inconvenience, while pain and discomfort ranked last in the survey&rsquo;s
+          feature-priority question. We therefore explored wearable ideas but did not select them as
+          the primary direction. Their limited storage capacity and potential to interfere with
+          movement made them less suitable for the overall purpose of the product.
+        </p>
+      </section>
+
+      <section class="content-section" id="branch-3-ground-supported">
+        <h2>Branch 3.0 &mdash; Ground-Supported Systems</h2>
+        <p>
+          Ground-supported concepts place storage on a cart, frame, mat, or platform near the work
+          area. They are less dependent on the vehicle&rsquo;s material or geometry and can support
+          larger or more varied storage arrangements. Their tradeoffs include occupying limited floor
+          space, requiring repositioning, and potentially reducing working clearance.
+        </p>
+        <p>
+          This branch produced several promising alternatives, including the <strong>Car Caddy</strong>,
+          rolling and articulating carts, and the spanning-frame direction that helped inform
+          ScissorBoard. The roller-coaster rail concept also introduced the idea of guided movement,
+          which later developed into the sliding rail system.
+        </p>
+        <p>
+          ScissorBoard falls primarily within this branch. Its ground-supported structure uses two
+          electric hydraulic scissor lifts, one on each side, to raise and lower the rail assembly.
+          The tool board then slides along the rails, allowing the user to position tools closer to
+          the working area. This combines vertical positioning through the scissor lifts with
+          horizontal positioning through the rail system.
+        </p>
+        <p>
+          The original scissor-frame and spanning-frame ideas provided a starting point for this
+          architecture. However, the final lifting arrangement was developed further during detailed
+          design. Instead of relying on the earlier proposed lifting configuration, the current
+          design uses two electric hydraulic scissor lifts to provide the required vertical movement.
+        </p>
+      </section>
+
+      <section class="content-section" id="branch-4-modular">
+        <h2>Branch 4.0 &mdash; Tool-Integrated / Modular Systems</h2>
+        <p>
+          Tool-integrated or modular concepts build organization into the tools themselves or connect
+          tools and storage components into a larger system. Examples include interlocking magnetic
+          tools, built-in kickstands, a shared hub for bits and fasteners, and interchangeable
+          holders.
+        </p>
+        <p>
+          These ideas could reduce loose items and allow users to configure storage for different
+          tasks. However, they also introduce compatibility, manufacturing, and assembly
+          challenges. Modifying or redesigning tools may be outside the project&rsquo;s scope, while
+          a modular system may add parts, cost, and complexity.
+        </p>
+        <p>
+          We did not select this branch as the main architecture because our primary goal was to
+          improve the positioning and accessibility of tools rather than redesign the tools
+          themselves. However, modular storage and interchangeable holders could still be considered
+          as additional features if they fit the budget and build schedule.
+        </p>
+      </section>
+
+      <section class="content-section" id="gap-inspection">
+        <h2>Additional Concepts Identified Through Gap Inspection</h2>
+        <p>
+          During a gap inspection, the team identified three underexplored areas and used them to
+          generate additional concepts.
+        </p>
+        <ul>
+          <li>
+            <strong>Non-magnetic mechanical-mounting branch:</strong> We recognized that magnets may
+            not work on aluminum or plastic vehicle surfaces. To address this limitation, we proposed
+            an inflatable expansion bladder clamp that could hold a tool rail within compatible
+            chassis openings.
+          </li>
+          <li>
+            <strong>Tool-visibility branch:</strong> We proposed an electroluminescent shadow-grid
+            mat to make tools easier to identify in low-light conditions. This idea addresses a
+            possible need, but illumination was not established as a high-priority customer
+            requirement in our research.
+          </li>
+          <li>
+            <strong>Ground-supported transport branch:</strong> Revisiting the roller-coaster-track
+            idea led to a low-profile magnetic shuttle rail that would allow a tray to slide along
+            the side of a creeper. This concept further explored controlled movement and tool
+            positioning.
+          </li>
+        </ul>
+        <p>
+          These ideas broadened the design space, but none was selected as the final
+          architecture. Each would require additional evaluation of feasibility, safety, customer
+          value, and project cost before further development.
+        </p>
+      </section>
+
+      <section class="content-section" id="relationship-to-final">
+        <h2>Relationship to the Final Concept</h2>
+        <p>
+          The concept tree helped reveal that our initial exploration focused mostly on where
+          storage could be attached, with less attention to how storage could be repositioned or
+          combined with tool-retention features. That gap prompted the team to consider hybrid
+          concepts that combined different positioning and storage methods.
+        </p>
+        <p>
+          ScissorBoard is primarily a ground-supported concept that combines a lifting structure, a
+          sliding rail system, and an organized tool board. The original scissor-style positioning
+          direction was developed into two electric hydraulic scissor lifts, one on each side of the
+          structure. These lifts raise and lower the rail assembly, while the board slides
+          horizontally along the rails. The rail system was retained as the design developed.
+        </p>
+        <p>
+          The team also explored different tool-retention approaches, including magnetic retention.
+          The selected retention features work alongside the positioning system to keep tools
+          organized and accessible. Together, these elements address the primary goal of bringing
+          tools closer to the user&rsquo;s working position.
+        </p>
+        <p>
+          The team&rsquo;s six developed alternatives&mdash;<strong>Track-Board</strong>,
+          <strong>Tool-Runner</strong>, <strong>Car Caddy</strong>, <strong>NatLift</strong>,
+          <strong>The Cube</strong>, and <strong>ScissorBoard</strong>&mdash;were then compared
+          through concept screening and weighted scoring. These matrices provided a structured way to
+          compare the alternatives, but their ratings were estimates rather than prototype test
+          results. The final choice also considered customer evidence, project constraints, and the
+          team&rsquo;s engineering judgment.
+        </p>
+      </section>
+
+      <section class="content-section" id="tradeoffs-refinements">
+        <h2>Design Tradeoffs and Later Refinements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tradeoff Dimension</th>
+                <th>Key Tension in Design</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Access vs. Clearance</strong></td>
+                <td>Bringing tools closer to the user vs. preserving space and movement under a vehicle.</td>
+              </tr>
+              <tr>
+                <td><strong>Retention vs. Ease of Removal</strong></td>
+                <td>Securing items against movement/drops vs. allowing quick retrieval and return.</td>
+              </tr>
+              <tr>
+                <td><strong>Adaptability vs. Complexity</strong></td>
+                <td>Supporting varied tools, positions, or setups vs. keeping mechanisms straightforward.</td>
+              </tr>
+              <tr>
+                <td><strong>Capability vs. Cost &amp; Build Time</strong></td>
+                <td>Adding features vs. staying within the $400 prototype budget and semester schedule.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The later detailed-design work caused the team to revisit the ground-supported branch,
+          particularly the scissor-frame and spanning-frame concepts. The original concept tree
+          identified scissor-style positioning as one possible solution, but it did not define the
+          final lifting mechanism. Through further development, the team moved toward the current
+          configuration using two electric hydraulic scissor lifts and a sliding rail system.
+        </p>
+        <p>
+          The prototype must remain within the <strong>$400 project budget</strong> and be completed
+          during the semester. Safety and compatibility with vehicle-support equipment are
+          essential constraints. The product must not support a vehicle or interfere with approved
+          vehicle-support equipment. Stability, lifting behavior, board movement, tool retention, and
+          available clearance will need to be evaluated through detailed design and prototype
+          testing.
+        </p>
+        <p>
+          Environmental effects have not yet been measured. Material quantity, durability,
+          repairability, and end-of-life disposal should be considered during detailed design rather
+          than treated as proven advantages.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
