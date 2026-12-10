@@ -6,6 +6,28 @@
   <title>LiftTable Capstone | 3D Explorer</title>
   <link rel="stylesheet" href="styles.css" />
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    .explorer-main {
+      max-width: 1360px;
+    }
+
+    .explorer-panel {
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(18, 22, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #lift-viewer {
+      display: block;
+      width: 100%;
+      height: 76vh;
+      min-height: 540px;
+      max-height: 860px;
+      border-radius: 10px;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -26,9 +48,9 @@
     </nav>
   </header>
 
-  <main class="container">
+  <main class="container explorer-main">
     <section class="hero">
-      <div class="eyebrow">CAD &amp; Exploded Assembly</div>
+      <div class="eyebrow">CAD &amp; Assembly</div>
       <h1>3D Explorer</h1>
       <p class="lead">
         Drag to orbit, scroll to zoom, and right-drag (or two-finger drag) to pan across the
@@ -36,35 +58,15 @@
       </p>
     </section>
 
-    <section class="viewer-panel" aria-label="Interactive 3D Model Viewer">
-      <div class="viewer-controls" aria-label="Model Color Presets">
-        <button type="button" class="color-btn active" data-preset="shop">Black Lifts &amp; Board / Grey Handles &amp; Rails</button>
-        <button type="button" class="color-btn" data-preset="all-black">All Matte Black</button>
-        <button type="button" class="color-btn" data-preset="all-grey">All Grey</button>
-        <button type="button" class="color-btn" data-preset="original">Original Export</button>
-      </div>
-
-      <div class="viewer-sliders" aria-label="Mechanism Controls">
-        <label>
-          Lift Height (<span id="lift-val">0.00</span>)
-          <input id="lift-slider" type="range" min="0" max="1" step="0.01" value="0" />
-        </label>
-        <label>
-          Rotation (<span id="rotate-val">0</span>&deg;)
-          <input id="rotate-slider" type="range" min="-180" max="180" step="1" value="0" />
-        </label>
-        <label>
-          Explode View (<span id="explode-val">0.00</span>)
-          <input id="explode-slider" type="range" min="0" max="1" step="0.01" value="0" />
-        </label>
-      </div>
-
+    <section class="explorer-panel" aria-label="Interactive 3D Model Viewer">
       <model-viewer
         id="lift-viewer"
         src="assets/copy_FINALASSEMBLY;).glb"
         alt="3D model of the VEVOR electric scissor lift and sliding magnetic-bottom tool board"
         camera-controls
         auto-rotate
+        camera-orbit="0deg 72deg 82%"
+        field-of-view="28deg"
         shadow-intensity="1"
         exposure="1"
       ></model-viewer>
@@ -73,148 +75,16 @@
 
   <script type="module">
     const viewer = document.getElementById("lift-viewer");
-    const buttons = document.querySelectorAll(".color-btn");
-    const liftSlider = document.getElementById("lift-slider");
-    const rotateSlider = document.getElementById("rotate-slider");
-    const explodeSlider = document.getElementById("explode-slider");
-    const liftVal = document.getElementById("lift-val");
-    const rotateVal = document.getElementById("rotate-val");
-    const explodeVal = document.getElementById("explode-val");
-
-    let activePreset = "shop";
-    let sceneRoot = null;
-    let partStates = [];
-
     const BLACK = [0.08, 0.09, 0.11, 1];
     const GREY = [0.52, 0.56, 0.62, 1];
 
-    function getThreeScene(mv) {
-      const sym = Object.getOwnPropertySymbols(mv).find((s) => s.description === "scene");
-      return sym ? mv[sym] : null;
-    }
-
-    function applyPreset(preset) {
-      if (!viewer.model || preset === "original") return;
-
+    viewer.addEventListener("load", () => {
       viewer.model.materials.forEach((material) => {
         const matName = (material.name || "").toLowerCase();
-
-        if (preset === "all-black") {
-          material.pbrMetallicRoughness.setBaseColorFactor(BLACK);
-          return;
-        }
-
-        if (preset === "all-grey") {
-          material.pbrMetallicRoughness.setBaseColorFactor(GREY);
-          return;
-        }
-
         if (matName.includes("handle") || matName.includes("rail")) {
           material.pbrMetallicRoughness.setBaseColorFactor(GREY);
         } else {
           material.pbrMetallicRoughness.setBaseColorFactor(BLACK);
-        }
-      });
-    }
-
-    function captureParts(root) {
-      const parts = [];
-      const names = [];
-
-      root.traverse((obj) => {
-        names.push(obj.name || `(unnamed ${obj.type})`);
-        if (obj.isMesh && obj.parent && obj.parent !== root) {
-          parts.push({
-            obj,
-            basePos: obj.position.clone(),
-            baseRot: obj.rotation.clone(),
-            baseScale: obj.scale.clone()
-          });
-        }
-      });
-
-      console.log("GLB objects:", names);
-      console.log("Explodable child meshes found:", parts.length);
-      return parts;
-    }
-
-    function updateMechanism() {
-      const liftT = parseFloat(liftSlider.value);
-      const rotDeg = parseFloat(rotateSlider.value);
-      const explodeT = parseFloat(explodeSlider.value);
-
-      liftVal.textContent = liftT.toFixed(2);
-      rotateVal.textContent = rotDeg;
-      explodeVal.textContent = explodeT.toFixed(2);
-
-      // Apply rotation to the loaded model container if available
-      if (sceneRoot) {
-        sceneRoot.rotation.y = (rotDeg * Math.PI) / 180;
-      }
-
-      if (!partStates.length) return;
-
-      // Compute center of captured meshes for outward explosion vectors
-      let cx = 0, cy = 0, cz = 0;
-      partStates.forEach(({ obj, basePos }) => {
-        cx += basePos.x;
-        cy += basePos.y;
-        cz += basePos.z;
-      });
-      cx /= partStates.length;
-      cy /= partStates.length;
-      cz /= partStates.length;
-
-      partStates.forEach(({ obj, basePos }) => {
-        // Outward vector from assembly center for explode view
-        const dx = basePos.x - cx;
-        const dy = basePos.y - cy;
-        const dz = basePos.z - cz;
-
-        // Raise upper/above-center parts more for scissor lift motion
-        const liftFactor = basePos.y >= cy ? liftT * 0.25 : liftT * 0.05;
-
-        obj.position.set(
-          basePos.x + dx * explodeT * 1.4,
-          basePos.y + dy * explodeT * 1.4 + liftFactor,
-          basePos.z + dz * explodeT * 1.4
-        );
-      });
-    }
-
-    viewer.addEventListener("load", () => {
-      console.log(
-        "GLB materials:",
-        viewer.model.materials.map((mat, i) => ({
-          index: i,
-          name: mat.name || `Material_${i}`
-        }))
-      );
-
-      applyPreset(activePreset);
-
-      const scene = getThreeScene(viewer);
-      sceneRoot = scene ? (scene.children[0] || scene) : null;
-      if (sceneRoot) {
-        partStates = captureParts(sceneRoot);
-        updateMechanism();
-      }
-    });
-
-    liftSlider.addEventListener("input", updateMechanism);
-    rotateSlider.addEventListener("input", updateMechanism);
-    explodeSlider.addEventListener("input", updateMechanism);
-
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activePreset = btn.dataset.preset;
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        if (activePreset === "original") {
-          viewer.src = viewer.getAttribute("src");
-        } else {
-          applyPreset(activePreset);
         }
       });
     });
