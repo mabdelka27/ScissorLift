@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable Capstone | B1 — Conceptualization Methods</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>LiftTable <span>Capstone</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a class="active" href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+          <li><a href="phase-b-social-impact.html"><span class="sidebar-code">B7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase B &bull; B1</div>
+      <h1>Conceptualization Methods</h1>
+      <p class="lead">
+        Exploring diverse solution directions for under-vehicle tool organization, retention,
+        and accessibility through Brainstorming, Design Heuristics, Combinational Tables,
+        &ldquo;Worst Idea Ever,&rdquo; and AI-supported concept generation.
+      </p>
+
+      <section class="content-section" id="overview">
+        <h2>Conceptualization Overview</h2>
+        <p>
+          In order to explore different ways to address the problem we identified, we utilized
+          several concept-generation techniques. These included <strong>Brainstorming</strong>,
+          <strong>Design Heuristics</strong>, <strong>Combinational Tables</strong>,
+          <strong>&ldquo;Worst Idea Ever,&rdquo;</strong> and <strong>AI-supported concept
+          generation</strong>. Each method allowed us to approach the problem from a different
+          perspective and explore potential solutions to the functional needs of the product. By
+          using these methods, we generated a variety of ideas that we could compare, combine,
+          modify, and eventually narrow down into a selected concept.
+        </p>
+        <p>
+          The ideas generated throughout this process helped establish the foundation for
+          ScissorBoard. Although not every idea made it into the final product, many influenced
+          its main functions, particularly tool organization, accessibility, and the ability to
+          position tools near the user&rsquo;s working area. The final design continued to develop
+          through concept selection, detailed design, and prototype refinement.
+        </p>
+      </section>
+
+      <section class="content-section" id="method-1-brainstorming">
+        <h2>Method #1: Brainstorming</h2>
+        <p>
+          A formal team brainstorming session following individual brainstorming was incredibly
+          useful in allowing us to combine ideas and create novel and more creative solutions. We
+          prepared for team brainstorming by first having each team member develop an idea prior to
+          the meeting. When we met, we began by sharing our individual ideas and then engaged in
+          a free-flowing conversation. During this conversation, we made sure not to reject one
+          another&rsquo;s solutions, as we understood that every idea could be a stepping stone
+          toward a better and potentially final solution.
+        </p>
+
+        <h3>Individual Ideas Brought into Brainstorming</h3>
+        <ul>
+          <li><strong>Jonathan:</strong> Over-Chest Tool Chest Strapper</li>
+          <li><strong>Majid:</strong> Magnetic Rolling Creeper Tray</li>
+          <li><strong>Jace:</strong> Under-Car Shadow Light Mat</li>
+          <li><strong>Carolina:</strong> Flex-Arm Magnetic Tool Wand</li>
+          <li><strong>Natoria:</strong> Wheel-Well Suction Tool Supply</li>
+        </ul>
+
+        <div class="card-grid">
+          <article class="info-card">
+            <h3>Potential Solution #1: Magnetic Modular Tool-Vault (Chassis Vault)</h3>
+            <p>
+              We explored combining the magnetic creeper tray with the under-vehicle tool mat by
+              adding magnets to the back, allowing the apparatus to attach to the underside of a
+              vehicle. A flexible design would conform to curved or irregular surfaces, while
+              fabric pockets and sleeves would secure tools and reduce the risk of falling
+              objects. This concept offered adaptable and accessible tool storage.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Potential Solution #2: The &ldquo;Creeper-Arm&rdquo; Adjustable Span Arm</h3>
+            <p>
+              We combined Natoria&rsquo;s wheel-well tool board with Carolina&rsquo;s telescoping
+              arm to improve tool accessibility. The board would hold tools and hardware and attach
+              to the vehicle using a mounting mechanism, while the adjustable arm would allow users
+              to move it closer for loading and retrieval or farther away when it interfered with
+              their work. This combined the benefit of loading tools outside the working position
+              with convenient access underneath the vehicle. A physical clamp would likely provide
+              more secure attachment than suction cups.
+            </p>
+          </article>
+        </div>
+
+        <h3>Influence on the Final Concept</h3>
+        <p>
+          Brainstorming introduced several ideas that continued to influence our design direction.
+          The magnetic tool storage and fabric sleeves helped us consider different ways to retain
+          tools, while the adjustable arm and tool board concepts introduced the importance of
+          positioning tools closer to the user. We did not retain the original magnetic chassis
+          attachment or telescoping arm as the final configuration. Instead, the broader idea of
+          an organized tool board that could be repositioned developed into the rail-based system
+          used in ScissorBoard.
+        </p>
+      </section>
+
+      <section class="content-section" id="method-2-design-heuristics">
+        <h2>Method #2: Design Heuristics</h2>
+        <p>
+          By the time we began leveraging the creativity of Design Heuristics cards, we had
+          already conducted our team brainstorming and mind-mapping sessions. Therefore, we looked
+          for Design Heuristics that would force us to expand into areas we had not previously
+          considered. We conducted this exercise as a team, and the first card we pulled read
+          <strong>&ldquo;Attach to User.&rdquo;</strong> We found this to be applicable to the
+          problem at hand because it encouraged us to consider attachment options that did not
+          involve attaching our product to the vehicle. The design question this ultimately looked to
+          solve was accessibility in different positions underneath the vehicle. By attaching the
+          product to the user, we could potentially ensure that tools remained accessible as the
+          user moved.
+        </p>
+        <ul>
+          <li>
+            <strong>Wearable Vest:</strong> The first potential solution we developed was a
+            wearable vest with pockets and sleeves located on the front. This would allow the user
+            to load tools and hardware into multiple pockets while preparing for under-car work and
+            retain access after moving underneath the vehicle, partially influenced by market
+            surveys showing many people put parts and tools in their pants pockets during
+            automotive repairs.
+          </li>
+          <li>
+            <strong>Armband:</strong> Another solution we discussed was an armband that would keep
+            tools close to the user&rsquo;s hands for maximum accessibility, also influenced by
+            DIYers storing items in pockets. We struggled to brainstorm more value-added
+            additions to this idea because similar products already existed and were popular in
+            automotive repair, capacity was limited, and increasing capacity could limit user
+            comfort or interfere with sight lines and available workspace.
+          </li>
+        </ul>
+
+        <h3>Influence on the Final Concept</h3>
+        <p>
+          The wearable vest and armband were not carried forward because of their limited storage
+          capacity and potential to interfere with user movement and comfort. However, this
+          exercise reinforced the importance of keeping tools within reach as the user changes
+          position. Rather than attaching the product directly to the user, ScissorBoard addresses
+          accessibility through a separate tool-storage system that can be positioned near the
+          working area.
+        </p>
+      </section>
+
+      <section class="content-section" id="method-3-combinational-tables">
+        <h2>Method #3: Combinational Tables</h2>
+        <p>
+          We found the combinational tables to be extremely useful because they provided a
+          structured method of creating concepts while addressing all of our critical functions. We
+          conducted this exercise by listing our critical functions and independently identifying
+          different methods of accomplishing each subfunction. We were then able to create new
+          solutions to our overall problem by combining different solutions for each critical
+          function.
+        </p>
+        <p>
+          The main functions we addressed in this exercise (determined through interview
+          experiences and survey research) were:
+        </p>
+        <ul>
+          <li>Accept and retain tools</li>
+          <li>Position tools so they can be located</li>
+          <li>Identify locations of specific hardware</li>
+          <li>Allow users to retrieve items without moving</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Critical Function</th>
+                <th>Subfunction Options Explored</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Accept and retain tools</strong></td>
+                <td>Velcro pads with tool sleeves, tools that snap into place, built-in fabric sleeves, segmented boards with slots</td>
+              </tr>
+              <tr>
+                <td><strong>Position tools so they can be located</strong></td>
+                <td>Vertical tool boards, magnetic pads that attach to the vehicle, suction cups, movable rail rack</td>
+              </tr>
+              <tr>
+                <td><strong>Identify locations of specific hardware</strong></td>
+                <td>Lettering etched onto the board, symbols, chalkboard areas for personal labels, see-through boards for visual identification</td>
+              </tr>
+              <tr>
+                <td><strong>Allow users to retrieve items without moving</strong></td>
+                <td>Wrist-tethered tool boards, remote-controlled forward and backward movement, tool holders positioned flush with the vehicle, wearable tool holders</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Through this process, we created three new concepts named <strong>Track Board</strong>,
+          <strong>Tool Runner</strong>, and <strong>Car Caddy</strong>. Since this process was
+          completed later in the concept-generation process, we wanted to ensure that the ideas were
+          not simply repeats of previously conceived concepts.
+        </p>
+
+        <h3>Influence on the Final Concept</h3>
+        <p>
+          The combinational table was especially influential because it helped us identify the
+          movable rail rack as a potential way to position tools near the user. The rail-based
+          positioning idea was carried forward and developed into the rail system used in
+          ScissorBoard. The different tool-retention and identification ideas also helped us
+          evaluate how tools and hardware could be organized on the board.
+        </p>
+        <p>
+          Not every solution from the matrix was incorporated. For example, attaching the system
+          directly to the vehicle through magnets or suction cups was not carried forward as the
+          final positioning method. Similarly, remote-controlled movement and wearable tool
+          holders were not selected. The matrix helped us separate the individual functions the
+          product needed to perform from the different ways those functions could be accomplished.
+        </p>
+      </section>
+
+      <section class="content-section" id="method-4-worst-idea">
+        <h2>Method #4: &ldquo;Worst Idea Ever&rdquo;</h2>
+        <p>
+          For this activity, we passed a brick around the group, and whoever was holding it would
+          name a characteristic that would make our product the worst possible solution to the
+          problem at hand. Each person could introduce a new characteristic or build on what someone
+          else had said. We used our critical functions, along with the needs identified through our
+          interviews and survey, to guide the conversation. The main design question was how a
+          tool-storage product could make accessing tools under a vehicle even more difficult,
+          uncomfortable, or frustrating for the user. We later revisited what had been said during
+          the activity and took notes based on our recollection of the discussion.
+        </p>
+        <p>
+          We began by considering characteristics of the brick itself, including its weight,
+          rigidity, and the space it would take up underneath a vehicle. This led us to imagine a
+          large, heavy tool holder that blocked the user&rsquo;s view and was difficult to
+          reposition, encouraging us to explore smaller profiles and more flexible materials. We
+          also discussed a product where tools either fell out whenever it was moved or were
+          attached so strongly that the user could not easily remove them. The
+          <strong>flypaper idea</strong> took this further by imagining tools stuck directly to the
+          underside of the vehicle. These examples helped us consider how pockets, sleeves, and
+          other releasable retention methods could balance securing tools with allowing easy
+          retrieval.
+        </p>
+        <p>
+          As we continued passing the brick, we considered a tool holder that was always in the
+          wrong position or moved away whenever the user tried to reach it. The
+          <strong>roller-coaster idea</strong> exaggerated this by sending tools around a track
+          underneath the vehicle. Although this began as an intentionally inconvenient interaction,
+          it opened up discussion about guided movement and allowing the user to control where
+          their tools were positioned. This gave us additional ways to think about bringing tools
+          toward the user while keeping the apparatus from interfering with the repair.
+        </p>
+
+        <h3>Influence on the Final Concept</h3>
+        <p>
+          The activity helped us identify several design considerations that carried into later
+          concept development. The discussion of weight and size reinforced the importance of
+          keeping the product practical for use in a restricted workspace. The flypaper idea
+          encouraged further consideration of tool-retention methods, while the roller-coaster idea
+          helped introduce the concept of guided movement along a rail system.
+        </p>
+        <p>
+          The roller-coaster concept itself was not carried forward literally. Instead, the useful
+          part of the idea was modified into a manually controlled sliding board along a rail
+          system. This allowed the user to reposition the tools without requiring a complicated
+          automated movement system. The activity was useful because exaggerating undesirable
+          characteristics helped us recognize design questions that were less obvious during regular
+          brainstorming.
+        </p>
+      </section>
+
+      <section class="content-section" id="method-5-ai">
+        <h2>Method #5: AI-Supported Concept Generation</h2>
+        <p>
+          We used ChatGPT as an additional brainstorming partner to help expand the number and
+          variety of concepts we generated. Rather than asking it to develop one final product, we
+          provided our primary product function and asked it to explore each critical subfunction
+          individually. These included accepting and retaining tools, storing used hardware,
+          allowing users to retrieve items without leaving their working position, identifying tool
+          locations, accommodating tools of different sizes and weights, and positioning the
+          product around or underneath a vehicle. After exploring these functions individually, we
+          asked the AI to combine them into complete product concepts.
+        </p>
+        <p>
+          The design question guiding this activity was how to keep tools and hardware organized,
+          identifiable, and within reach while a user works in a difficult or restricted position
+          underneath a vehicle. Our prompts drew on the functional decomposition we had completed
+          earlier, along with information from our interviews and survey responses. We also
+          considered our previous brainstorming, Design Heuristics, and combinational table
+          results to assess whether the AI was producing new concepts or repeating ideas we had
+          already developed.
+        </p>
+        <p>
+          The AI generated ideas involving magnetic panels, adjustable clamps, flexible pockets,
+          modular bins, removable trays, color-coded compartments, LED identification, retractable
+          tool tethers, rolling platforms, and articulating arms. It also generated six complete
+          concepts:
+        </p>
+        <ul>
+          <li>Low-Profile Rolling Tool Tray</li>
+          <li>Modular Rolling Tool Caddy</li>
+          <li>Magnetic and Clamp-On Tool Caddy</li>
+          <li>Adjustable-Height Tool Stand</li>
+          <li>Foldable Portable Tool Station</li>
+          <li>Flexible Tool Roll with a Rigid Base</li>
+        </ul>
+        <p>
+          Some suggestions resembled ideas we had already developed, especially the magnetic tray
+          and rolling tool platform. Others, such as electronic inventory tracking,
+          interchangeable identification clips, foot-operated releases, and combining magnetic and
+          mechanical attachment methods, expanded areas we had not explored in as much detail.
+        </p>
+
+        <h3>Influence on the Final Concept</h3>
+        <p>
+          This activity influenced our later concept development by highlighting ideas that appeared
+          repeatedly across multiple methods and seemed worth further exploration. Low-profile
+          designs, removable trays, modular storage, and ways to move tools closer to the user
+          continued to stand out as useful features. The AI results also reminded us that magnetic
+          attachment alone may not work with every vehicle, making a clamp or other mechanical
+          attachment method worth considering.
+        </p>
+        <p>
+          We did not directly incorporate the AI-generated concepts as complete designs. Instead,
+          we used them as additional possibilities to compare against our customer needs and project
+          constraints. Ideas such as automated inventory tracking and remote-controlled tool
+          movement were not selected because they added complexity beyond the main purpose of the
+          product. The more practical ideas around tool organization and adjustable positioning
+          remained relevant to the development of ScissorBoard.
+        </p>
+      </section>
+
+      <section class="content-section" id="overall-influence">
+        <h2>Overall Concept Development and Influence on the Final Product</h2>
+        <p>
+          Across the five methods, several common ideas continued to appear: keeping tools
+          organized, making tools easy to identify, reducing the distance users need to reach, and
+          allowing the storage system to be repositioned. These common themes helped us narrow the
+          design space and identify the functions that were most important to carry into concept
+          selection.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Summary of Concept Evolution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ideas Retained in the Final Concept</strong></td>
+                <td>
+                  <ul>
+                    <li>A dedicated board for organizing tools and small hardware.</li>
+                    <li>A rail system that allows the board to slide and be repositioned.</li>
+                    <li>The goal of keeping tools accessible near the user&rsquo;s working position.</li>
+                    <li>A focus on practical tool retention and organization.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ideas Combined or Modified</strong></td>
+                <td>
+                  <ul>
+                    <li>The movable rail rack from the combinational table and the guided movement explored during &ldquo;Worst Idea Ever&rdquo; were developed into the sliding rail system.</li>
+                    <li>Earlier tool-board and tool-storage concepts were combined into a single organized board that could be positioned near the user.</li>
+                    <li>The original concept of adjustable positioning was developed further through the addition of two electric hydraulic scissor lifts, one on each side of the structure, to raise and lower the rail and board assembly.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ideas Rejected and Why</strong></td>
+                <td>
+                  <ul>
+                    <li>Wearable vests and armbands were not selected because of limited storage capacity and potential interference with comfort and movement.</li>
+                    <li>Magnetic or suction-cup attachment directly to the vehicle was not selected as the final positioning approach.</li>
+                    <li>The roller-coaster concept was not used literally because its movement would be unnecessarily complicated; only the useful idea of guided, controlled movement was retained.</li>
+                    <li>More complex AI-generated features, such as electronic inventory tracking and automated tool movement, were not prioritized because they added complexity beyond the primary product functions.</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Later Refinements Through Detailed Design</h3>
+        <p>
+          The concept continued to change after the initial concept-generation activities and Gate
+          Review 2. The current design uses two electric hydraulic scissor lifts positioned on
+          opposite sides of the structure instead of the earlier proposed lifting arrangement. The
+          lifts raise and lower the rail system, while the sliding board continues to move along the
+          rails. This represents a significant refinement of the original adjustable-positioning
+          idea rather than a feature that was fully developed during the initial brainstorming
+          activities.
+        </p>
+        <p>
+          These later changes demonstrate how our concept evolved from a collection of possible
+          solutions into a more defined product architecture. Detailed design and prototype
+          development allowed us to refine the lifting approach while retaining the original goal of
+          providing organized, accessible tools during automotive work.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
