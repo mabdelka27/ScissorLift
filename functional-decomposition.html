@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable Capstone | B2 — Functional Decomposition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>LiftTable <span>Capstone</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a class="active" href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+          <li><a href="phase-b-social-impact.html"><span class="sidebar-code">B7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase B &bull; B2</div>
+      <h1>Functional Decomposition</h1>
+      <p class="lead">
+        Breaking down ScissorBoard&rsquo;s overall purpose into primary and auxiliary functions,
+        system boundaries, material/energy/information flows, potential losses, and functional
+        architecture.
+      </p>
+
+      <!-- [INSERT FUNCDECOMP1 HERE] -->
+      <figure class="media-card" id="funcdecomp1">
+        <img src="assets/funcdecomp1.png" alt="Functional Decomposition diagram for ScissorBoard" />
+        <figcaption>
+          <strong>Figure 1. Functional Decomposition Diagram.</strong> Mapping ScissorBoard&rsquo;s
+          overall function, primary functions, supporting functions, and system flows.
+        </figcaption>
+      </figure>
+
+      <section class="content-section" id="overall-primary-functions">
+        <h2>Overall Function and Primary Functions</h2>
+        <p>
+          The overall function of ScissorBoard is to improve access to tools and hardware during
+          automotive maintenance tasks by keeping items organized, identifiable, and within reach.
+          The goal is to reduce interruptions and unnecessary movement while the user works
+          underneath a vehicle.
+        </p>
+        <p>We divided this overall function into four primary functions:</p>
+        <ul>
+          <li><strong>Retain items:</strong> Receive, separate, organize, and secure tools and hardware on the tool board.</li>
+          <li><strong>Position items:</strong> Raise and lower the rail assembly using two electric hydraulic scissor lifts and allow the tool board to slide along the rail system.</li>
+          <li><strong>Communicate locations:</strong> Associate tools and hardware with identifiable locations so users can recognize where items are stored.</li>
+          <li><strong>Enable retrieval:</strong> Provide access to tools and hardware so users can retrieve and return items while remaining in their working position.</li>
+        </ul>
+        <p>
+          These functions work together to provide the intended customer benefit. The retention
+          function keeps tools and hardware organized, positioning brings them closer to the user,
+          location cues reduce the time spent searching, and retrieval allows the user to access
+          items without repeatedly leaving the work area.
+        </p>
+      </section>
+
+      <section class="content-section" id="inputs-outputs-boundaries">
+        <h2>Inputs, Outputs, and System Boundaries</h2>
+        <p>
+          The main material inputs are the tools and hardware loaded onto the board, including items
+          returned during the task. These items enter the product when the user loads them, remain
+          supported and organized during use, and leave when retrieved or unloaded.
+        </p>
+        <p>
+          The energy inputs include electrical energy used by the two electric hydraulic scissor
+          lifts and mechanical work supplied by the user. Electrical energy powers the hydraulic
+          lifting system to raise and lower the rail assembly. The user supplies mechanical effort
+          when loading and retrieving tools and when manually sliding the board along the rails.
+        </p>
+        <p>
+          Information enters through the user&rsquo;s selection of tools, desired board position,
+          and operation of the lift controls. The arrangement of tools and hardware provides visual
+          location and identity cues that help the user identify and retrieve the correct item.
+        </p>
+        <p>
+          The product boundary contains the tool board, rail system, two electric hydraulic scissor
+          lifts, support structure, lifting controls, and associated retention features. The user,
+          vehicle, tools and hardware before loading, and surrounding workspace interact with the
+          product from outside this boundary. The product is intended to organize and position tools
+          only; it does not support the vehicle or replace approved vehicle-support equipment.
+        </p>
+      </section>
+
+      <section class="content-section" id="flows">
+        <h2>Material, Energy, and Information Flows</h2>
+        <p>The three main flows through ScissorBoard are:</p>
+        <ul>
+          <li>
+            <strong>Material flow:</strong> Tools and hardware enter the system when loaded onto the
+            board. They are retained and organized during use, then removed when retrieved or
+            returned to their storage location. Dropped items and material released through wear
+            represent unintended material outputs.
+          </li>
+          <li>
+            <strong>Energy flow:</strong> Electrical energy powers the hydraulic lifting system, which
+            converts electrical energy into hydraulic and then mechanical energy to raise or lower
+            the two scissor lifts. The user supplies additional mechanical energy to slide the board
+            along the rails and handle tools. Energy may be temporarily stored through the position
+            of the raised assembly and is dissipated through friction, deformation, heat, and sound.
+          </li>
+          <li>
+            <strong>Information flow:</strong> The user provides information by selecting tools,
+            choosing their placement, and operating the lifting controls. The arrangement and
+            identification of stored items provide visual cues about item identity and location. The
+            user uses these cues to determine which item to retrieve and where it is located.
+          </li>
+        </ul>
+      </section>
+
+      <section class="content-section" id="primary-auxiliary-functions">
+        <h2>Primary and Auxiliary Functions</h2>
+        <p>
+          The four primary functions are supported by additional functions that allow the product to
+          operate reliably and safely.
+        </p>
+
+        <div class="card-grid">
+          <article class="info-card">
+            <h3>Primary Functions</h3>
+            <ul>
+              <li>Receive and retain tools and hardware.</li>
+              <li>Raise and lower the rail assembly.</li>
+              <li>Slide and position the tool board along the rails.</li>
+              <li>Communicate tool and hardware locations.</li>
+              <li>Provide access for tool retrieval and return.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Auxiliary Functions</h3>
+            <ul>
+              <li>Support the weight of the board and its intended tool load.</li>
+              <li>Guide the board during sliding movement.</li>
+              <li>Provide structural stability while the lifting system is operating and holding position.</li>
+              <li>Convert electrical energy into hydraulic lifting motion.</li>
+              <li>Allow the user to control the raising and lowering operation.</li>
+              <li>Accommodate tools and hardware of different sizes and shapes.</li>
+              <li>Protect nearby surfaces and reduce unintended contact or interference.</li>
+              <li>Limit wear and maintain reliable operation over repeated use.</li>
+            </ul>
+          </article>
+        </div>
+
+        <p>
+          The two electric hydraulic scissor lifts and the rail system are especially important
+          because they perform different positioning functions. The lifts provide vertical
+          adjustment, while the rails provide horizontal sliding movement. Together, they allow the
+          user to adjust the tool board&rsquo;s position relative to the work area.
+        </p>
+      </section>
+
+      <section class="content-section" id="value-and-losses">
+        <h2>Customer Value and Likely Losses</h2>
+        <p>
+          The four primary functions most directly influence customer value. Retention keeps tools
+          and hardware available, positioning keeps them within reach, location cues reduce
+          searching, and retrieval allows the user to continue working from the same position.
+        </p>
+        <p>
+          The positioning function also introduces additional engineering considerations. The two
+          electric hydraulic scissor lifts must raise and lower the rail assembly reliably, while the
+          rail system must allow the board to slide without unwanted movement or interference. The
+          lifting system must also maintain a stable and appropriate position while the user
+          accesses tools.
+        </p>
+        <p>
+          Likely losses include mechanical energy dissipated through friction in the lifting and
+          sliding mechanisms, as well as heat and sound generated during operation. Material losses
+          may occur through dropped tools, spilled hardware, or wear particles. Unclear location
+          cues can cause misidentification, searching, and repeated reaching. Other potential
+          hazards include uneven lifting, loss of stability, unintended board movement, contact with
+          the user, damage to vehicle surfaces, and interference with the surrounding workspace.
+        </p>
+        <p>
+          Supporting and auxiliary functions address these risks through structural support,
+          controlled lifting, guided sliding, item retention, and protection of nearby surfaces.
+          Normal operation does not require a consumable material or a deliberate waste stream.
+        </p>
+      </section>
+
+      <section class="content-section" id="architecture">
+        <h2>Concept Generation and Functional Architecture</h2>
+        <p>
+          The decomposition gave us a way to generate alternatives for each function. Retention could
+          use magnetic attraction, pockets, sleeves, or snap-fit holders. Positioning could be
+          achieved through vehicle-supported, body-supported, or ground-supported arrangements.
+          Identification could use labels, symbols, or defined locations, while retrieval could use
+          fixed access or controlled movement.
+        </p>
+        <p>
+          These alternatives helped us combine individual solutions into complete concepts while
+          checking that each critical function was covered. The movable rail concept was carried
+          forward into ScissorBoard, allowing the board to slide toward the user&rsquo;s working
+          position. During later detailed design, the vertical positioning function was developed
+          into a system using two electric hydraulic scissor lifts, one on each side of the
+          structure.
+        </p>
+        <p>
+          The final functional architecture therefore consists of the tool-retention board, sliding
+          rail system, two electric hydraulic scissor lifts, support structure, and lifting
+          controls. Each subsystem contributes to one or more functions, and the subsystems
+          interact to organize, position, and provide access to tools and hardware. This revision
+          preserves the original purpose and primary functions from Activity 16a while updating the
+          energy flow, positioning functions, system boundaries, and subsystem relationships to
+          reflect the current product design.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
