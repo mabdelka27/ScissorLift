@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LiftTable Capstone | 3D Explorer</title>
   <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html">LiftTable <span>Capstone</span></a>
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>LiftTable <span>Capstone</span></span>
+    </a>
     <nav class="topnav" aria-label="Primary Navigation">
       <a class="active" href="3d-explorer.html">3D Explorer</a>
       <a href="portfolio.html">Portfolio</a>
@@ -20,9 +31,21 @@
       <div class="eyebrow">CAD &amp; Exploded Assembly</div>
       <h1>3D Explorer</h1>
       <p class="lead">
-        Interactive 3D model and exploded view for our liftable under-car tool table will be
-        added here once the CAD assembly is finalized.
+        Drag to orbit, scroll to zoom, and right-drag (or two-finger drag) to pan across the
+        scissor lift and sliding magnetic-bottom tool board assembly.
       </p>
+    </section>
+
+    <section class="viewer-panel" aria-label="Interactive 3D Model Viewer">
+      <model-viewer
+        id="lift-viewer"
+        src="assets/assembly.glb"
+        alt="3D model of the VEVOR electric scissor lift and sliding magnetic-bottom tool board"
+        camera-controls
+        auto-rotate
+        shadow-intensity="1"
+        exposure="1"
+      ></model-viewer>
     </section>
   </main>
 </body>
