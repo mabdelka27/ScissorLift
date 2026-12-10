@@ -569,3 +569,60 @@ h1 {
   accent-color: var(--amber-bright);
   cursor: pointer;
 }
+
+.page-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.phase-sidebar {
+  position: sticky;
+  top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem;
+  background: rgba(24, 27, 33, 0.82);
+  border: 1px solid var(--steel-border);
+  border-radius: 8px;
+}
+
+.sidebar-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber-bright);
+  margin-bottom: 0.35rem;
+}
+
+.phase-sidebar a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.88rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 5px;
+}
+
+.phase-sidebar a:hover,
+.phase-sidebar a.active {
+  color: var(--ink);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+@media (max-width: 860px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-sidebar {
+    position: static;
+  }
+}
+
