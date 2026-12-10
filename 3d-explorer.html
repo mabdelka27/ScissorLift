@@ -37,6 +37,13 @@
     </section>
 
     <section class="viewer-panel" aria-label="Interactive 3D Model Viewer">
+      <div class="viewer-controls" aria-label="Model Color Presets">
+        <button type="button" class="color-btn active" data-preset="shop">Black Lifts &amp; Board / Grey Handles &amp; Rails</button>
+        <button type="button" class="color-btn" data-preset="all-black">All Matte Black</button>
+        <button type="button" class="color-btn" data-preset="all-grey">All Grey</button>
+        <button type="button" class="color-btn" data-preset="original">Original Export</button>
+      </div>
+
       <model-viewer
         id="lift-viewer"
         src="assets/copy_FINALASSEMBLY;).glb"
@@ -48,5 +55,63 @@
       ></model-viewer>
     </section>
   </main>
+
+  <script>
+    const viewer = document.getElementById("lift-viewer");
+    const buttons = document.querySelectorAll(".color-btn");
+    let activePreset = "shop";
+
+    const BLACK = [0.08, 0.09, 0.11, 1];
+    const GREY = [0.52, 0.56, 0.62, 1];
+
+    function applyPreset(preset) {
+      if (!viewer.model || preset === "original") return;
+
+      viewer.model.materials.forEach((material) => {
+        const matName = (material.name || "").toLowerCase();
+
+        if (preset === "all-black") {
+          material.pbrMetallicRoughness.setBaseColorFactor(BLACK);
+          return;
+        }
+
+        if (preset === "all-grey") {
+          material.pbrMetallicRoughness.setBaseColorFactor(GREY);
+          return;
+        }
+
+        if (matName.includes("handle") || matName.includes("rail")) {
+          material.pbrMetallicRoughness.setBaseColorFactor(GREY);
+        } else {
+          material.pbrMetallicRoughness.setBaseColorFactor(BLACK);
+        }
+      });
+    }
+
+    viewer.addEventListener("load", () => {
+      console.log(
+        "GLB materials:",
+        viewer.model.materials.map((mat, i) => ({
+          index: i,
+          name: mat.name || `Material_${i}`
+        }))
+      );
+      applyPreset(activePreset);
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePreset = btn.dataset.preset;
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        if (activePreset === "original") {
+          viewer.src = viewer.getAttribute("src");
+        } else {
+          applyPreset(activePreset);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
