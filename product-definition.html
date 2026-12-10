@@ -21,7 +21,7 @@
     </a>
     <nav class="topnav" aria-label="Primary Navigation">
       <a href="3d-explorer.html">3D Explorer</a>
-      <a href="portfolio.html">Portfolio</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
     </nav>
   </header>
 
@@ -30,29 +30,761 @@
       <div class="eyebrow">A3 — Product Definition</div>
       <h1>Product Definition</h1>
       <p class="lead">
-        <!-- Paste your A3 product definition summary / elevator statement here -->
-        VEVOR electric scissor lift paired with an aluminum and magnetic-bottom tool board
-        designed for automotive DIY workflows.
+        Scissor-Board is a tool-accessibility and organization solution designed for automotive
+        repair underneath a vehicle—keeping tools and small hardware organized, visible, secure,
+        and within immediate reach in confined workspaces.
       </p>
     </section>
 
-    <section class="content-section" aria-label="System Overview and Engineering Targets">
-      <h2>System Overview &amp; Key Targets</h2>
-      <!-- Paste your A3 problem statement, user needs, and engineering specifications here -->
+    <!-- 1. Product Purpose -->
+    <section class="content-section" id="product-purpose">
+      <h2>1. Product Purpose</h2>
+      <p>
+        Scissor-Board is being developed as a tool-accessibility and organization solution for
+        people performing automotive repair work underneath a vehicle. The purpose of the product
+        is to help users keep tools and small hardware organized, visible, secure, and within reach
+        while working in confined spaces.
+      </p>
+      <p>
+        The opportunity comes from our preliminary customer research. In a survey of 24 respondents,
+        <strong>75%</strong> identified lost time as an inconvenience when leaving their working
+        position, <strong>81%</strong> of respondents who answered the frequency question reported
+        leaving their position at least twice per task, and <strong>66.7%</strong> reported that
+        small parts become mixed together or disorganized. Respondents also described using
+        workarounds such as pockets, rolling trays, and baking sheets.
+      </p>
+      <p>
+        These findings suggest that users need a more convenient way to access and organize tools
+        during automotive maintenance. Rather than simply providing additional storage,
+        Scissor-Board is intended to address the interruption that occurs when users need to leave
+        their working position to retrieve an inaccessible tool or part.
+      </p>
+      <p>
+        The product is currently being developed as a course prototype. Its final form, attachment
+        method, dimensions, materials, and storage capacity will be determined through engineering
+        analysis, customer feedback, and prototype testing. The team will prioritize features that
+        directly address the identified customer needs rather than introducing additional features
+        without supporting evidence.
+      </p>
+    </section>
+
+    <!-- 2. Target Customers and Stakeholders -->
+    <section class="content-section" id="stakeholders">
+      <h2>2. Target Customers and Stakeholders</h2>
+      <p>
+        The primary target customer is the automotive DIYer who performs routine maintenance and
+        repairs underneath their vehicle in a residential garage or driveway. These users typically
+        work independently and need a convenient way to organize and access tools without
+        repeatedly leaving their working position.
+      </p>
+      <p>
+        Professional mechanics and automotive enthusiasts represent potential secondary customer
+        segments. Although their work environments may differ from those of home DIYers, they
+        experience similar challenges involving tool accessibility, organization, and limited
+        workspace. The product definition also considers the other stakeholders involved in
+        developing, producing, and using the product:
+      </p>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>Primary Users &amp; Purchasers — Automotive DIYers</h3>
+          <ul>
+            <li>Need tools and hardware to remain organized and accessible.</li>
+            <li>Value time savings, ease of use, and minimal setup.</li>
+            <li>Need the product to fit within confined automotive workspaces.</li>
+            <li>Evaluate whether the product provides enough convenience to justify purchasing it.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Secondary Users — Professional Mechanics &amp; Enthusiasts</h3>
+          <ul>
+            <li>Provide additional perspectives on tool accessibility and workspace organization.</li>
+            <li>May have higher expectations for durability and repeated use.</li>
+            <li>Can provide feedback on the product's potential use in professional environments.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Producers &amp; Design Team — Project Team</h3>
+          <ul>
+            <li>Responsible for designing, prototyping, testing, and documenting the product.</li>
+            <li>Must work within a maximum <strong>$400 prototype budget</strong>.</li>
+            <li>Must ensure the design can be manufactured and assembled using available materials, tools, and fabrication resources.</li>
+            <li>Must complete development and validation within the semester.</li>
+            <li>Must consider safety, component availability, assembly complexity, and overall feasibility.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Commercial Manufacturers &amp; Retailers</h3>
+          <ul>
+            <li>Evaluate the potential for manufacturing, distribution, and commercial adoption.</li>
+            <li>Consider material selection, manufacturing processes, component costs, durability, and product appeal.</li>
+            <li>Would require a design that can be consistently produced and assembled.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h3>Safety &amp; Regulatory Stakeholders</h3>
+          <ul>
+            <li>Influence requirements related to safe use, workspace clearance, stability, and compatibility with approved vehicle-support equipment.</li>
+            <li>The product must not interfere with jack stands, vehicle lifts, or other vehicle-support systems.</li>
+            <li>The product must never be used to support a vehicle or a person.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Key Drivers of Success -->
+    <section class="content-section" id="key-drivers">
+      <h2>3. Key Drivers of Success</h2>
+      <p>
+        The most important customer-related drivers are making tools easy to reach, identify,
+        retrieve, and return while keeping small hardware organized and secure. Our survey findings
+        support the importance of lost time and organization, and feature-priority results placed
+        reachability and low setup effort ahead of several other preferences—establishing that the
+        product's main value comes from improving workflow efficiency rather than simply providing
+        another storage location.
+      </p>
       <ul>
-        <li><strong>Target Tool Load:</strong> 25 lb</li>
-        <li><strong>Structural Safety Factor Target:</strong> SF &ge; 3.0</li>
-        <li><strong>Core Architecture:</strong> Electric scissor lift base with a sliding magnetic-bottom tool board</li>
+        <li><strong>Tool Accessibility:</strong> Frequently used tools should remain within immediate reach while the user is working underneath a vehicle.</li>
+        <li><strong>Organization and Visibility:</strong> Small hardware and tools should remain separated and easy to identify.</li>
+        <li><strong>Retention and Stability:</strong> Items should remain in place during normal product use and repositioning.</li>
+        <li><strong>Ease of Use:</strong> The product should require minimal setup and allow users to retrieve and return items without unnecessary effort.</li>
+        <li><strong>Workspace Compatibility:</strong> The product must accommodate limited vehicle clearance without obstructing the user's movement.</li>
+        <li><strong>Durability and Maintenance:</strong> Materials and construction should withstand repeated use and exposure to common automotive contaminants such as dirt, motor oil, and grease.</li>
+      </ul>
+      <p>
+        The design must also be feasible to manufacture within the team's available resources. A
+        design that provides excellent functionality but requires unavailable components, excessive
+        fabrication time, or costs beyond the project budget would not be a successful course
+        prototype.
+      </p>
+    </section>
+
+    <!-- 4. Quality Function Deployment (QFD) -->
+    <section class="content-section" id="qfd">
+      <h2>4. Quality Function Deployment (QFD)</h2>
+      <p>
+        The Quality Function Deployment (QFD) translates customer needs and stakeholder
+        requirements into measurable engineering characteristics. It provides a structured way to
+        determine which technical characteristics have the greatest influence on customer
+        satisfaction and how the product should be evaluated.
+      </p>
+      <p>
+        Our QFD uses relationship strengths of <strong>9</strong>, <strong>3</strong>, and
+        <strong>1</strong> to represent strong, moderate, and weak relationships between customer
+        requirements and engineering characteristics, alongside a competitive benchmarking section
+        to compare existing tool-storage approaches against the intended product requirements.
+      </p>
+
+      <figure class="media-card">
+        <img src="assets/qfd.png" alt="Quality Function Deployment (QFD) matrix for Scissor-Board" />
+        <figcaption>
+          <strong>Figure 1. Quality Function Deployment (QFD) for Scissor-Board.</strong> The chart
+          translates customer and project requirements into measurable engineering characteristics,
+          identifies relationships between requirements and technical characteristics, and compares
+          existing products against relevant performance measures.
+        </figcaption>
+      </figure>
+
+      <h3>4.1 Customer Requirements and Importance Weightings</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer Requirement</th>
+              <th>Research or Design Justification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Keeps tools and small hardware organized</td>
+              <td>66.7% reported disorganized small parts</td>
+            </tr>
+            <tr>
+              <td>Makes tools and hardware easy to identify</td>
+              <td>29.2% reported difficulty identifying items</td>
+            </tr>
+            <tr>
+              <td>Keeps frequently used items within reach</td>
+              <td>Reachability received the highest feature priority</td>
+            </tr>
+            <tr>
+              <td>Makes tools and hardware easy to retrieve and return</td>
+              <td>75% identified lost time as the primary inconvenience</td>
+            </tr>
+            <tr>
+              <td>Keeps tools and hardware secure during work</td>
+              <td>29.2% reported risk of dropping or losing parts</td>
+            </tr>
+            <tr>
+              <td>Prevents items from falling or rolling away</td>
+              <td>33.3% reported tools moving or rolling away</td>
+            </tr>
+            <tr>
+              <td>Avoids interfering with the user's movement</td>
+              <td>20.8% reported interference with movement</td>
+            </tr>
+            <tr>
+              <td>Is quick to set up and reposition</td>
+              <td>Minimal setup effort was a high-priority feature</td>
+            </tr>
+            <tr>
+              <td>Is easy to use during a repair task</td>
+              <td>Supports the overall goal of maintaining workflow</td>
+            </tr>
+            <tr>
+              <td>Requires little adjustment between tasks or positions</td>
+              <td>Reduces unnecessary setup and repositioning</td>
+            </tr>
+            <tr>
+              <td>Fits within limited space underneath and around a vehicle</td>
+              <td>Addresses confined automotive working environments</td>
+            </tr>
+            <tr>
+              <td>Provides access without obstructing the user</td>
+              <td>Supports reachability and freedom of movement</td>
+            </tr>
+            <tr>
+              <td>Supports work from different positions around the vehicle</td>
+              <td>Allows use during different repair tasks</td>
+            </tr>
+            <tr>
+              <td>Helps reduce interruptions to retrieve tools and hardware</td>
+              <td>81% of frequency-question respondents left their position at least twice</td>
+            </tr>
+            <tr>
+              <td>Withstands repeated use and workshop conditions</td>
+              <td>Long-term product performance requirement</td>
+            </tr>
+            <tr>
+              <td>Is easy to clean after exposure to dirt or grease</td>
+              <td>Reflects the intended automotive work environment</td>
+            </tr>
+            <tr>
+              <td>Can be designed, built, and tested within the semester</td>
+              <td>Project-team constraint</td>
+            </tr>
+            <tr>
+              <td>Fits the team's available time and course workload</td>
+              <td>Project-team constraint</td>
+            </tr>
+            <tr>
+              <td>Keeps prototype spending within the $400 budget</td>
+              <td>Established project budget</td>
+            </tr>
+            <tr>
+              <td>Can be manufactured with available tools, materials, and skills</td>
+              <td>Manufacturing feasibility</td>
+            </tr>
+            <tr>
+              <td>Uses components that can be obtained before build and testing deadlines</td>
+              <td>Component availability</td>
+            </tr>
+            <tr>
+              <td>Can be assembled and maintained safely by the team</td>
+              <td>Safety and production requirement</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The current QFD maintains separate importance weightings for the project team and
+        customer: customer importance reflects the value users place on accessibility,
+        organization, and ease of use, while project-team importance reflects the feasibility of
+        designing, manufacturing, and validating the product within course constraints. Numerical
+        weighting values are retained from the team's original scoring calculations rather than
+        substituting raw survey percentages directly.
+      </p>
+
+      <h3>4.2 Engineering Characteristics</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Engineering Characteristic</th>
+              <th>Metric</th>
+              <th>Unit</th>
+              <th>Direction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Prototype cost</td>
+              <td>Total prototype spending</td>
+              <td>USD ($)</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Design and fabrication time</td>
+              <td>Time required for development</td>
+              <td>Hours</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Assembly time</td>
+              <td>Time required for assembly</td>
+              <td>Minutes</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Setup and repositioning time</td>
+              <td>Time required to prepare or reposition</td>
+              <td>Seconds</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Tool and hardware capacity</td>
+              <td>Number of accommodated items / usable volume</td>
+              <td>Count / in&sup3;</td>
+              <td>Maximize within size constraints</td>
+            </tr>
+            <tr>
+              <td>Tool identification time</td>
+              <td>Time to identify an item</td>
+              <td>Seconds</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Tool retrieval time</td>
+              <td>Time to retrieve a specified item</td>
+              <td>Seconds</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Item retention during movement</td>
+              <td>Percentage of items retained</td>
+              <td>%</td>
+              <td>Maximize</td>
+            </tr>
+            <tr>
+              <td>Load capacity</td>
+              <td>Maximum validated usable load</td>
+              <td>lb</td>
+              <td>Maximize within safe design limits</td>
+            </tr>
+            <tr>
+              <td>Working clearance</td>
+              <td>Available clearance around the product</td>
+              <td>Inches</td>
+              <td>Meet required clearance</td>
+            </tr>
+            <tr>
+              <td>Interference with user movement</td>
+              <td>Number of observed interference events</td>
+              <td>Count</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Mounting compatibility</td>
+              <td>Number of validated configurations</td>
+              <td>Count</td>
+              <td>Maximize where needed</td>
+            </tr>
+            <tr>
+              <td>Cleaning time</td>
+              <td>Time required to clean the product</td>
+              <td>Minutes</td>
+              <td>Minimize</td>
+            </tr>
+            <tr>
+              <td>Resistance to dirt and grease</td>
+              <td>Performance after exposure testing</td>
+              <td>Pass/fail or rating</td>
+              <td>Maximize</td>
+            </tr>
+            <tr>
+              <td>Durability</td>
+              <td>Number of successful test cycles</td>
+              <td>Cycles</td>
+              <td>Maximize</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Unrelated measurements such as airflow and illumination were removed because customer
+        research did not establish a need for either feature. Mounting compatibility is treated
+        initially as a performance requirement rather than assuming magnetic attachment before
+        evaluating working environment, stability, clearance, and repositioning ease.
+      </p>
+
+      <h3>4.3 Relationships Between Customer Needs and Engineering Characteristics</h3>
+      <ul>
+        <li><strong>Organization:</strong> Strongly related to tool and hardware capacity, item retention, and item identification.</li>
+        <li><strong>Reachability:</strong> Strongly related to working clearance, setup/repositioning time, and retrieval time.</li>
+        <li><strong>Easy retrieval &amp; return:</strong> Strongly related to tool identification time and retrieval time.</li>
+        <li><strong>Preventing items from falling/rolling:</strong> Strongly related to item retention and product stability.</li>
+        <li><strong>Avoiding movement interference:</strong> Strongly related to working clearance and overall dimensions.</li>
+        <li><strong>Reducing interruptions:</strong> Strongly related to setup time, identification time, and retrieval time.</li>
+        <li><strong>Withstanding repeated use:</strong> Related to durability, material selection, and resistance to dirt and grease.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Relationship</th>
+              <th>Value</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Strong</td>
+              <td>9</td>
+              <td>Engineering characteristic has a major influence on the customer requirement</td>
+            </tr>
+            <tr>
+              <td>Moderate</td>
+              <td>3</td>
+              <td>Engineering characteristic has a noticeable influence</td>
+            </tr>
+            <tr>
+              <td>Weak</td>
+              <td>1</td>
+              <td>Engineering characteristic has a limited influence</td>
+            </tr>
+            <tr>
+              <td>None</td>
+              <td>Blank</td>
+              <td>No meaningful relationship identified</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4.4 Direction of Improvement</h3>
+      <ul>
+        <li><strong>Maximize:</strong> Tool and hardware capacity; item retention; load capacity within safe design limits; mounting compatibility (where needed); durability; resistance to dirt and grease.</li>
+        <li><strong>Minimize:</strong> Prototype cost; design and fabrication time; assembly time; setup and repositioning time; tool identification time; tool retrieval time; movement interference; cleaning time.</li>
+        <li><strong>Meet a defined target:</strong> Working clearance (fit beneath intended vehicles without obstructing movement); tool capacity (accommodate representative tool set without excessive size); load capacity (sufficient for intended contents while maintaining safe operation).</li>
+      </ul>
+
+      <h3>4.5 Engineering Tradeoffs</h3>
+      <p>
+        Increasing tool and hardware capacity improves organization but can increase overall size
+        and weight. Increasing retention improves stability but may make tools harder to retrieve.
+        Adding adjustment mechanisms improves positioning flexibility but increases assembly time,
+        cost, and complexity, while dirt- and grease-resistant materials improve durability at the
+        potential cost of higher material expense or fabrication difficulty.
+      </p>
+    </section>
+
+    <!-- 5. Competitive Benchmarking -->
+    <section class="content-section" id="benchmarking">
+      <h2>5. Competitive Benchmarking</h2>
+      <p>
+        Existing products show that automotive tool storage is addressed through several distinct
+        approaches. While magnetic parts trays, magnetic fender covers, and rolling tool cabinets
+        are not direct equivalents to Scissor-Board, they provide reference points for dimensions,
+        portability, storage capacity, and mounting strategies.
+      </p>
+
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>5.1 GEARWRENCH 6-Inch Round Universal Magnetic Parts Tray (83104)</h3>
+          <p>
+            Designed to hold fasteners and small hardware via a magnetized surface and swiveling
+            plastic rim (6 in &times; 6 in &times; 1.75 in; 1.80 lb; steel; magnetic mounting).
+            Demonstrates strong hardware containment in multiple orientations, though its small
+            surface area limits capacity and variety.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>5.2 GEARWRENCH Magnetic Fender Cover (86991)</h3>
+          <p>
+            Designed to protect vehicle surfaces while providing a working surface (34.25 in
+            &times; 15.275 in &times; 0.122 in; 1.53 lb; reinforced PVC with sewn-in magnets and
+            fluid resistance). Demonstrates low-profile construction and contaminant resistance,
+            but is built for exterior surface protection rather than under-vehicle tool access.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>5.3 U.S. GENERAL Series 3 42-Inch Roll Cab (Item 70373)</h3>
+          <p>
+            A stationary/shop mobile cabinet (42 in W &times; 22 in D &times; 41.25 in H;
+            16,700 in&sup3; storage volume; 2,600 lb load capacity; 10 steel drawers on casters).
+            Demonstrates high capacity and drawer organization, but cannot provide immediate access
+            in confined spaces underneath a vehicle.
+          </p>
+        </article>
+      </div>
+
+      <h3>5.4 Competitive Benchmarking Summary</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Characteristic</th>
+              <th>GEARWRENCH Parts Tray</th>
+              <th>GEARWRENCH Fender Cover</th>
+              <th>U.S. GENERAL Roll Cab</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Length</td>
+              <td>6 in</td>
+              <td>34.25 in</td>
+              <td>42 in</td>
+            </tr>
+            <tr>
+              <td>Width</td>
+              <td>6 in</td>
+              <td>15.275 in</td>
+              <td>22 in</td>
+            </tr>
+            <tr>
+              <td>Height</td>
+              <td>1.75 in</td>
+              <td>0.122 in</td>
+              <td>41.25 in</td>
+            </tr>
+            <tr>
+              <td>Weight</td>
+              <td>1.80 lb</td>
+              <td>1.53 lb</td>
+              <td>Not included in current research</td>
+            </tr>
+            <tr>
+              <td>Storage approach</td>
+              <td>Small parts tray</td>
+              <td>Flat protective surface</td>
+              <td>Multi-drawer cabinet</td>
+            </tr>
+            <tr>
+              <td>Mounting / positioning</td>
+              <td>Magnetic</td>
+              <td>Magnetic</td>
+              <td>Rolling casters</td>
+            </tr>
+            <tr>
+              <td>Main purpose</td>
+              <td>Hardware containment</td>
+              <td>Surface protection</td>
+              <td>Tool storage</td>
+            </tr>
+            <tr>
+              <td>Under-vehicle accessibility</td>
+              <td>Not established</td>
+              <td>Not established</td>
+              <td>Not intended for this application</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        None of these benchmarked products is designed specifically around organizing tools and
+        maintaining accessibility underneath a vehicle. Benchmark values are entered directly into
+        the QFD, with unpublished manufacturer metrics marked <strong>N/P</strong> (not published).
+      </p>
+    </section>
+
+    <!-- 6. Final Engineering Requirements and Verification -->
+    <section class="content-section" id="engineering-requirements">
+      <h2>6. Final Engineering Requirements and Verification</h2>
+      <p>
+        Each engineering characteristic has a defined metric, target, basis, and verification
+        method. Because Scissor-Board is actively under development, provisional targets will be
+        validated through physical prototype testing rather than reported as achieved results.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Requirement</th>
+              <th>Metric &amp; Units</th>
+              <th>Target / Requirement</th>
+              <th>Verification Method</th>
+              <th>Current Evidence &amp; Remaining Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>6.1</td>
+              <td>Prototype Cost &amp; Feasibility</td>
+              <td>Total prototype spending (USD $)</td>
+              <td>Maximum $400 (course budget constraint, not retail price)</td>
+              <td>Maintain bill of materials and record all purchased parts</td>
+              <td>$400 budget established; final spending calculated after build</td>
+            </tr>
+            <tr>
+              <td>6.2</td>
+              <td>Setup &amp; Repositioning Time</td>
+              <td>Preparation &amp; repositioning time (Seconds)</td>
+              <td>TBD (prioritized in survey)</td>
+              <td>Time users completing standardized setup/repositioning tasks</td>
+              <td>Survey confirms priority; numerical target set in testing</td>
+            </tr>
+            <tr>
+              <td>6.3</td>
+              <td>Tool &amp; Hardware Capacity</td>
+              <td>Accommodated items &amp; usable volume (Count &amp; in&sup3;)</td>
+              <td>TBD based on representative tool set</td>
+              <td>Test with representative automotive maintenance tools/fasteners</td>
+              <td>66.7% reported disorganized parts; final dimensions pending validation</td>
+            </tr>
+            <tr>
+              <td>6.4</td>
+              <td>Tool Identification &amp; Retrieval Time</td>
+              <td>Time to identify &amp; retrieve specified item (Seconds)</td>
+              <td>TBD; measurable improvement over baseline storage</td>
+              <td>Timed standardized retrieval tasks with and without prototype</td>
+              <td>75% cited lost time; baseline comparison data pending</td>
+            </tr>
+            <tr>
+              <td>6.5</td>
+              <td>Item Retention During Movement</td>
+              <td>Items remaining in place after movement test (%)</td>
+              <td>TBD; ideally 100% retention during normal-use test</td>
+              <td>Repeatable repositioning and movement tests with loaded items</td>
+              <td>33.3% reported rolling tools, 20.8% spills; physical testing needed</td>
+            </tr>
+            <tr>
+              <td>6.6</td>
+              <td>Working Clearance &amp; Interference</td>
+              <td>Height, dimensions (in) &amp; interference events (Count)</td>
+              <td>TBD from under-vehicle workspace measurements</td>
+              <td>Evaluate beneath raised vehicles on approved supports</td>
+              <td>Interviews noted clearance limits; physical fit check required</td>
+            </tr>
+            <tr>
+              <td>6.7</td>
+              <td>Mounting Compatibility</td>
+              <td>Validated mounting/positioning configurations (Count)</td>
+              <td>TBD after selecting final attachment method</td>
+              <td>Evaluate stability, repositioning effort, and compatibility</td>
+              <td>Need for convenient positioning confirmed; method pending selection</td>
+            </tr>
+            <tr>
+              <td>6.8</td>
+              <td>Cleaning &amp; Dirt/Grease Resistance</td>
+              <td>Cleaning time (Minutes) &amp; post-exposure condition</td>
+              <td>TBD based on material selection and cleaning tests</td>
+              <td>Expose material samples to oil/dirt/grease, clean, and inspect</td>
+              <td>Benchmarks show fluid resistance value; lab validation needed</td>
+            </tr>
+            <tr>
+              <td>6.9</td>
+              <td>Durability</td>
+              <td>Successful use cycles without functional failure (Cycles)</td>
+              <td>TBD based on prototype usage and test scope</td>
+              <td>Repeated setup, repositioning, loading, and retrieval cycles</td>
+              <td>Durability established as core need; service life testing pending</td>
+            </tr>
+            <tr>
+              <td>6.10</td>
+              <td>Assembly &amp; Manufacturing Feasibility</td>
+              <td>Assembly time (min), part/process counts, lead time (days)</td>
+              <td>Complete assembly within semester using available tools</td>
+              <td>Document BOM, supplier lead times, fabrication steps, and build time</td>
+              <td>Budget &amp; timeline set; final build time and repeatability pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. Safety, Regulatory, and Environmental Considerations -->
+    <section class="content-section" id="safety">
+      <h2>7. Safety, Regulatory, and Environmental Considerations</h2>
+      <p>
+        Safety is critical because Scissor-Board is intended for use beneath raised vehicles. In
+        alignment with OSHA automotive repair and vehicle-support safety documentation, the design
+        must avoid unstable positioning, obstruction of support equipment, or unexpected movement of
+        stored items.
+      </p>
+      <ul>
+        <li>The product must <strong>never</strong> interfere with approved jack stands, lifts, or other vehicle-support equipment.</li>
+        <li>The product must <strong>never</strong> be used to support a vehicle or a person.</li>
+        <li>Tools and hardware must remain contained during normal use.</li>
+        <li>The product must not create unnecessary obstructions in the user's working area.</li>
+        <li>Materials and construction must be suitable for the intended automotive environment.</li>
+        <li>Sharp edges, pinch points, and unstable components must be evaluated during prototype testing.</li>
+      </ul>
+      <p>
+        Environmental and accessibility considerations include material durability, ease of
+        cleaning, minimizing fabrication waste, using readily available or recyclable materials
+        where practical, and accommodating diverse physical abilities through low setup effort,
+        clear visibility, and ergonomic reachability.
+      </p>
+    </section>
+
+    <!-- 8. Project Constraints and Feasibility -->
+    <section class="content-section" id="constraints">
+      <h2>8. Project Constraints and Feasibility</h2>
+      <p>
+        The team must design, build, and validate the Scissor-Board prototype within a maximum
+        budget of <strong>$400</strong> and the available semester timeline. These constraints
+        directly govern material selection, part count, sourcing lead times, and fabrication
+        complexity:
+      </p>
+      <ul>
+        <li>Prototype spending cannot exceed $400.</li>
+        <li>The design must be completed and tested within the semester.</li>
+        <li>Required materials and components must be obtainable before assembly and testing deadlines.</li>
+        <li>Assembly must be achievable using available equipment, tools, and skills.</li>
+        <li>The product must be safe to assemble, handle, and test, with evidence of functionality before claiming requirements are met.</li>
       </ul>
     </section>
 
-    <section class="content-section" aria-label="Quality Function Deployment">
-      <h2>Quality Function Deployment (QFD)</h2>
-      <!-- Paste your QFD takeaways or house-of-quality notes here -->
-      <figure class="media-card">
-        <img src="assets/qfd.png" alt="Quality Function Deployment (QFD) matrix for LiftTable Capstone" />
-        <figcaption>QFD Matrix — mapping customer requirements to engineering specifications.</figcaption>
-      </figure>
+    <!-- 9. Business and Commercial Considerations -->
+    <section class="content-section" id="business">
+      <h2>9. Business and Commercial Considerations</h2>
+      <p>
+        Scissor-Board is currently being developed as an engineering prototype rather than a
+        finalized commercial product. While existing automotive storage products prove customer
+        demand for organization and workspace protection, further market validation is needed to
+        confirm willingness to pay specifically for under-vehicle tool accessibility.
+      </p>
+      <ul>
+        <li><strong>Key commercialization factors:</strong> Manufacturing cost and material selection, durability and service life, supplier availability, assembly scalability, willingness to pay, competitive differentiation, and retail/distribution channels.</li>
+        <li><strong>Scope discipline:</strong> At this stage, the team is not asserting an unvalidated $40 retail price, sub-$10 unit cost, or two-year break-even target; the immediate objective is demonstrating a functional, feasible prototype with clear customer value.</li>
+      </ul>
+    </section>
+
+    <!-- 10. Final Product Definition and Design Direction -->
+    <section class="content-section" id="design-direction">
+      <h2>10. Final Product Definition and Design Direction</h2>
+      <p>
+        Scissor-Board is defined as a tool-accessibility and organization solution for automotive
+        repair underneath a vehicle, focused on reducing workflow interruptions by keeping
+        frequently used tools and small hardware organized, visible, secure, and within immediate
+        reach.
+      </p>
+      <ul>
+        <li>Improve accessibility to frequently used tools and hardware.</li>
+        <li>Maintain organization and visibility of small parts.</li>
+        <li>Prevent items from moving or falling during normal use.</li>
+        <li>Require minimal setup and repositioning effort.</li>
+        <li>Fit within confined automotive workspaces without interfering with movement.</li>
+        <li>Withstand repeated use and common automotive working conditions.</li>
+        <li>Remain feasible to manufacture, assemble, and test within the team's budget and timeline.</li>
+      </ul>
+      <p>
+        Final dimensions, materials, attachment method, and storage capacity will be established
+        through engineering analysis and physical prototype validation rather than early assumptions.
+      </p>
+    </section>
+
+    <!-- Sources -->
+    <section class="content-section" id="sources">
+      <h2>Sources</h2>
+      <ol>
+        <li>Team survey results, <em>n</em> = 24. Preliminary project research summarized by the team.</li>
+        <li>Team interview findings. Two interviews with individuals with automotive experience.</li>
+        <li>GEARWRENCH. <em>6-Inch Round Universal Magnetic Parts Tray, Model 83104</em>. Manufacturer specifications.</li>
+        <li>GEARWRENCH. <em>Magnetic Fender Cover, Model 86991</em>. Manufacturer specifications.</li>
+        <li>Harbor Freight. <em>U.S. GENERAL Series 3, 42-Inch Roll Cab, Item 70373</em>. Manufacturer specifications.</li>
+        <li>Occupational Safety and Health Administration (OSHA). <em>Automotive repair and vehicle-support safety documentation</em>.</li>
+      </ol>
     </section>
   </main>
 </body>
