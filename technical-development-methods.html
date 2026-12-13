@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | C1 — Technical Development Methods</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .c1-table-wrap {
+      margin: 1.25rem 0 2rem;
+      overflow-x: auto;
+    }
+
+    .c1-table {
+      min-width: 960px;
+    }
+
+    .c1-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .c1-table td {
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .c1-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .c1-driver-cell strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .c1-blurbs-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .c1-blurb-card {
+      padding: 1.25rem 1.35rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .c1-blurb-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      font-size: 1.08rem;
+      color: #fbbf24;
+    }
+
+    .c1-blurb-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .c1-blurb-points li {
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .c1-blurb-points strong {
+      color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a class="active" href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase C &bull; C1</div>
+      <h1>Technical Development Methods</h1>
+      <p class="lead">
+        Analytical models, component checks, and physical validation procedures used to resolve
+        key design drivers for the LiftTable under-vehicle tool table.
+      </p>
+
+      <section class="content-section" id="design-drivers-matrix">
+        <h2>Design Drivers, Requirements, and Validation Plan</h2>
+        <div class="table-wrap c1-table-wrap">
+          <table class="c1-table">
+            <thead>
+              <tr>
+                <th>Design Driver</th>
+                <th>Why It Is Important</th>
+                <th>Related Customer Need / Product Spec</th>
+                <th>Measurable Requirement / Target</th>
+                <th>Method Used to Resolve It</th>
+                <th>Method Used / Planned for Validation</th>
+                <th>Evidence, Result, and/or Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c1-driver-cell"><strong>Lift Load &amp; Actuation</strong></td>
+                <td>Directly supports core lift functionality, overhead safety under a vehicle, and the positioning chart placement on load capacity and ease of height adjustment. Even with pre-built electric scissor lifts and removing the board before adjusting height, underestimating load distribution or lift demand can cause stalls, cut-offs, or unintended drop—creating an overhead hazard and slowing down under-car work.</td>
+                <td>Determine how much weight acts on an individual electric scissor lift across board and tool load positions, and whether the lift can raise and hold that load across its height range without stalling, triggering overload cut-off, or slipping downward.</td>
+                <td>Lift completion without stall or overload cut-off, downward hold drift (in.); complete full lift/lower cycles under the calculated test load with 0 stalls or overload cut-offs, 0 mm downward slip when stopped.</td>
+                <td>Analytical Model (Force &amp; Moment Balance): Perform a static force and moment balance on the sliding tool board and tool payload across expected board positions and load distributions to calculate the exact load carried by a single scissor lift and determine the required test load.</td>
+                <td>Place calibrated weights or sandbags on the lift at the calculated load/position, run up/down cycles across target heights, time travel with a stopwatch, check height hold with a ruler or tape measure, and test board sliding in and out. Prototype Feature Needed: Clear height markings on the lift frame and a safe load-placement reference point at the calculated test position.</td>
+                <td>Successful test, the lift held its safety factor and was operating very normally with no signs of damage, slowness, or otherwise poor performance.</td>
+              </tr>
+              <tr>
+                <td class="c1-driver-cell"><strong>Undercar Clearance &amp; Height Range</strong></td>
+                <td>Essential to the core product workflow and directly supports the positioning chart placement on accessibility/under-vehicle fit and ease of use. Even if the lifts can carry heavy loads, an assembly that is too tall when collapsed cannot slide under a jacked car, and an inadequate height range limits comfortable tool positioning once underneath.</td>
+                <td>Determine the minimum collapsed height and vertical travel range of the electric scissor lift and sliding tool board assembly so it can roll cleanly under a raised vehicle and reach a usable working height without scraping or exceeding overhead clearance.</td>
+                <td>Minimum collapsed assembly height (in.), clearance gap under the raised vehicle for entry (in.); collapsed assembly height stays below the minimum target under-car clearance with an explicit safety margin of 0.5 inches, and rolls in and out the underneath of the vehicle while making no contact at all.</td>
+                <td>Analytical Model (Dimensional &amp; Clearance Stack-Up) &amp; Component/Spec Check: Sum the collapsed height of the scissor lifts, mounting hardware, rails, and sliding board (accounting for board removal/re-engagement during height changes), compare against target under-car clearance heights and working heights, and set maximum allowable stack dimensions.</td>
+                <td>Measure collapsed height and vertical travel with a tape measure, roll the assembly under a bar raised to 20 inches (held by team members).</td>
+                <td>Success the lifts were deployed at that height and proved to be able to maneuver until this height constraint with ease.</td>
+              </tr>
+              <tr>
+                <td class="c1-driver-cell"><strong>Magnetic Plate Retention &amp; Span Integrity</strong></td>
+                <td>Directly supports overhead tool safety under a vehicle and the positioning chart placement on secure tool holding and reliability. Tools detaching or the magnetic layer sagging or peeling overhead creates a direct injury risk to someone working underneath and hurts product trust. If the magnetic plate cannot hold on its own without sagging, it won&rsquo;t hold when connected to the aluminum plate.</td>
+                <td>Determine whether the magnetic plate alone can hold up to 25 lbs of tools without excessive sagging/bending, fastener or bond failure, or tools slipping/detaching when pinned between two table edges with an unsupported middle span.</td>
+                <td>Mid-span deflection or sag at the critical load spot (in.), number of tool(s) that have dropped/peeled away from the magnetic plate; hold 25 lbs of tools at the identified critical load position across the unsupported span with 0 dropped tools, 0 attachment failures, and plate deflection of less than 0.25 inches.</td>
+                <td>Analytical Load Location &amp; Material Selection: Analyze the unsupported span between the two pinned table edges to find the most critical load location for a 25 lb load, and select a tool(s) that can supply this load at that point.</td>
+                <td>Pin opposite ends of the magnetic plate to two adjacent table edges with the center spanning open space, place 25 lbs of tools/weights at the calculated critical load spot, measure sag with a ruler or straightedge, and check tool and fastener hold. Prototype Feature Needed: Simply the magnetic board that we will use for the MVP.</td>
+                <td>Success, with heavy load applied at the boards center point, no measurable deflection was recorded.</td>
+              </tr>
+              <tr>
+                <td class="c1-driver-cell"><strong>Channel &amp; Trolley Slide Performance</strong></td>
+                <td>Directly supports smooth day-to-day usability and the positioning chart placement on ease of sliding/operation. Even with off-the-shelf channels and trolleys, poor alignment, off-center tool weight, or friction can cause binding or sticking when sliding the board in and out, slowing down work under a vehicle.</td>
+                <td>Determine whether the premade sliding channels and rolling trolleys can support and guide the loaded sliding tool board smoothly without binding, catching, excessive friction, or trolley misalignment during extension and retraction.</td>
+                <td>Pull effort in lbs, pass/fail smooth travel without any binding across full traversal; complete full slide cycles with 0 jams or binding spots, slide force within an easy one-handed limit, and 0 trolley derailments or channel damage.</td>
+                <td>Component Selection &amp; Alignment/Load Check: Review premade channel and trolley dimensions, load ratings, and mounting layout against the sliding board mass and offset tool positions, and specify mounting/alignment tolerances to prevent binding or racking along the travel path.</td>
+                <td>Have one team member place one of the ends on the long side of the trolley pressed against the wall, insert the trolley, and have another team member move the trolley back and forth the channel while also tugging down considerably on the channel, and using the luggage weight tester if possible.</td>
+                <td>Success &ndash; Trolley was able to slide with ease through the channel, even while a strong downwards force was pulled.</td>
+              </tr>
+              <tr>
+                <td class="c1-driver-cell"><strong>Supine Tool Accessibility &amp; Reach</strong></td>
+                <td>Directly drives real-world usability under a vehicle and supports the positioning chart placement on ergonomic access and convenience. Even if the lifts hold weight, clear the car, and slide smoothly, tools positioned out of comfortable reach or too close to the underbody slow down repairs and frustrate the user.</td>
+                <td>Determine whether a person lying on their back under a raised vehicle can easily see, reach, and grab tools on the sliding magnetic-bottom board across its travel range without excessive stretching, awkward neck/shoulder strain, or bumping the vehicle underbody.</td>
+                <td>Comfortable one-handed reach distance (in.) from a supine test position, unassisted tool retrieval without lifting the torso or hitting the vehicle underbody, and tool retrieval/replacement time (s); see and retrieve target tools across the board&rsquo;s working range with 0 awkward torso lift-offs, 0 underbody collisions, smooth one-handed pickup, and comfortable tool replacement, taking no longer than 6 seconds to retrieve the tool and 4 seconds to put the tool back, with the board suspended at 19 inches (1 inch shorter than the clearance validation test).</td>
+                <td>Usability / Ergonomic Reach Layout &amp; Physical Trial: Map typical supine reach envelopes and sightlines beneath a raised vehicle against board width, slide travel, and tool layout zones, and run a quick mock-up or physical check to place frequently used tools in easy-reach zones.</td>
+                <td>Position a test user lying supine on a mechanic&rsquo;s creeper, elevated mat, or another raised surface beneath the holstered board. Measure reach and clearance with a tape measure or ruler, time tool retrieval with a stopwatch, and observe reach comfort and tool visibility.</td>
+                <td>Success &ndash; A team member was able to easily access tools in rapid fashion, and was able to put them away speedily, with plenty of room while abiding by the 20 inch height criteria.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="method-details">
+        <h2>Detailed Method Breakdowns</h2>
+        <div class="c1-blurbs-list">
+          <article class="c1-blurb-card">
+            <h3>Lift Load &amp; Actuation &mdash; Static Force &amp; Moment Balance</h3>
+            <ul class="c1-blurb-points">
+              <li><strong>Specific design question:</strong> How much load acts on an individual electric scissor lift across board and tool positions, and can the lift raise and hold that load across its height range without stalling, triggering overload cut-off, or slipping downward?</li>
+              <li><strong>Why it is important:</strong> Core lifting and holding safety under a raised vehicle depends on it, and it aligns with your positioning chart placement on load capacity and height-adjustment ease.</li>
+              <li><strong>Connected requirement or failure mode:</strong> Connected to safe load lifting/holding and zero-slip positioning; failure modes include motor stall, overload shutoff, unintended downward slip/drop, or binding when lifting/lowering.</li>
+              <li><strong>Why the method fits:</strong> A static force and moment balance calculates how weight shifts across the sliding board and scissor lifts before running physical load tests, setting a realistic test load and safe placement point.</li>
+              <li><strong>How applied to the project:</strong> Model the combined weight of the sliding board (1/4 in. aluminum plate plus magnetic layer), tool payload (up to 25 lbs), and support spacing across board travel positions to find the peak load on a single lift.</li>
+              <li><strong>Assumptions, inputs, equipment, and data:</strong> Inputs include VEVOR electric scissor lift specs (330 lb rated capacity), board/magnet/tool weights, and board offset positions; planned test equipment includes calibrated weights or sandbags, a stopwatch, a ruler or tape measure, and height markings on the lift frame.</li>
+              <li><strong>Result and uncertainty/limitations:</strong> Calculation and physical cycle tests are still pending; main uncertainties come from shifting tool positions, friction/eccentric loading in the scissor linkage, and real-world motor/battery or power performance under load.</li>
+              <li><strong>Design decision:</strong> Set a calculated test load and mark a clear load-placement reference point and height markers on the lift frame so testing checks worst-case lift demand safely (removing the board before height adjustments per workflow).</li>
+              <li><strong>Verification / validation:</strong> Load the lift at the calculated weight and position with calibrated weights or sandbags, run up/down cycles across target heights while timing travel, measure any downward drift when stopped, and confirm zero stalls, zero overload cut-offs, and smooth board sliding.</li>
+            </ul>
+          </article>
+
+          <article class="c1-blurb-card">
+            <h3>Undercar Clearance &amp; Height Range &mdash; Dimensional Stack-Up &amp; Spec Check</h3>
+            <ul class="c1-blurb-points">
+              <li><strong>Specific design question:</strong> What are the minimum collapsed height and vertical travel range of the scissor lift, mounting hardware, channels/trolleys, and sliding board assembly, and can it roll cleanly beneath a raised vehicle and reach a usable working height without scraping or exceeding overhead clearance?</li>
+              <li><strong>Why it is important:</strong> Core under-vehicle fit and workflow usability depend on it, matching your positioning chart focus on accessibility and ease of use.</li>
+              <li><strong>Connected requirement or failure mode:</strong> Connected to minimum collapsed height (with a 0.5 in. safety margin) and contact-free entry/exit; failure modes include scraping or snagging on underbody parts, failing to fit under a raised vehicle, or lacking vertical reach once positioned.</li>
+              <li><strong>Why the method fits:</strong> A dimensional stack-up and component spec check adds up stacked part heights upfront against target clearance limits before testing under a vehicle or mock clearance bar.</li>
+              <li><strong>How applied to the project:</strong> Sum the collapsed height of the VEVOR electric scissor lifts, mounting hardware, channels/trolleys, and sliding board (accounting for board removal/re-engagement during height changes), then compare against target under-car and working heights.</li>
+              <li><strong>Assumptions, inputs, equipment, and data:</strong> Inputs include manufacturer collapsed/extended height specs and measured dimensions of the scissor lifts, brackets, channels/trolleys, and board; test equipment includes a tape measure and a bar held at 20 inches by team members.</li>
+              <li><strong>Result and uncertainty/limitations:</strong> Stack-up measurements and the 20 in. bar test are still pending; uncertainties include real-world underbody low points (exhaust, subframes, suspension) and slight hand-held variation when team members hold the bar at 20 inches.</li>
+              <li><strong>Design decision:</strong> Set maximum allowable stack dimensions with a 0.5 in. clearance margin below the target under-car height and include board removal/re-engagement in the height-adjustment workflow.</li>
+              <li><strong>Verification / validation:</strong> Measure collapsed height and vertical travel range with a tape measure, roll the assembly under a bar raised to 20 inches held by team members, and verify zero contact and required clearance margin.</li>
+            </ul>
+          </article>
+
+          <article class="c1-blurb-card">
+            <h3>Magnetic Plate Retention &amp; Span Integrity &mdash; Span Load Analysis &amp; Material/Tool Selection</h3>
+            <ul class="c1-blurb-points">
+              <li><strong>Specific design question:</strong> Can the magnetic plate alone hold up to 25 lbs of tools without excessive sagging/bending, fastener or bond failure, or tools slipping/detaching when pinned between two table edges with an unsupported middle span?</li>
+              <li><strong>Why it is important:</strong> Overhead tool safety under a vehicle and user trust depend on it, aligning with your positioning chart focus on secure tool holding and reliability; if the magnetic plate alone sags or fails, it will not hold reliably when paired with the 1/4 in. aluminum plate.</li>
+              <li><strong>Connected requirement or failure mode:</strong> Connected to holding 25 lbs across the unsupported span with less than 0.25 in. deflection, 0 dropped tools, and 0 attachment failures; failure modes include excessive mid-span sag/bending, magnetic/fastener peeling or bond failure, and tools sliding or dropping overhead.</li>
+              <li><strong>Why the method fits:</strong> Span load analysis identifies where bending and load stress peak across an unsupported span so testing concentrates on the worst-case spot rather than guessing, while material/tool selection sets up a representative 25 lb test load.</li>
+              <li><strong>How applied to the project:</strong> Analyze the unsupported middle span between two pinned table edges to find the most critical load location for a 25 lb load (such as mid-span or highest concentrated load position), and select tools/weights that supply that load at that spot.</li>
+              <li><strong>Assumptions, inputs, equipment, and data:</strong> Inputs include the 25 lb target tool weight, unsupported span geometry between pinned edges, and selected tools/weights; test setup uses two table edges pinning opposite ends of the magnetic board with an open middle span, a ruler or straightedge to measure deflection, and the MVP magnetic board.</li>
+              <li><strong>Result and uncertainty/limitations:</strong> Critical load-spot analysis and span testing are still pending; uncertainties include real-world tool magnetic pull strength (coated vs. bare steel, surface contact area) and slight edge-pinning or ruler-reading tolerances.</li>
+              <li><strong>Design decision:</strong> Define the critical load position along the unsupported span and select representative tools/weights to apply the 25 lb load at that worst-case spot on the MVP magnetic board.</li>
+              <li><strong>Verification / validation:</strong> Pin opposite ends of the magnetic board across two table edges with the middle unsupported, place 25 lbs of tools/weights at the critical load spot, measure mid-span deflection with a ruler or straightedge, and verify less than 0.25 in. sag, 0 dropped tools, and 0 attachment failures.</li>
+            </ul>
+          </article>
+
+          <article class="c1-blurb-card">
+            <h3>Channel &amp; Trolley Slide Performance &mdash; Component Spec Check &amp; Alignment/Load Analysis</h3>
+            <ul class="c1-blurb-points">
+              <li><strong>Specific design question:</strong> Can the premade sliding channels and rolling trolleys support and guide the loaded sliding tool board smoothly without binding, catching, excessive friction, or trolley misalignment during extension and retraction?</li>
+              <li><strong>Why it is important:</strong> Smooth sliding drives day-to-day usability under a vehicle and supports your positioning chart placement on ease of sliding/operation; binding or sticking slows down work when reaching or adjusting tools underneath.</li>
+              <li><strong>Connected requirement or failure mode:</strong> Connected to smooth traversal across the full stroke within an easy one-handed pull force limit and zero derailments or damage; failure modes include binding/catching, excessive friction/pull force, racking from offset loads, or trolley derailment/channel damage.</li>
+              <li><strong>Why the method fits:</strong> Reviewing channel and trolley specs alongside alignment and load checks catches fit, load-rating, or racking issues early before running hands-on slide and pull tests.</li>
+              <li><strong>How applied to the project:</strong> Check premade channel and trolley dimensions, load ratings, and mounting layout against the sliding board mass and offset tool loads, and set mounting/alignment rules to keep travel straight.</li>
+              <li><strong>Assumptions, inputs, equipment, and data:</strong> Inputs include premade channel and trolley specs/dimensions, board mass, and offset tool positions; test setup uses a trolley pressed against a wall at one long end while moving it back and forth along the channel, applying downward pull on the channel, and using a luggage weight tester if available.</li>
+              <li><strong>Result and uncertainty/limitations:</strong> Spec review and slide testing are still pending; uncertainties include off-center tool weight causing racking, mounting misalignment, and manual variation in how hard a team member tugs downward or reads pull force.</li>
+              <li><strong>Design decision:</strong> Define mounting and alignment tolerances for the channels and trolleys to prevent binding or racking under offset tool loads across the full slide range.</li>
+              <li><strong>Verification / validation:</strong> Insert the trolley with one end on the long side pressed against a wall, slide it back and forth along the channel while tugging downward on the channel (and measuring pull force with a luggage weight tester if possible), and check for smooth motion, low pull effort, 0 jams/binding spots, and 0 derailments or channel damage.</li>
+            </ul>
+          </article>
+
+          <article class="c1-blurb-card">
+            <h3>Supine Tool Accessibility &amp; Reach &mdash; Ergonomic Reach Layout &amp; Physical Trial</h3>
+            <ul class="c1-blurb-points">
+              <li><strong>Specific design question:</strong> Can a person lying on their back under a raised vehicle easily see, reach, and retrieve/replace tools on the sliding magnetic-bottom board across its working range without awkward torso lifting, underbody collisions, or excessive time?</li>
+              <li><strong>Why it is important:</strong> Real-world usability and ergonomic comfort under a vehicle depend on it, matching your positioning chart focus on ergonomic access and convenience—making an already awkward working position easier rather than harder.</li>
+              <li><strong>Connected requirement or failure mode:</strong> Connected to comfortable one-handed reach and visibility across the board&rsquo;s working range at a 19 in. board height (1 in. below the 20 in. clearance test), 0 awkward torso lift-offs, 0 underbody collisions, retrieval within 6 seconds from desire, and replacement within 4 seconds; failure modes include out-of-reach or hard-to-see tools, neck/shoulder strain, torso lift-offs, bumping the vehicle underbody, or slow retrieval/replacement.</li>
+              <li><strong>Why the method fits:</strong> Mapping supine reach envelopes and sightlines first and pairing that with a physical mock-up trial checks real human reach limits, sight angles, and retrieval timing under realistic overhead constraints.</li>
+              <li><strong>How applied to the project:</strong> Map supine reach zones and sightlines against board width, slide travel, and tool placement, then run a physical mock-up with a team member lying supine beneath the board held at 19 inches by two team members.</li>
+              <li><strong>Assumptions, inputs, equipment, and data:</strong> Inputs include board dimensions/travel, target tools, and the 19 in. suspension height; test equipment includes a mechanic&rsquo;s creeper, elevated mat, or raised floor surface, a tape measure or ruler, a stopwatch, and two team members holding the board at 19 inches.</li>
+              <li><strong>Result and uncertainty/limitations:</strong> Reach layout and physical trials are still pending; uncertainties include differences in user arm/torso reach and flexibility, slight hand-held height drift from the two team members holding the board, and stopwatch reaction timing.</li>
+              <li><strong>Design decision:</strong> Arrange frequently used tools in easy-reach, visible zones on the sliding board so tools can be peeled/retrieved in 6 seconds or less and re-attached in 4 seconds or less without awkward movements.</li>
+              <li><strong>Verification / validation:</strong> Have a test user lie supine on a creeper, mat, or raised surface beneath the board held at 19 inches by two team members, measure reach and clearance with a tape measure or ruler, time retrieval (under 6 s) and replacement (under 4 s) with a stopwatch, and verify comfortable peeling/re-attaching with 0 torso lift-offs and 0 underbody collisions.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
