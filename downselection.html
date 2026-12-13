@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable Capstone | B5 — Downselection</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sheet-embed-wrap {
+      margin: 1rem 0 1.35rem;
+      padding: 0.75rem;
+      background: rgba(20, 23, 29, 0.72);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .sheet-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: 540px;
+      border: 0;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .summary-row td {
+      background: rgba(251, 191, 36, 0.08);
+      border-top: 1px solid rgba(251, 191, 36, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>LiftTable <span>Capstone</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a class="active" href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+          <li><a href="phase-b-social-impact.html"><span class="sidebar-code">B7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase B &bull; B5</div>
+      <h1>Downselection</h1>
+      <p class="lead">
+        Two-stage concept screening and weighted concept scoring across six under-vehicle tool
+        organization concepts, comparing Tool-Runner and ScissorBoard for detailed design.
+      </p>
+
+      <section class="content-section" id="overview">
+        <h2>Overview of the Downselection Process</h2>
+        <p>
+          Our team used a two-stage downselection process to compare the six concepts developed
+          during conceptualization and identify the strongest concept to advance into detailed
+          design. The first stage used a concept-screening matrix to evaluate all six concepts
+          against the same set of criteria. The second stage used a weighted concept-scoring matrix to
+          conduct a more detailed comparison of the two strongest concepts.
+        </p>
+        <p>
+          The six concepts evaluated were <strong>Track-Board</strong>, <strong>Tool-Runner</strong>,
+          <strong>Car Caddy</strong>, <strong>NatLift</strong>, <strong>The Cube</strong>, and
+          <strong>ScissorBoard</strong>. These concepts represented different approaches to keeping
+          tools and hardware organized and accessible during automotive repair, including
+          ground-supported carts, rail systems, vehicle-mounted panels, suspended storage, and
+          articulating structures.
+        </p>
+        <p>
+          The downselection process was guided by the customer needs and engineering requirements
+          established through our Gate Review 1 QFD and Product Definition. We prioritized the needs
+          that were most important to users while also considering the technical constraints of
+          working underneath a vehicle.
+        </p>
+      </section>
+
+      <section class="content-section" id="stage-1-screening">
+        <h2>Stage 1: Concept Screening</h2>
+        <p>
+          We first evaluated all six concepts using a concept-screening matrix. This allowed us to
+          compare the concepts across a consistent set of criteria before narrowing the options for
+          more detailed evaluation.
+        </p>
+
+        <h3>Screening Scale</h3>
+        <ul>
+          <li><strong>(+)</strong> The concept is expected to perform better than the reference or baseline.</li>
+          <li><strong>(0)</strong> The concept is expected to perform similarly, or its performance is uncertain.</li>
+          <li><strong>(-)</strong> The concept is expected to perform worse than the reference or baseline.</li>
+        </ul>
+
+        <p>
+          The number of positive and negative ratings was counted for each concept. The net score
+          was calculated by subtracting the number of negative ratings from the number of positive
+          ratings. These scores provided a preliminary comparison rather than a measurement of actual
+          product performance.
+        </p>
+
+        <div class="sheet-embed-wrap">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRxtVwtazmyLiGc36iSSt8xbNIrmt3jOb3juHRvyA3dYIjhAgt1XaVjqXVYOqGEu-AdOi9RjbOINQ2a/pubhtml?gid=1075495085&amp;single=true&amp;widget=true&amp;headers=false"
+            title="Concept Screening Matrix Google Sheet"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <p>
+          <strong>Tool-Runner</strong> and <strong>ScissorBoard</strong> tied for the highest net
+          score of <strong>16</strong>. These two concepts were selected for the second stage of
+          evaluation. Although <strong>Car Caddy</strong> also performed well, the team decided that a
+          more detailed comparison of Tool-Runner and ScissorBoard would help distinguish the
+          concepts with the strongest overall potential.
+        </p>
+      </section>
+
+      <section class="content-section" id="stage-2-scoring">
+        <h2>Stage 2: Weighted Concept Scoring</h2>
+
+        <div class="sheet-embed-wrap">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRxtVwtazmyLiGc36iSSt8xbNIrmt3jOb3juHRvyA3dYIjhAgt1XaVjqXVYOqGEu-AdOi9RjbOINQ2a/pubhtml?gid=345192060&amp;single=true&amp;widget=true&amp;headers=false"
+            title="Weighted Concept Scoring Matrix Google Sheet"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <p>
+          After identifying the two strongest concepts, we developed a weighted scoring matrix to
+          compare Tool-Runner and ScissorBoard in greater detail. The matrix used eight main
+          evaluation categories based on the needs and requirements established through our QFD and
+          Product Definition.
+        </p>
+
+        <h3>Evaluation Criteria and Category Weights</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Weight</th>
+                <th>Main Considerations</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Safety</strong></td>
+                <td>25%</td>
+                <td>Stability, retention, mount failure, pinch hazards, and vehicle damage</td>
+              </tr>
+              <tr>
+                <td><strong>Tool Access and Organization</strong></td>
+                <td>10%</td>
+                <td>Identification, retrieval, replacement, visibility, and hardware organization</td>
+              </tr>
+              <tr>
+                <td><strong>Setup and Operation</strong></td>
+                <td>10%</td>
+                <td>Initial setup, reuse setup, adjustment, and operating complexity</td>
+              </tr>
+              <tr>
+                <td><strong>Workspace and Ergonomics</strong></td>
+                <td>25%</td>
+                <td>Clearance, work-area access, reach, physical strain, and visibility</td>
+              </tr>
+              <tr>
+                <td><strong>Attachment and Compatibility</strong></td>
+                <td>8%</td>
+                <td>Attachment security, mounting flexibility, and vehicle compatibility</td>
+              </tr>
+              <tr>
+                <td><strong>Durability and Maintenance</strong></td>
+                <td>10%</td>
+                <td>Load capacity, vibration, wear, cleaning, and service life</td>
+              </tr>
+              <tr>
+                <td><strong>Cost and Production</strong></td>
+                <td>5%</td>
+                <td>Material cost, manufacturing cost, assembly, and part availability</td>
+              </tr>
+              <tr>
+                <td><strong>Adaptability</strong></td>
+                <td>7%</td>
+                <td>Configuration flexibility, use-case versatility, and storage capacity</td>
+              </tr>
+              <tr class="summary-row">
+                <td><strong>Total</strong></td>
+                <td><strong>100%</strong></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Individual Criterion Definitions and Importance Weights</h3>
+        <p>
+          The individual criterion weights indicate the relative importance of criteria within each
+          category. The category percentages determine how much each category contributes to the
+          final score.
+        </p>
+
+        <h4>1. Safety &mdash; 25%</h4>
+        <ul>
+          <li><strong>Setup stability (9):</strong> Measures how well the system stays in place without shifting or tipping during installation or adjustment.</li>
+          <li><strong>Tool and hardware retention safety (9):</strong> Measures how well the system prevents items from falling onto the user.</li>
+          <li><strong>Mount failure risk (7):</strong> Assesses the likelihood that a hook, magnet, suction cup, or other attachment will detach during use.</li>
+          <li><strong>Pinch and impact hazard (5):</strong> Evaluates the chance that moving or closing parts could catch or strike a user.</li>
+          <li><strong>Vehicle damage risk (5):</strong> Assesses the likelihood of scratching, denting, or otherwise damaging the vehicle.</li>
+        </ul>
+
+        <h4>2. Tool Access and Organization &mdash; 10%</h4>
+        <ul>
+          <li><strong>Tool identification time (2):</strong> Measures the time needed to find the correct tool.</li>
+          <li><strong>Tool retrieval time (3):</strong> Measures the time required to remove a needed tool from storage.</li>
+          <li><strong>Tool replacement time (2):</strong> Assesses how quickly and easily users can return tools to storage.</li>
+          <li><strong>Hardware organization (2):</strong> Evaluates whether small parts stay sorted and easy to locate.</li>
+          <li><strong>Tool visibility (2):</strong> Assesses whether users can see stored tools without items being hidden.</li>
+          <li><strong>Tool fit flexibility (2):</strong> Checks whether storage accommodates tools of different sizes and shapes.</li>
+        </ul>
+
+        <h4>3. Setup and Operation &mdash; 10%</h4>
+        <ul>
+          <li><strong>Initial setup time (4):</strong> Measures the time required to install or position the system before work begins.</li>
+          <li><strong>Reuse setup time (3):</strong> Assesses the time and effort needed to prepare the system for another work session.</li>
+          <li><strong>Adjustment time (3):</strong> Measures how quickly users can change the system&rsquo;s height, angle, or position.</li>
+          <li><strong>Ease of setup and operation (3):</strong> Evaluates how intuitive and effective setup and operation are.</li>
+          <li><strong>Operating complexity (2):</strong> Considers the number and difficulty of the steps, mechanisms, and controls involved.</li>
+        </ul>
+
+        <h4>4. Workspace and Ergonomics &mdash; 25%</h4>
+        <ul>
+          <li><strong>Under-car clearance (9):</strong> Checks whether the concept fits within the limited vertical space beneath intended vehicles.</li>
+          <li><strong>Work-area access (7):</strong> Assesses whether the system blocks access to repair locations or vehicle components.</li>
+          <li><strong>Reach and access (7):</strong> Checks whether users can reach stored tools without excessive stretching or awkward posture.</li>
+          <li><strong>Physical strain (5):</strong> Considers the bending, reaching, lifting, or pushing required by the concept.</li>
+          <li><strong>Visibility of work area (5):</strong> Assesses whether the system obstructs the user&rsquo;s sightlines.</li>
+          <li><strong>Comfort in confined spaces (2):</strong> Evaluates how much the system restricts movement or airflow in a tight area.</li>
+        </ul>
+
+        <h4>5. Attachment and Compatibility &mdash; 8%</h4>
+        <ul>
+          <li><strong>Attachment security (5):</strong> Assesses how reliably the system stays attached during intended use.</li>
+          <li><strong>Mounting surface flexibility (3):</strong> Checks the ability to attach to different shapes and materials.</li>
+          <li><strong>Vehicle compatibility (2):</strong> Assesses how many intended vehicle types the design can accommodate.</li>
+          <li><strong>Installation surface requirements (2):</strong> Identifies specific vehicle structures or materials required for installation.</li>
+        </ul>
+
+        <h4>6. Durability and Maintenance &mdash; 10%</h4>
+        <ul>
+          <li><strong>Load capacity (4):</strong> Checks whether the system can support expected tools and hardware without losing stability or function.</li>
+          <li><strong>Vibration resistance (2):</strong> Assesses whether vibration loosens attachments or dislodges items.</li>
+          <li><strong>Wear and impact resistance (2):</strong> Evaluates how well the system withstands repeated use, bumps, or drops.</li>
+          <li><strong>Dirt and grease resistance (1):</strong> Assesses whether automotive grime interferes with function.</li>
+          <li><strong>Ease of cleaning (2):</strong> Considers how easily dirt, oil, and grease can be removed.</li>
+          <li><strong>Expected service life (2):</strong> Estimates how long the system remains functional under regular use.</li>
+        </ul>
+
+        <h4>7. Cost and Production &mdash; 5%</h4>
+        <ul>
+          <li><strong>Material and component cost (3):</strong> Estimates the cost of required parts and materials.</li>
+          <li><strong>Manufacturing cost (2):</strong> Estimates the cost and difficulty of feasible production processes.</li>
+          <li><strong>Assembly complexity (2):</strong> Assesses the number of parts and steps required for assembly.</li>
+          <li><strong>Part availability (1):</strong> Checks whether required components are readily obtainable.</li>
+        </ul>
+
+        <h4>8. Adaptability &mdash; 7%</h4>
+        <ul>
+          <li><strong>Configuration flexibility (4):</strong> Assesses how easily the storage layout can be changed for different tools or jobs.</li>
+          <li><strong>Use-case versatility (4):</strong> Evaluates how well the design supports different repair tasks and working conditions.</li>
+          <li><strong>Storage capacity (2):</strong> Checks whether the concept holds the expected quantity and variety of tools and hardware.</li>
+        </ul>
+
+        <h3>Relationship to the QFD</h3>
+        <p>
+          The evaluation criteria were developed from the customer needs and engineering requirements
+          identified during our earlier QFD and Product Definition work. This helped ensure that
+          concept selection was based on the original problem rather than simply choosing the concept
+          with the most complicated or impressive mechanical features.
+        </p>
+        <p>
+          For example, the need to reduce interruptions during automotive work informed criteria such
+          as tool retrieval time, tool visibility, and hardware organization. The limited space
+          underneath a vehicle informed under-car clearance, work-area access, reach, and
+          visibility. The need to keep tools and hardware secure informed retention safety, setup
+          stability, and attachment security.
+        </p>
+        <p>
+          External standards and guidance were also considered when defining the criteria. These
+          sources helped explain why certain criteria were important, particularly for machinery
+          safety, usability, ergonomics, and manufacturability. The specific numerical weights,
+          however, were selected by our team based on customer needs and engineering judgment; the
+          standards did not prescribe the numerical weights.
+        </p>
+
+        <h3>Scoring Scale</h3>
+        <p>Each finalist received a rating of 1, 3, 6, or 9 for every criterion:</p>
+        <ul>
+          <li><strong>1 &ndash; Very poor:</strong> The concept performs poorly and does not adequately address the criterion.</li>
+          <li><strong>3 &ndash; Below expectations:</strong> The concept has significant limitations in this area.</li>
+          <li><strong>6 &ndash; Acceptable or moderate:</strong> The concept adequately addresses the criterion but has room for improvement.</li>
+          <li><strong>9 &ndash; Excellent:</strong> The concept performs very well relative to the project requirements.</li>
+        </ul>
+        <p>
+          The individual criterion weights and category percentages were combined using a two-level
+          weighting method. First, the ratings within each category were averaged using their
+          individual importance weights. Then, each category score was multiplied by its category
+          percentage. The weighted category scores were added to produce the final score on a 1&ndash;9
+          scale.
+        </p>
+        <p>The calculation was:</p>
+        <ul>
+          <li><strong>Category score:</strong> Category score = Sum of (criterion weight &times; criterion rating) / Sum of criterion weights within that category</li>
+          <li><strong>Overall score:</strong> Overall score = Sum of (category percentage &times; category score) / 100</li>
+        </ul>
+        <p>
+          This method ensures that both the category percentages and individual criterion weights
+          contribute to the final result without treating them as two separate, competing weighting
+          systems.
+        </p>
+      </section>
+
+      <section class="content-section" id="evidence-and-reasoning">
+        <h2>Evidence and Reasoning Behind the Scores</h2>
+        <p>
+          The initial screening ratings were based on each concept&rsquo;s described features and
+          expected performance. Neutral marks were used when performance was uncertain rather than
+          assuming that a concept would perform well.
+        </p>
+        <ul>
+          <li><strong>Track-Board:</strong> Scored well for tool visibility and access because of its sliding board and rail system. However, its rail, pulley, and suction attachments raised concerns about setup and reliability.</li>
+          <li><strong>Tool-Runner:</strong> Offered convenient mobility, adjustment, and tool organization. Its powered base and rotating board introduced additional complexity and potential workspace limitations.</li>
+          <li><strong>Car Caddy:</strong> Scored strongly for quick access and simple organization. However, its magnetic attachment and ability to remain secure on curved or non-ferrous vehicle surfaces were uncertain.</li>
+          <li><strong>NatLift:</strong> Offered height adjustment and organized storage through its lifting mechanism and magnetic tray. Its main concerns involved lifting stability, mechanical complexity, and cost.</li>
+          <li><strong>The Cube:</strong> Provided several storage methods in one unit. However, its hook attachment, low clearance, and potential restrictions to user access created concerns.</li>
+          <li><strong>ScissorBoard:</strong> Received favorable screening ratings based on its potential for organized tool positioning, under-car clearance, and work-area access. However, retention and attachment security remained important concerns.</li>
+        </ul>
+        <p>
+          These evaluations were based on the expected capabilities of each concept at the time of
+          downselection. They were not results from completed performance testing.
+        </p>
+      </section>
+
+      <section class="content-section" id="weighted-scoring-results">
+        <h2>Weighted Scoring Results</h2>
+        <p>
+          The original weighted scoring matrix compared Tool-Runner and ScissorBoard across the eight
+          evaluation categories. After reviewing the calculation method, we applied the category
+          percentages and individual criterion weights together.
+        </p>
+        <p>The recalculated category scores were:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Weight</th>
+                <th>Tool-Runner</th>
+                <th>ScissorBoard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Safety</td>
+                <td>25%</td>
+                <td>6.43</td>
+                <td>7.03</td>
+              </tr>
+              <tr>
+                <td>Tool Access and Organization</td>
+                <td>10%</td>
+                <td>9.00</td>
+                <td>8.54</td>
+              </tr>
+              <tr>
+                <td>Setup and Operation</td>
+                <td>10%</td>
+                <td>8.20</td>
+                <td>6.40</td>
+              </tr>
+              <tr>
+                <td>Workspace and Ergonomics</td>
+                <td>25%</td>
+                <td>7.03</td>
+                <td>8.40</td>
+              </tr>
+              <tr>
+                <td>Attachment and Compatibility</td>
+                <td>8%</td>
+                <td>9.00</td>
+                <td>5.75</td>
+              </tr>
+              <tr>
+                <td>Durability and Maintenance</td>
+                <td>10%</td>
+                <td>6.23</td>
+                <td>7.15</td>
+              </tr>
+              <tr>
+                <td>Cost and Production</td>
+                <td>5%</td>
+                <td>3.38</td>
+                <td>3.38</td>
+              </tr>
+              <tr>
+                <td>Adaptability</td>
+                <td>7%</td>
+                <td>8.40</td>
+                <td>9.00</td>
+              </tr>
+              <tr class="summary-row">
+                <td><strong>Overall score</strong></td>
+                <td><strong>100%</strong></td>
+                <td><strong>7.18/9</strong></td>
+                <td><strong>7.33/9</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>ScissorBoard</strong> received the higher recalculated score of
+          <strong>7.33</strong>, compared with <strong>Tool-Runner</strong>&rsquo;s
+          <strong>7.18</strong>. The difference was approximately <strong>0.14 points</strong>,
+          meaning that the numerical result alone was not enough to establish a decisive winner.
+        </p>
+        <p>
+          ScissorBoard&rsquo;s strongest advantages in the matrix were its ratings for setup
+          stability, under-car clearance, work-area access, visibility, and adaptability.
+          Tool-Runner performed well in areas such as setup, tool organization, and attachment.
+          However, its powered chassis and rotating board introduced additional concerns about physical
+          size and complexity in the limited workspace underneath a vehicle.
+        </p>
+        <p>
+          The team ultimately selected ScissorBoard because we believed its overall architecture
+          better addressed the physical constraints of the intended working environment. We also
+          believed that its remaining weaknesses, particularly tool retention and attachment
+          security, could be investigated and improved through further engineering.
+        </p>
+      </section>
+
+      <section class="content-section" id="sensitivity-analysis">
+        <h2>Sensitivity Analysis and Team Judgment</h2>
+        <p>
+          Because the difference between the two finalists is relatively small, we considered how
+          sensitive the final ranking was to changes in the criteria ratings and weights.
+        </p>
+        <p>
+          The recalculated difference between the concepts is approximately <strong>0.14 points out
+          of 9</strong>. Under the two-level weighting method, a one-level rating change in a highly
+          weighted criterion could be enough to reverse the ranking. For example, changing
+          ScissorBoard&rsquo;s rating for setup stability from 9 to 6 would reduce its overall score
+          by approximately <strong>0.19 points</strong>, which is greater than its current lead.
+        </p>
+        <p>
+          This demonstrates that the selection is sensitive to some of the preliminary ratings. The
+          result should therefore be interpreted as a structured comparison based on the information
+          available at the time, rather than a statistically conclusive ranking.
+        </p>
+        <p>
+          The team also recognized that some criteria overlap. For example, setup stability,
+          attachment security, and mount failure risk are related, as are tool retrieval time and
+          ease of operation. We attempted to distinguish these criteria by evaluating their specific
+          effects, but some overlap may still influence the final scores.
+        </p>
+        <p>
+          The matrix was used to guide our decision, not replace engineering judgment. After
+          discussing the concepts and criteria with Professor Brei, we refined our evaluation to
+          better represent the physical constraints of working underneath a vehicle. In particular,
+          we emphasized under-car clearance, sightlines, reach, and stability over motorized
+          complexity and raw storage capacity.
+        </p>
+        <p>
+          The ratings were based on concept descriptions and expected performance, not completed
+          prototype tests. Further testing could change the results and potentially affect the
+          ranking.
+        </p>
+      </section>
+
+      <section class="content-section" id="pros-cons-finalists">
+        <h2>Advantages and Disadvantages of the Leading Concepts</h2>
+
+        <h3>ScissorBoard</h3>
+        <p>
+          ScissorBoard&rsquo;s primary advantage was its potential to provide adjustable tool
+          positioning while maintaining access to the limited workspace underneath a vehicle. Its
+          lifting architecture and tool-board arrangement offered a way to bring tools closer to the
+          user without relying entirely on vehicle-mounted attachments.
+        </p>
+        <p>
+          Its main disadvantages were the need to establish secure tool retention, maintain
+          stability, and develop a reliable lifting and positioning mechanism. These concerns became
+          important areas for continued detailed design.
+        </p>
+
+        <h3>Tool-Runner</h3>
+        <p>
+          Tool-Runner&rsquo;s main advantages were its powered movement, adjustable board
+          orientation, and flexible tool organization. These features could allow users to reposition
+          their tools with less manual effort and customize the board for different repair tasks.
+        </p>
+        <p>
+          Its disadvantages included the added complexity of the powered base, remote-control
+          system, and rotating board. These components could increase cost, maintenance
+          requirements, and the amount of space occupied underneath the vehicle.
+        </p>
+      </section>
+
+      <section class="content-section" id="evolution-after-downselection">
+        <h2>Evolution After Downselection and Detailed Engineering</h2>
+        <p>
+          Selecting ScissorBoard established the direction for further development, but it did not
+          mean that the original concept was finalized. As the team moved into detailed design, we
+          made significant changes to the lifting architecture.
+        </p>
+        <p>
+          The original concept used an earlier scissor-lift arrangement. The current design uses two
+          electric hydraulic scissor lifts, one on each side of the structure, rather than one
+          scissor lift extended across the width. The sliding rail system was retained so that the
+          tool board can still be repositioned horizontally.
+        </p>
+        <p>
+          This change introduced additional engineering considerations that were not fully
+          represented in the original concept-scoring matrix. These include coordinating the
+          movement of both lifts, maintaining stability under uneven loading, evaluating the
+          structural support between the two sides, and ensuring reliable electrical and hydraulic
+          operation.
+        </p>
+        <p>
+          The updated architecture does not automatically inherit the original concept&rsquo;s
+          estimated performance ratings. The two-lift arrangement must be evaluated through detailed
+          engineering and prototype testing. In particular, the team needs to assess lifting
+          synchronization, load capacity, deflection, stability, clearance, rail movement, and safe
+          operation.
+        </p>
+        <p>
+          The original selection remains the basis for advancing ScissorBoard because its core
+          purpose and positioning approach still address the project&rsquo;s customer needs. However,
+          the current design must demonstrate that the revised architecture can meet those needs
+          safely and reliably.
+        </p>
+        <p>
+          The product must also remain within the <strong>$400 project prototype budget</strong> and
+          the semester schedule. It must not support a vehicle or interfere with approved
+          vehicle-support equipment.
+        </p>
+      </section>
+
+      <section class="content-section" id="conclusion">
+        <h2>Conclusion</h2>
+        <p>
+          ScissorBoard was selected through a two-stage downselection process that compared six
+          concepts using customer-driven criteria and engineering judgment. It tied with Tool-Runner
+          during the initial screening and remained the leading concept after the weighted scoring
+          results were recalculated using both category percentages and individual criterion weights.
+        </p>
+        <p>
+          The selection was based on ScissorBoard&rsquo;s potential to provide accessible, organized
+          tool storage while accommodating the restricted workspace underneath a vehicle. Although
+          the design has changed significantly since the original downselection, its primary purpose
+          and sliding rail concept have been retained.
+        </p>
+        <p>
+          Further engineering and validation are necessary to determine whether the current dual
+          electric hydraulic lift architecture can meet the project&rsquo;s requirements. The
+          Detailed Design section documents the engineering calculations, production dimensions,
+          manufacturing documentation, and proof-of-concept validation used to evaluate the updated
+          design.
+        </p>
+      </section>
+
+      <section class="content-section" id="references">
+        <h2>References</h2>
+        <ol>
+          <li>ISO 12100: Safety of Machinery &mdash; Risk Assessment and Risk Reduction.</li>
+          <li>OSHA Machine Guarding Checklist.</li>
+          <li>ISO 9241-11: Usability &mdash; Definitions and Concepts.</li>
+          <li>NIOSH: Easy Ergonomics &mdash; A Guide to Selecting Non-Powered Hand Tools.</li>
+          <li>OSHA: Ergonomics &mdash; Identify Problems.</li>
+          <li>NASA Human Factors Checklist.</li>
+          <li>NASA HSI Practitioner&rsquo;s Guide.</li>
+          <li>NIOSH: Occupational Exposure to Hand-Arm Vibration.</li>
+          <li>ASME: Design for Manufacturing.</li>
+          <li>ISO/IEC 25010: Quality in Use, Including Flexibility and Risk Mitigation.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
