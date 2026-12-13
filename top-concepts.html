@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable Capstone | B4 — Top Concepts</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>LiftTable <span>Capstone</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a class="active" href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+          <li><a href="phase-b-social-impact.html"><span class="sidebar-code">B7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase B &bull; B4</div>
+      <h1>Top Concepts</h1>
+      <p class="lead">
+        Comparing our six top under-vehicle tool organization and positioning concepts—Track-Board,
+        Tool-Runner, Car Caddy, NatLift, The Cube, and ScissorBoard—across operating principles,
+        subsystems, trade-offs, and selection rationale.
+      </p>
+
+      <section class="content-section" id="overview">
+        <h2>Overview</h2>
+        <p>
+          During concept development, our team identified six concepts that represented different
+          approaches to improving tool organization and accessibility during automotive work. Each
+          concept explored a different combination of tool retention, positioning, movement, and
+          storage. We compared these concepts based on their potential customer benefits, technical
+          feasibility, advantages, disadvantages, and ability to meet our project constraints.
+        </p>
+        <p>
+          The six concepts documented below represent the top concepts developed by our
+          six-person team. Although ScissorBoard was ultimately selected, the other concepts helped
+          us identify useful features and understand the tradeoffs associated with different
+          approaches.
+        </p>
+      </section>
+
+      <section class="content-section" id="concept-1-track-board">
+        <h2>Concept 1: Track-Board</h2>
+
+        <div class="card-grid">
+          <figure class="media-card">
+            <img src="assets/tool-board.png" alt="Track-Board concept drawing" />
+            <figcaption><strong>Track-Board</strong> concept view.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/tool-board-operational.png" alt="Track-Board operational view" />
+            <figcaption><strong>Track-Board Operational</strong> view.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Operating Principle</h3>
+        <p>
+          Track-Board is a mobile, adjustable tool board designed to organize equipment using
+          interchangeable suction holders. The board uses a pulley-and-string system to slide along
+          an under-car rail, allowing the user to move tools to different locations without
+          repeatedly repositioning the entire cart.
+        </p>
+
+        <h3>Important Subsystems</h3>
+        <ul>
+          <li>Wheeled base for mobility.</li>
+          <li>Tool board with labeled slots.</li>
+          <li>Interchangeable suction tool holders.</li>
+          <li>Under-car rail system.</li>
+          <li>Pulley-and-string movement mechanism.</li>
+          <li>Hooks for attaching the rail system to the vehicle.</li>
+        </ul>
+
+        <h3>Customer Benefits</h3>
+        <p>
+          Track-Board is intended to keep tools visible, organized, and accessible while allowing
+          the user to move the board along the vehicle. Its sliding mechanism could reduce
+          interruptions by bringing tools closer to the user&rsquo;s working position.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+          <li>Provides organized and visible tool storage.</li>
+          <li>Allows the board to move along a guided path.</li>
+          <li>Interchangeable holders accommodate different tools.</li>
+          <li>Wheeled base allows the system to be repositioned.</li>
+        </ul>
+
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Requires a suitable attachment location underneath the vehicle.</li>
+          <li>Suction holders may not securely retain every type of tool.</li>
+          <li>The rail and pulley system could add setup complexity.</li>
+          <li>The wheeled base and rail system may require additional workspace.</li>
+        </ul>
+
+        <h3>Technical Uncertainties and Later Considerations</h3>
+        <p>
+          The main uncertainties were suction-holder grip, board stability under tool weight, and
+          smooth, secure pulley movement. The vehicle attachment method would also need to be
+          evaluated for compatibility with different vehicle surfaces. The later development of
+          ScissorBoard retained the broader idea of guided tool-board movement but moved away from
+          relying on vehicle-mounted rails.
+        </p>
+      </section>
+
+      <section class="content-section" id="concept-2-tool-runner">
+        <h2>Concept 2: Tool-Runner</h2>
+
+        <div class="card-grid">
+          <figure class="media-card">
+            <img src="assets/tool-runner.png" alt="Tool-Runner concept drawing" />
+            <figcaption><strong>Tool-Runner</strong> concept view.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/tool-runner-operational.png" alt="Tool-Runner operational view" />
+            <figcaption><strong>Tool-Runner Operational</strong> view.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Operating Principle</h3>
+        <p>
+          Tool-Runner is a compact mobile workstation with a powered, remote-controlled base and a
+          rotating stem that allows the user to adjust the angle of the tool board. Its backboard is
+          compatible with chalk labeling and includes Velcro attachment locations. Individual Velcro
+          sleeves can be attached to the board to hold tools.
+        </p>
+
+        <h3>Important Subsystems</h3>
+        <ul>
+          <li>Powered wheeled base.</li>
+          <li>Remote control for forward and backward movement.</li>
+          <li>Rotating stem for board-angle adjustment.</li>
+          <li>Chalk-compatible backboard.</li>
+          <li>Velcro attachment locations.</li>
+          <li>Removable Velcro tool sleeves.</li>
+        </ul>
+
+        <h3>Customer Benefits</h3>
+        <p>
+          Tool-Runner is intended to make tools easier to organize, identify, and reposition. Its
+          powered movement could allow users to bring tools closer without physically moving the
+          entire workstation, while the adjustable board provides flexibility for different tasks.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+          <li>Powered movement reduces the effort required to reposition the workstation.</li>
+          <li>Rotating board provides adjustable tool access.</li>
+          <li>Chalk-compatible surface allows users to customize labels.</li>
+          <li>Removable Velcro sleeves provide flexible tool organization.</li>
+        </ul>
+
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Requires electrical components and remote-control functionality.</li>
+          <li>Powered movement increases system complexity.</li>
+          <li>The rotating board may become unstable under tool loads.</li>
+          <li>Velcro sleeves may not securely retain all tools during movement.</li>
+        </ul>
+
+        <h3>Technical Uncertainties and Later Considerations</h3>
+        <p>
+          The main uncertainties involved the stability of the board during rotation, the
+          reliability of the powered base, and the strength of the Velcro attachments. The concept
+          also introduced additional electrical and mechanical components that would need to be
+          evaluated against the project&rsquo;s cost and build-time constraints. We did not select
+          this concept because we wanted to prioritize a more direct tool-positioning solution
+          without the additional complexity of a powered mobile base.
+        </p>
+      </section>
+
+      <section class="content-section" id="concept-3-car-caddy">
+        <h2>Concept 3: Car Caddy</h2>
+
+        <div class="card-grid">
+          <figure class="media-card">
+            <img src="assets/tool-caddy.png" alt="Car Caddy concept drawing" />
+            <figcaption><strong>Car Caddy</strong> concept view.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/tool-caddy-operational.png" alt="Car Caddy operational view" />
+            <figcaption><strong>Car Caddy Operational</strong> view.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Operating Principle</h3>
+        <p>
+          Car Caddy uses a flexible silicone-backed panel with magnets to attach to a vehicle. The
+          panel provides an organized surface with fabric tool sleeves and hardware pockets. Labels
+          identify the locations of individual tools, allowing users to quickly locate and retrieve
+          the items they need.
+        </p>
+
+        <h3>Important Subsystems</h3>
+        <ul>
+          <li>Flexible silicone backing.</li>
+          <li>Magnetic vehicle-attachment system.</li>
+          <li>Fabric tool pockets and sleeves.</li>
+          <li>Labeled tool locations.</li>
+          <li>Hardware storage pockets.</li>
+        </ul>
+
+        <h3>Customer Benefits</h3>
+        <p>
+          Car Caddy is intended to provide organized tool storage directly on the vehicle. Its
+          flexible backing may allow it to conform to different vehicle surfaces, while its sleeves
+          and pockets keep tools and hardware separated and easy to identify.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+          <li>Keeps tools close to the repair area.</li>
+          <li>Provides dedicated storage locations.</li>
+          <li>Flexible backing may accommodate curved surfaces.</li>
+          <li>Labels make tool identification easier.</li>
+          <li>Does not require a separate ground-supported workstation.</li>
+        </ul>
+
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Magnetic attachment limits compatibility with certain vehicle materials.</li>
+          <li>The panel may shift or detach under tool weight.</li>
+          <li>Curved or uneven surfaces may reduce attachment reliability.</li>
+          <li>The available storage capacity is limited by the panel size.</li>
+        </ul>
+
+        <h3>Technical Uncertainties and Later Considerations</h3>
+        <p>
+          The main uncertainties were magnetic holding strength, panel stability, compatibility
+          with different vehicle surfaces, and the ability to support tools without slipping or
+          damaging the vehicle. This concept helped reinforce the importance of organized tool
+          retention and accessible storage. However, the vehicle-mounted approach was not selected
+          as the final architecture.
+        </p>
+      </section>
+
+      <section class="content-section" id="concept-4-natlift">
+        <h2>Concept 4: NatLift</h2>
+
+        <div class="card-grid">
+          <figure class="media-card">
+            <img src="assets/natlift.png" alt="NatLift concept drawing" />
+            <figcaption><strong>NatLift</strong> concept view.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/natlift-operational.png" alt="NatLift operational view" />
+            <figcaption><strong>NatLift Operational</strong> view.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Operating Principle</h3>
+        <p>
+          NatLift combines a wheeled cart with a lifting mechanism and a magnetic tray to create a
+          mobile workstation with adjustable height. The rubber-coated tray holds larger metal tools
+          and parts, while removable magnetic cups organize smaller items such as screws and drill
+          bits.
+        </p>
+
+        <h3>Important Subsystems</h3>
+        <ul>
+          <li>Wheeled cart base.</li>
+          <li>Scissor-lift mechanism.</li>
+          <li>Height-adjustment mechanism.</li>
+          <li>Rubber-coated magnetic tray.</li>
+          <li>Removable magnetic cups for small hardware.</li>
+        </ul>
+
+        <h3>Customer Benefits</h3>
+        <p>
+          NatLift is intended to improve tool access by allowing users to adjust the height of
+          their storage area. Its magnetic tray and removable cups provide separate locations for
+          larger tools and smaller hardware, helping keep items organized during a repair.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+          <li>Adjustable height accommodates different working positions.</li>
+          <li>Magnetic tray helps retain compatible tools.</li>
+          <li>Removable cups provide dedicated small-hardware storage.</li>
+          <li>Wheeled base allows the workstation to be moved.</li>
+        </ul>
+
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Requires sufficient clearance for the lifting mechanism.</li>
+          <li>The wheeled base may take up valuable workspace.</li>
+          <li>Magnetic retention is limited to compatible tools and hardware.</li>
+          <li>The lifting mechanism introduces additional mechanical complexity.</li>
+        </ul>
+
+        <h3>Technical Uncertainties and Later Considerations</h3>
+        <p>
+          The main uncertainties involved lifting stability, load capacity, magnetic retention, and
+          wheel-locking reliability. This concept was particularly relevant to the later
+          development of ScissorBoard because it explored combining a lifting mechanism with
+          organized tool storage. However, ScissorBoard developed into a different architecture using
+          two electric hydraulic scissor lifts and a sliding rail system rather than simply carrying
+          forward the original NatLift configuration.
+        </p>
+      </section>
+
+      <section class="content-section" id="concept-5-the-cube">
+        <h2>Concept 5: The Cube</h2>
+
+        <div class="card-grid">
+          <figure class="media-card">
+            <img src="assets/the-cube.png" alt="The Cube concept drawing" />
+            <figcaption><strong>The Cube</strong> concept view.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/the-cube-operational.png" alt="The Cube operational view" />
+            <figcaption><strong>The Cube Operational</strong> view.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Operating Principle</h3>
+        <p>
+          The Cube is a rotating storage unit that hooks underneath the vehicle to provide
+          temporary tool and hardware storage. It includes fabric pouches on two opposite sides for
+          smaller items and magnetic exterior walls on the other two sides for holding larger
+          compatible tools. One magnetic wall includes a door that can open and close to provide
+          access to the interior storage compartment.
+        </p>
+
+        <h3>Important Subsystems</h3>
+        <ul>
+          <li>Hook-based vehicle attachment.</li>
+          <li>Rotating cube structure.</li>
+          <li>Fabric tool-holding pouches.</li>
+          <li>Exterior magnetic storage surfaces.</li>
+          <li>Internal storage compartment.</li>
+          <li>Access door.</li>
+        </ul>
+
+        <h3>Customer Benefits</h3>
+        <p>
+          The Cube is intended to provide multiple storage options in one compact unit. Its
+          pouches, magnetic surfaces, and internal compartment allow users to store different types
+          of tools and hardware in one location.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+          <li>Combines several storage methods.</li>
+          <li>Provides separate locations for smaller and larger tools.</li>
+          <li>Rotating design provides access to different storage surfaces.</li>
+          <li>Internal compartment offers additional storage.</li>
+        </ul>
+
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Requires a secure attachment point underneath the vehicle.</li>
+          <li>Rotation may make the unit difficult to access in restricted spaces.</li>
+          <li>The cube may interfere with user movement or vehicle components.</li>
+          <li>Multiple storage surfaces increase design and manufacturing complexity.</li>
+        </ul>
+
+        <h3>Technical Uncertainties and Later Considerations</h3>
+        <p>
+          The main uncertainties involved the reliability of the hook attachment, stability while
+          rotating, accessibility of each storage surface, and the ability to retain tools
+          securely. The design also required evaluation of available clearance underneath different
+          vehicles. We did not select this concept because its vehicle-mounted arrangement
+          introduced attachment and clearance concerns that were not as directly addressed by the
+          ground-supported direction.
+        </p>
+      </section>
+
+      <section class="content-section" id="concept-6-scissorboard">
+        <h2>Concept 6: ScissorBoard</h2>
+
+        <div class="card-grid">
+          <figure class="media-card">
+            <img src="assets/scissor-board.png" alt="ScissorBoard concept drawing" />
+            <figcaption><strong>ScissorBoard</strong> concept view.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/scissor-board-operational.png" alt="ScissorBoard operational view" />
+            <figcaption><strong>ScissorBoard Operational</strong> view.</figcaption>
+          </figure>
+        </div>
+
+        <h3>Operating Principle</h3>
+        <p>
+          The original ScissorBoard concept was a wheeled, low-profile tool platform designed to
+          bring tools within reach during under-vehicle work. A scissor-lift mechanism raised the
+          tool-holder board to a more accessible height, while a magnetic surface helped keep
+          compatible tools in place.
+        </p>
+        <p>
+          As the design developed, the team made significant changes to the lifting architecture.
+          The current configuration uses two electric hydraulic scissor lifts, one on each side of
+          the structure, to raise and lower the rail assembly. The tool board slides along the rail
+          system, allowing the user to move tools horizontally toward the desired working position.
+          The rail system was retained from the earlier concept.
+        </p>
+
+        <h3>Important Subsystems</h3>
+        <ul>
+          <li>Two electric hydraulic scissor lifts.</li>
+          <li>Sliding rail system.</li>
+          <li>Tool-holder board.</li>
+          <li>Support structure.</li>
+          <li>Electric hydraulic power and control components.</li>
+          <li>Tool-retention features.</li>
+        </ul>
+
+        <h3>Customer Benefits</h3>
+        <p>
+          ScissorBoard is intended to keep tools organized and accessible while the user works
+          underneath a vehicle. Its vertical lifting capability and sliding board allow users to
+          adjust the position of their tools without repeatedly leaving their working position to
+          retrieve supplies.
+        </p>
+
+        <h3>Advantages</h3>
+        <ul>
+          <li>Combines vertical height adjustment with horizontal board movement.</li>
+          <li>Keeps tools organized near the working area.</li>
+          <li>Uses a dedicated board for tool and hardware storage.</li>
+          <li>The rail system allows the board to be repositioned.</li>
+          <li>Addresses the need to reduce interruptions during automotive work.</li>
+        </ul>
+
+        <h3>Disadvantages</h3>
+        <ul>
+          <li>Two lifting mechanisms increase system complexity.</li>
+          <li>Requires electrical and hydraulic components.</li>
+          <li>Must maintain stability and coordinated movement between both lifts.</li>
+          <li>Requires sufficient clearance underneath the vehicle.</li>
+          <li>Lifting and sliding mechanisms introduce additional maintenance and reliability considerations.</li>
+        </ul>
+
+        <h3>Technical Uncertainties and Later Engineering Considerations</h3>
+        <p>
+          The original concept required validation of the scissor-lift stability, load capacity,
+          height adjustment, magnetic retention, and clearance underneath different vehicles. As the
+          design developed, the team moved from the earlier lifting arrangement to two electric
+          hydraulic scissor lifts. This introduced additional engineering considerations, including
+          synchronized movement, uneven loading, structural support, electrical and hydraulic
+          reliability, and safe operation.
+        </p>
+        <p>
+          The sliding rail system also needs to be evaluated for smooth movement, retention, and
+          the ability to hold the board in the intended position. Prototype testing and detailed
+          engineering analysis are needed to establish the system&rsquo;s actual performance. The
+          product must not support a vehicle or interfere with approved vehicle-support equipment.
+        </p>
+      </section>
+
+      <section class="content-section" id="overall-comparison">
+        <h2>Overall Concept Comparison and Selection</h2>
+        <p>
+          The six concepts explored different approaches to improving tool organization and
+          accessibility. Track-Board and Tool-Runner emphasized mobile tool positioning, Car Caddy and
+          The Cube explored vehicle-mounted storage, and NatLift and ScissorBoard explored
+          ground-supported lifting and tool organization.
+        </p>
+        <p>
+          ScissorBoard was selected because it combined the benefits of an organized tool board,
+          adjustable positioning, and accessible tool storage. The concept provided a direction for
+          addressing the interruptions identified in our customer research while remaining adaptable
+          through continued engineering development.
+        </p>
+        <p>
+          The concept-selection matrices provided a structured way to compare the alternatives, but
+          their ratings were estimates rather than prototype test results. The final selection also
+          considered customer needs, technical feasibility, project constraints, and the team&rsquo;s
+          engineering judgment.
+        </p>
+        <p>
+          Following concept selection, ScissorBoard underwent significant design refinement. The
+          current design uses two electric hydraulic scissor lifts and retains the sliding rail
+          system. These changes demonstrate that concept selection was not the end of development;
+          further engineering and prototype work were needed to establish a more practical product
+          architecture.
+        </p>
+        <p>
+          The remaining technical questions will be addressed in the Detailed Design section through
+          engineering calculations, manufacturing documentation, and proof-of-concept testing.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
