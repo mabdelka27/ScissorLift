@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | C3 — Parameter Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .c3-table-wrap {
+      margin: 1.25rem 0 2rem;
+      overflow-x: auto;
+    }
+
+    .c3-table {
+      min-width: 920px;
+    }
+
+    .c3-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .c3-table td {
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .c3-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .c3-param-cell strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 0.97rem;
+    }
+
+    .c3-cards-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .c3-card {
+      padding: 1.3rem 1.4rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .c3-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.85rem;
+      font-size: 1.08rem;
+      color: #fbbf24;
+    }
+
+    .c3-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .c3-points li {
+      font-size: 0.94rem;
+      line-height: 1.52;
+    }
+
+    .c3-sublist {
+      margin: 0.35rem 0 0.25rem 1.15rem;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .c3-sublist li {
+      font-size: 0.92rem;
+      line-height: 1.48;
+    }
+
+    .c3-points strong,
+    .c3-sublist strong {
+      color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a class="active" href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase C &bull; C3</div>
+      <h1>Parameter Analysis</h1>
+      <p class="lead">
+        Engineering parameters, candidate trade-offs, analytical models, safety factors, and
+        component selections governing the LiftTable under-vehicle tool table.
+      </p>
+
+      <section class="content-section" id="parameter-summary-matrix">
+        <h2>Parameter &amp; Decision Summary</h2>
+        <div class="table-wrap c3-table-wrap">
+          <table class="c3-table">
+            <thead>
+              <tr>
+                <th>Parameter or Decision</th>
+                <th>Requirement or Design Driver Addressed</th>
+                <th>Method Used</th>
+                <th>Resulting Decision</th>
+                <th>Location of Complete Supporting Work</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c3-param-cell"><strong>Individual Lift Load &amp; Hold Capacity</strong></td>
+                <td>Lift Load &amp; Actuation</td>
+                <td>Static force and moment balance across board/tool offsets + cycle/drift test with calibrated weights/sandbags, stopwatch, and ruler</td>
+                <td>25 lb max tool payload on VEVOR electric scissor lift (330 lb rated capacity) with marked load reference and height markers</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Board Structural &amp; Magnetic Retention</strong></td>
+                <td>Magnetic Plate Retention &amp; Span Integrity + Lift Load &amp; Actuation</td>
+                <td>Span load/deflection check + two-edge pinned-span test with 25 lb load, straightedge/ruler sag check, and pull/peel check</td>
+                <td>Sliding board with 1/4 in. aluminum backing + magnetic retention layer (&lt; 0.25 in. deflection, 0 dropped tools)</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Under-Car Clearance &amp; Safety Margin</strong></td>
+                <td>Undercar Clearance &amp; Height Range</td>
+                <td>Dimensional height stack-up + spec check + average vehicle lift height + tape measure check and roll-under test at 20 in. bar height</td>
+                <td>20 in. clearance check with 0.5 in. safety margin on maximum collapsed stack height</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Supine Working Height</strong></td>
+                <td>Supine Tool Accessibility &amp; Reach</td>
+                <td>Supine reach-envelope/sightline layout + average lift height + physical mock-up with creeper/mat and board held at 19 in.</td>
+                <td>19 in. board working height (1 in. below the 20 in. clearance check)</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Vertical Travel &amp; Height-Change Rule</strong></td>
+                <td>Lift Load &amp; Actuation + Undercar Clearance &amp; Height Range</td>
+                <td>Travel/clearance check + workflow sequence check and timed up/down cycle test with board removal before height adjustment</td>
+                <td>Remove/clear board before height changes; verify clearance and zero drift across travel range</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Slide Channel &amp; Trolley Configuration</strong></td>
+                <td>Channel &amp; Trolley Slide Performance</td>
+                <td>Premade channel/trolley spec &amp; offset-load check + wall-backed slide test with downward pull and luggage weight tester</td>
+                <td>Premade slide channels and rolling trolleys with set mounting/alignment tolerances</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Tool Layout &amp; Access Time Targets</strong></td>
+                <td>Supine Tool Accessibility &amp; Reach</td>
+                <td>Reach-zone mapping + timed physical trial with stopwatch, and supine test user</td>
+                <td>Place priority tools in primary reach zone (&le; 6 s retrieval, &le; 4 s replacement; 0 torso lift-offs/collisions)</td>
+                <td>TBD</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Fastener &amp; Joint Securement Spec</strong></td>
+                <td>Channel &amp; Trolley Slide Performance + Lift Load &amp; Actuation</td>
+                <td>Joint load/vibration review + torque/alignment check and pre-use hardware inspection</td>
+                <td>Mechanical fasteners with thread/locking security and defined torque/inspection check</td>
+                <td>TBD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="parameter-breakdowns">
+        <h2>Detailed Parameter Decisions</h2>
+        <div class="c3-cards-list">
+          <article class="c3-card">
+            <h3>Individual Lift Load &amp; Hold Capacity (Max Tool Payload)</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Cap the tool payload on the sliding magnetic-bottom board at 25 lb supported by the VEVOR electric scissor lift assembly, paired with a defined load-placement reference point and static-hold requirement.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly addresses Lift Load &amp; Actuation and supports Magnetic Plate Retention &amp; Span Integrity, mitigating overhead tool detachment, unintended lift downward slip/drop, and motor stall or overload cut-off under load.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Higher payload limit (e.g., 40&ndash;50 lb):</strong> Increases load demand on magnetic retention, slide channels, and cantilevered/offset board positions, raising drop risk and hardware size/cost.</li>
+                  <li><strong>Lower payload limit (e.g., 10&ndash;15 lb):</strong> Adds extra safety margin but restricts useful under-vehicle tool sets and reduces practical utility for multi-tool tasks.</li>
+                  <li><strong>Capped 25 lb payload on the VEVOR electric scissor lift (330 lb rated capacity):</strong> Balances realistic under-car tool needs against comfortable load margin and controlled actuation.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Use a static force and moment balance across board travel positions and tool offsets (F<sub>total</sub> = W<sub>board</sub> + W<sub>magnet</sub> + W<sub>tools</sub>, plus moment balance around support/pivot points to find peak single-lift load), verified physically via up/down cycle and static-drift tests with calibrated weights/sandbags, stopwatch, and ruler/tape measure.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes a quasi-static load with tool weights distributed within defined board zones, smooth channel/trolley travel without severe racking, and board removal/re-engagement during height adjustments per workflow. Limitations: model simplifications may not capture shock loads or battery/power sag under repeated cycles.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare modeled loads against the VEVOR electric scissor lift&rsquo;s 330 lb rated capacity specification, measured board/magnet/tool masses, and empirical cycle/drift test data once collected.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Uses the off-the-shelf VEVOR electric scissor lift and a sliding board with a 1/4 in. aluminum backing plate plus magnetic retention layer, selected for strength-to-weight ratio, corrosion resistance, and off-the-shelf availability/cost versus custom-fabricated heavy steel frames or unverified lifts.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Peak vertical and moment loads occur when the 25 lb tool payload sits near the outer/offset travel limit or concentrates toward one end of the sliding board; static hold is most critical when stopped at elevated working positions.</li>
+              <li><strong>Safety Factor &amp; Acceptance Criteria:</strong> Maintain a target safety factor of SF 3.0 on combined working load/moment capacity (comparing allowable lift/support capacity against total load—board, magnet layer, 25 lb tool load, and offset/dynamic effects—once calculated and verified against the VEVOR lift&rsquo;s 330 lb rated capacity), paired with zero motor stalls, zero overload cut-offs, zero downward drift when held at target height, and zero dropped tools or hardware shifts.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Set 25 lb as the maximum tool payload on the sliding magnetic-bottom board, mark a clear load-placement reference and height markers on the lift frame, and enforce removing/clearing the board before height changes.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Governs board deflection (&lt; 0.25 in.), slide channel/trolley load and alignment limits, fastener security checks, and under-car clearance/working height geometry (20 in. clearance check / 0.5 in. margin / 19 in. working height). Complete the static load calculation sheet and run the weighted cycle and drift test log to replace pending results.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Under-Car Clearance &amp; Safety Margin</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Establish a maximum collapsed assembly stack height and entry clearance envelope verified against a 20 in. clearance check with a 0.5 in. safety margin (so collapsed hardware/board clearance stays safely below 20 in. by at least 0.5 in.) so the assembly rolls cleanly beneath a raised vehicle.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly addresses Undercar Clearance &amp; Height Range and supports Lift Load &amp; Actuation, mitigating scraping or snagging on underbody components, failing to fit under a raised vehicle, binding during height changes, or hardware shifting/loosening.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Tight or zero clearance margin (e.g., 0 in. to 0.1 in. below 20 in.):</strong> Risks contact with low underbody parts, uneven shop/garage floors, or minor assembly/measurement tolerances.</li>
+                  <li><strong>Excessively low/compact stack requiring heavy custom low-profile parts:</strong> Improves clearance but can sacrifice lift stroke, rigidity, or off-the-shelf part availability/cost.</li>
+                  <li><strong>Defined 20 in. clearance check with a 0.5 in. safety margin:</strong> Keeps entry clearance clear of typical low-hanging vehicle components while preserving practical lift travel and hardware integration.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Perform a 1D vertical dimensional stack-up summing the collapsed height of the VEVOR electric scissor lift, mounting brackets/fasteners, slide channels and trolleys, and sliding board assembly (accounting for board removal/re-engagement during height changes), compared against manufacturer height specs and verified physically via tape-measure checks and a roll-under test beneath a bar held at 20 in.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes a level work surface, accurate manufacturer collapsed height specs, and board removal/re-engagement during height adjustments as required by the workflow. Limitations: stack-up measurements and the physical 20 in. bar test are still pending; uncertainties include uneven underbody low points (exhaust, subframes, suspension) and slight hand-held variation when team members hold the bar at 20 in.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare stacked assembly dimensions against VEVOR electric scissor lift collapsed/extended height specifications, direct tape-measure readings of assembled components, and roll-under results from the 20 in. team-held bar check once completed.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Pairs the off-the-shelf VEVOR electric scissor lift and premade slide channels/trolleys with a sliding board using a 1/4 in. aluminum backing plate plus magnetic retention layer, balancing compact stacked thickness, sufficient stiffness without bulky gussets, and readily available hardware.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Clearance margin tightens if fasteners or brackets add unexpected vertical offset, if slide channels/trolleys sit below the main frame rail, if the board is left attached during an unapproved height adjustment, or if the team-held 20 in. bar dips slightly during entry/exit.</li>
+              <li><strong>Safety Margin &amp; Acceptance Criteria:</strong> Maintain at least a 0.5 in. clearance margin below the 20 in. check limit, with physical verification requiring zero scraping or snagging on the 20 in. clearance bar or underbody mock-up and clean roll-in/roll-out across the test envelope.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Enforce the 20 in. clearance check with a 0.5 in. safety margin on the collapsed assembly envelope, verify vertical travel/working height reach (including the 19 in. supine working height target), and require removing/clearing the board before height adjustments.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Constrains bracket thickness, channel/trolley mounting orientation, fastener head profiles, and the transition to the 19 in. supine working height. Complete the dimensional stack-up sheet and run the tape-measure and 20 in. bar clearance test log to replace pending results.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Board Structural &amp; Magnetic Retention (&frac14; in. Aluminum Backing + Magnetic Retention Layer)</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Specify a sliding tool board constructed with a 1/4 in. aluminum structural backing plate paired with a magnetic retention layer sized and configured to support up to 25 lb of tools overhead without excessive deflection or tool release.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly addresses Magnetic Plate Retention &amp; Span Integrity and supports Lift Load &amp; Actuation and Supine Tool Accessibility &amp; Reach, preventing overhead tool detachment, mid-span sag/bending, magnetic/fastener peeling or bond failure, and dropped tools under a vehicle.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Magnetic retention layer alone (without 1/4 in. aluminum backing):</strong> Risks excessive mid-span sagging/bending.</li>
+                  <li><strong>Thin sheet metal or unreinforced polymer backing:</strong> Lower initial weight or cost, but risks greater bending deflection under a 25 lb tool load.</li>
+                  <li><strong>Heavier steel plate backing:</strong> Higher stiffness/strength and natural magnetic attraction, but adds substantial dead weight to the lift.</li>
+                  <li><strong>1/4 in. aluminum backing plate + magnetic retention layer:</strong> Combines rigid bending support, low mass, and dedicated magnetic holding for steel tools.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Combine span load and bending/deflection analysis across the unsupported span (including checking the magnetic layer across an unsupported span between two pinned table edges) with a two-edge pinned-span physical test carrying 25 lb of tools/weights at the critical load spot, measuring mid-span sag with a straightedge/ruler and checking magnetic hold/attachment integrity.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes tools are ferromagnetic/steel with adequate contact area, magnetic/fastener bonding is properly cured/secured across the active surface, and load is placed within the defined board limits. Limitations: analytical span calculations and physical pinned-span/magnetic retention tests are still pending; real-world holding force varies with tool coating thickness, surface finish, contact area, and slight ruler/edge-pinning tolerances.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare modeled span deflection and magnetic retention margins against magnet/material supplier specifications, two-edge pinned-span test measurements, and tool pull/peel checks during sliding and retrieval once testing is complete.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> 1/4 in. aluminum provides strong stiffness-to-weight performance, clean machinability/mounting, and corrosion resistance without excessive lift load, while the magnetic retention layer enables quick one-handed tool attachment and removal during supine work.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Bending deflection peaks when the 25 lb load sits near mid-span or concentrates at a high-moment point along an unsupported span; tool slip or detachment is more likely if tools have painted/coated surfaces, small contact patches, or are pulled off at sharp angles during rapid sliding.</li>
+              <li><strong>Safety Factor &amp; Acceptance Criteria:</strong> Maintain a target safety factor of SF 3.0 on magnetic retention and board attachment/structural capacity (ratio of holding/allowable limit to worst-case tool weight and peel/pull demand, verified via pull/peel and pinned-span checks), paired with less than 0.25 in. mid-span deflection, zero dropped tools, and zero magnetic/fastener peeling or attachment failures.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Adopt the 1/4 in. aluminum backing plate plus magnetic retention layer for the sliding board, enforce the 25 lb tool payload cap, and inspect the magnetic layer/bond and mounting points before overhead use.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Influences total sliding board mass in the static lift load and slide pull-force calculations, trolley/channel mounting loads, fastener securement checks, and the 19 in. supine working height / 20 in. clearance envelope. Complete the span deflection check and execute the two-edge pinned-span test and tool-retention check to replace pending results.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Fastener &amp; Joint Securement Spec</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Specify the mechanical fasteners, thread-locking or locking-nut provisions, joint/bracket attachment interfaces, and pre-use torque/alignment inspection check used to secure the slide channels, trolleys, mounting brackets, and board assembly to the VEVOR electric scissor lift.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly supports Channel &amp; Trolley Slide Performance, Lift Load &amp; Actuation, and Magnetic Plate Retention &amp; Span Integrity, mitigating loose hardware, misalignment, joint play, racking, or detachment under sliding motion, vibration, and height changes.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Unsecured standard fasteners or simple friction/press fits alone:</strong> Faster or cheaper to assemble initially, but prone to backing out or shifting under cyclic sliding motion, minor vibration, or off-center tool loads.</li>
+                  <li><strong>Permanent welds or non-serviceable adhesives everywhere:</strong> High rigidity in fixed spots, but complicates alignment adjustments, inspection, maintenance, or swapping parts during POC/MVP refinement.</li>
+                  <li><strong>Positive mechanical fasteners with thread-locking/locking features, proper washers/edge clearance, and a defined torque/alignment inspection check:</strong> Combines reliable joint clamping with serviceability, clear inspection criteria, and repeatable assembly.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Perform a joint load, shear/tension, and alignment check across channel/trolley and bracket interfaces under the 25 lb tool payload and offset sliding/pull loads, backed by physical torque/alignment verification, cyclic slide/lift checks, and pre-use fastener inspection before overhead operation.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes fasteners engage full thread depth in sound parent material/brackets with adequate edge distance, loads stay within the 25 lb tool limit and defined alignment tolerances, and the board is removed/cleared before height changes. Limitations: detailed fastener torque calculations and full endurance/vibration verification logs are still pending; real-world joint behavior depends on thread/surface condition, exact bracket geometry, and tool/torque-wrench accuracy.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare fastener tensile/shear ratings and locking-hardware specs against supplier datasheets, joint load estimates from the 25 lb payload and slide pull checks, and physical inspection/slide test observations once completed.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Uses corrosion-resistant/grade-appropriate steel or stainless hardware paired with locking nuts/washers and premade channel/trolley mounts, chosen for predictable clamping force, resistance to vibration loosening, easy replacement/inspection, and off-the-shelf availability over unverified or non-serviceable joints.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Joint stress and loosening risk increase when a 25 lb tool load sits near the outer slide travel limits, when downward tug/pull forces occur during sliding, or when misaligned mounting holes introduce bending moments on fasteners instead of pure shear/clamping.</li>
+              <li><strong>Safety Margin &amp; Acceptance Criteria:</strong> Select fastener size and grade with generous shear/tensile margin above expected joint loads, require thread-locking or positive locking hardware at critical joints, and verify zero loose/backed-out fasteners, zero joint play or shift, and zero binding/derailment during inspection and slide/lift checks.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Standardize on positive mechanical fasteners with locking provisions at slide/lift/board joints, enforce a torque and alignment check during assembly and a quick pre-use visual/tactile hardware inspection, and prohibit operating with loose or missing fasteners.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Affects bracket hole patterns, fastener head clearance relative to the 20 in. clearance check (0.5 in. safety margin) and 19 in. supine working height, and smooth travel in the channel/trolley slide test. Complete the joint load/fastener spec sheet and record torque and pre-use inspection checks in the test log to replace pending items.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Supine Working Height</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Position the underside/working surface of the sliding magnetic-bottom board at 19 in. elevation (1 in. below the 20 in. clearance check) during supine work beneath a raised vehicle.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly addresses Supine Tool Accessibility &amp; Reach and supports Undercar Clearance &amp; Height Range, preventing out-of-reach tools, awkward torso lift-offs, neck/shoulder strain, and collisions with the vehicle underbody.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Lower board height (e.g., 12&ndash;15 in.):</strong> Increases gap below the board for chest/face clearance, but forces higher upward reach or torso lift-offs and narrows working room above the user.</li>
+                  <li><strong>Higher board height (e.g., 22&ndash;24 in.):</strong> Increases headroom or reach clearance above the user, but reduces vertical buffer below a 20 in. clearance threshold and raises underbody bump risk and most at-home lifted vehicles won&rsquo;t have more than ~21&ndash;24 inches of clearance; 20 inches provides a conservative target of available clearance.</li>
+                  <li><strong>19 in. board working height (1 in. below the 20 in. clearance check):</strong> Balances overhead reach, sightlines, and underbody clearance in tight under-car space.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Combine supine reach-envelope and sightline mapping relative to a user lying on a creeper, mat, or raised floor surface with a physical mock-up trial where two team members hold the board at 19 in. while a test user checks reach, sightlines, and clearance with a tape measure or ruler.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes a typical supine posture on a low-profile creeper or mat beneath a raised vehicle with unobstructed overhead space up to the 19 in. board plane. Limitations: reach layout and physical mock-up trials are still pending; user torso/arm lengths, flexibility, and slight hand-held height drift from two team members holding the board introduce variation.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare supine reach angles and sightline zones against standard ergonomic reach/clearance checks, direct tape-measure/ruler readings, and observations from the 19 in. mock-up trial once recorded.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Supports the 1/4 in. aluminum backing plate plus magnetic retention layer mounted over the VEVOR electric scissor lift and premade slide channels/trolleys, keeping the overhead plane thin and predictable so working height stays clear.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Effective working space tightens if the user wears a thick jacket or sits higher on a tall creeper, if the board dips slightly under load/reach forces, or if a raised tool/hand approaches the vehicle underbody above the board.</li>
+              <li><strong>Safety Margin &amp; Acceptance Criteria:</strong> Maintain the 19 in. board reference (1 in. below the 20 in. clearance check) and verify clear sightlines and comfortable one-handed reach with zero awkward torso lift-offs and zero underbody collisions during the mock-up.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Set 19 in. as the target supine board working height during overhead tool use, and adjust lift height only while following the board-removal workflow.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Governs where tools are placed on the board (Tool Layout &amp; Access Time Targets), links directly to the 20 in. clearance check (0.5 in. margin) and Vertical Travel &amp; Height-Change Rule, and informs bracket/fastener placement (Fastener &amp; Joint Securement Spec). Complete the reach layout and run the 19 in. mock-up log.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Vertical Travel &amp; Height-Change Rule (Board Removal During Height Changes)</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Govern vertical height positioning across the VEVOR electric scissor lift&rsquo;s travel range and enforce a mandatory workflow rule requiring removing or clearing the board before height changes and re-engaging it after positioning.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly supports Lift Load &amp; Actuation and Undercar Clearance &amp; Height Range (and mitigates Fastener &amp; Joint Securement Spec), preventing binding, catching, unintended downward slip/drop, or hardware strain during vertical adjustments.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Adjusting height with the loaded board continuously attached:</strong> Saves a step during height shifts, but increases eccentric/dynamic loading, catching/binding risk, and drop hazard during transition.</li>
+                  <li><strong>Replacing current electronic system with custom control box:</strong> Allows for near perfect synchronization, however is very technically challenging and the custom controls would put the team way out of budget.</li>
+                  <li><strong>Manual/non-motorized height adjustment only:</strong> Avoids electric drive complexity, but slows positioning and increases operator strain under load.</li>
+                  <li><strong>VEVOR electric scissor lift across target heights with board removal before height changes:</strong> Separates height adjustment from loaded overhead travel, reducing mechanical stress and risk during elevation changes.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Combine vertical travel/clearance envelope checks and workflow sequence analysis with timed up/down cycle and static-drift tests using calibrated weights/sandbags, a stopwatch, a ruler/tape measure, and height markings on the lift frame while following the board-removal rule.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes the operator removes or clears the board prior to actuating height changes, operates within the 25 lb tool limit (330 lb lift rating), and respects height/clearance limits. Limitations: cycle and drift tests are still pending; real-world results can be affected by linkage friction, uneven load placement, power/battery state, and manual timing/measurement tolerances.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare lift travel limits and height markings against VEVOR electric scissor lift specs, timed up/down cycle logs, static hold/drift measurements, and visual checks for smooth travel without binding.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Uses the VEVOR electric scissor lift frame with clear height reference markings and secure board/trolley interfaces that support clean removal and re-engagement without damaging slide channels or fasteners.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Risk rises if a user skips removing the board before adjusting height, if an obstacle sits near the lift travel path, or if repeated cycles occur near extreme low/high travel limits.</li>
+              <li><strong>Safety Margin &amp; Acceptance Criteria:</strong> Achieve smooth vertical travel across target heights with zero motor stalls, zero overload cut-offs, zero binding or catching, and zero unintended downward slip/drift when stopped, with the board cleared during height changes.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Require removing/clearing the board before height changes, mark height positions on the lift frame, and verify clearance and zero drift before resuming tool use.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Shapes how Individual Lift Load &amp; Hold Capacity (25 lb), Under-Car Clearance (20 in. / 0.5 in. margin), Supine Working Height (19 in.), and Fastener &amp; Joint Securement Spec (RPN 175) interact during setup and height changes. Complete the height-change procedure and record the timed cycle and drift log.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Slide Channel &amp; Trolley Configuration (Premade Channels/Trolleys + Alignment Rules)</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Specify premade slide channels and rolling trolleys paired with defined mounting and alignment tolerances to guide the sliding magnetic-bottom board smoothly along its horizontal stroke.</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly addresses Channel &amp; Trolley Slide Performance and supports Fastener &amp; Joint Securement Spec and Lift Load &amp; Actuation, preventing binding, catching, excessive pull force, racking under offset loads, or trolley derailment/channel damage.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Custom-built unguided sliding tracks or plain metal-on-metal slots:</strong> Lower initial component cost or custom fit, but higher friction, higher wear/binding risk, and more setup variability.</li>
+                  <li><strong>Premade channels and trolleys without strict parallelism/alignment rules:</strong> Faster to bolt on, but offset tool loads can cause racking, sticking, or uneven wear across the stroke.</li>
+                  <li><strong>Premade slide channels and rolling trolleys with explicit mounting and alignment rules:</strong> Combines proven rolling hardware and repeatable parts with controlled straightness and load distribution.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Perform a component spec check and offset-load/alignment analysis against board mass and tool positions, paired with a physical slide and pull check using a trolley pressed against a wall along one long side while sliding back and forth along the channel, applying downward pull on the channel, and measuring pull effort (with a luggage weight tester if available).</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes channels are mounted parallel and coplanar within set alignment tolerances, fasteners are properly torqued/secured, and loads stay within the 25 lb board cap. Limitations: full spec verification and slide/pull test logs are still pending; off-center tool weight, mounting misalignment, and manual variation during downward tugging or pull-force readings can affect results.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare manufacturer channel/trolley dimensions and load ratings against expected board/tool loads, and compare measured pull force, smoothness, and post-test inspection results against acceptance targets once tested.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Premade slide channels and trolleys (such as extruded/machined guide rails and rolling carriages) provide consistent rolling geometry, off-the-shelf replacement availability, and clean integration with the 1/4 in. aluminum board and Fastener &amp; Joint Securement Spec.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Racking and binding increase when heavy tools sit near one end or side of the sliding board, when channels are slightly skewed or twisted during mounting, or when downward pull forces act while sliding.</li>
+              <li><strong>Safety Margin &amp; Acceptance Criteria:</strong> Ensure smooth back-and-forth sliding with low one-handed pull effort, zero jams or binding spots, zero trolley derailments, and zero channel or fastener damage/loosening during the wall-backed slide and downward-pull check.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Use premade slide channels and trolleys installed to defined mounting/alignment rules, verify straight travel and fastener tightness before use, and keep tool loads balanced within the 25 lb limit.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Directly governs Tool Layout &amp; Access Time Targets (smooth extension/retraction speeds tool retrieval/replacement), couples with Fastener &amp; Joint Securement Spec, and respects the 20 in. clearance and 19 in. working height envelope. Complete the channel/trolley spec check and wall-backed slide/pull test log.</li>
+            </ul>
+          </article>
+
+          <article class="c3-card">
+            <h3>Tool Layout &amp; Access Time Targets</h3>
+            <ul class="c3-points">
+              <li><strong>Parameter / Decision Defined:</strong> Define tool placement zones across the sliding magnetic-bottom board and set target access times of less than or equal to 6 seconds for tool retrieval (from desire to grasp/peel) and less than or equal to 4 seconds for tool replacement (re-attaching securely).</li>
+              <li><strong>Design Driver &amp; Risk Addressed:</strong> Directly addresses Supine Tool Accessibility &amp; Reach and reinforces Magnetic Plate Retention &amp; Span Integrity and Channel &amp; Trolley Slide Performance, reducing awkward reach/torso lift-offs, underbody collisions, slow tool swaps, and accidental drops or slips while working supine.</li>
+              <li>
+                <strong>Candidate Options Considered:</strong>
+                <ul class="c3-sublist">
+                  <li><strong>Unstructured / ad-hoc tool placement on the board:</strong> Requires no upfront layout planning, but forces hunting, awkward reaches, or longer retrieval/replacement times under the car.</li>
+                  <li><strong>Tightly packed / overlapping tool layout:</strong> Maximizes tool count per square inch, but increases snagging, accidental knocks, or misplacement during fast one-handed swaps.</li>
+                  <li><strong>Zoned layout prioritizing frequent tools in easy reach with &le; 6 s retrieval and &le; 4 s replacement targets:</strong> Keeps high-use tools visible and easy to peel/re-attach without straining or rushing.</li>
+                </ul>
+              </li>
+              <li><strong>Modeling Method &amp; Basis:</strong> Map supine reach zones and sightlines across the board&rsquo;s working range at the 19 in. board height, then validate with a timed physical mock-up trial using a creeper, mat, or raised floor surface, a tape measure or ruler, a stopwatch, and two team members holding the board at 19 in.</li>
+              <li><strong>Assumptions &amp; Limitations:</strong> Assumes frequently used tools are placed in clear sightline/reach zones with enough spacing for clean peeling and re-attachment while the board sits at 19 in. height. Limitations: reach layout and timing trials are still pending; individual user reach/flexibility, slight height drift from two team members holding the board, and stopwatch reaction time affect recorded times.</li>
+              <li><strong>Evidence &amp; Comparison Benchmarks:</strong> Compare mapped reach/sightline zones against board dimensions and slide travel, and benchmark measured stopwatch retrieval/replacement times and posture observations against the &le; 6 s and &le; 4 s targets once trials run.</li>
+              <li><strong>Materials &amp; Component Selection Basis:</strong> Leverages the magnetic retention layer on the 1/4 in. aluminum board combined with smooth premade slide channels and trolleys, allowing tools to peel off and re-seat quickly by magnetic attraction without latches or bins.</li>
+              <li><strong>Sensitivity &amp; Edge Cases:</strong> Access times slow down or posture strains if high-frequency tools are placed at far outer corners, if magnetic pull/orientation makes peeling/re-attaching awkward, or if the user tries to reach past the board into underbody obstacles.</li>
+              <li><strong>Safety Margin &amp; Acceptance Criteria:</strong> Achieve retrieval in 6 seconds or less and replacement in 4 seconds or less across trial runs, with comfortable peeling and re-attaching, zero awkward torso lift-offs, and zero underbody collisions.</li>
+              <li><strong>Final Decision &amp; Operating Rule:</strong> Place priority tools in primary supine reach/sightline zones on the board, enforce the &le; 6 s retrieval and &le; 4 s replacement targets during trials, and keep board load within 25 lb.</li>
+              <li><strong>Downstream Impacts &amp; Next Steps:</strong> Connects back to Supine Working Height (19 in.), Board Structural &amp; Magnetic Retention (1/4 in. aluminum + magnetic layer), Individual Lift Load &amp; Hold Capacity (25 lb), and Slide Channel &amp; Trolley Configuration. Complete the reach layout map and run the stopwatch supine mock-up trials.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="modeling">
+        <h2>Modeling</h2>
+        <p>
+          The modeling phase evaluates load capacity, vertical geometry, board deflection, magnetic
+          hold, and joint/reach limits before and alongside physical bench testing. Each model
+          links directly to your parameter targets and carries explicit status notes where
+          measurements or calculations are still pending.
+        </p>
+        <ul>
+          <li><strong>Static Force &amp; Moment Balance (Lift Load &amp; Hold):</strong> Evaluates combined load—board assembly weight, magnetic retention layer, and up to 25 lb of tools—plus eccentric/moment effects across lift positions against a target safety factor of SF 3.0 and the VEVOR lift&rsquo;s 330 lb nominal capacity rating. Assumes quasi-static loading with board removal during height changes; detailed load/moment numbers and timed cycle/drift test logs remain pending.</li>
+          <li><strong>1D Vertical Dimensional Stack-Up (Clearance &amp; Working Height):</strong> Sums collapsed lift height, mounting brackets, slide channels/trolleys, and board thickness against the 20 in. clearance check (with a 0.5 in. minimum margin) and the 19 in. supine working height target. Assumes level ground and accurate nominal specs; final stack-up figures and the 20 in. bar / 19 in. mock-up measurements are pending.</li>
+          <li><strong>Span Deflection &amp; Magnetic Retention Model (Board &amp; Hold):</strong> Checks mid-span bending against the &lt; 0.25 in. limit and evaluates magnetic holding/peel resistance against a target SF 3.0 under worst-case 25 lb tool placement and peel/pull forces. Assumes adequate ferromagnetic contact and proper bonding; analytical span numbers, two-edge pinned-span sag results, and pull-force test data are pending.</li>
+          <li><strong>Joint Load, Slide &amp; Reach Envelope Checks (Ergonomics):</strong> Assesses shear, tension, and moment loads on fasteners and slide channels/trolleys alongside supine reach zones for the &le; 6 s retrieval and &le; 4 s replacement targets. Assumes proper channel parallelism and fastener engagement; joint stress calculations, wall-backed slide/pull logs, and stopwatch reach trials are pending.</li>
+        </ul>
+      </section>
+
+      <section class="content-section" id="materials-and-components">
+        <h2>Materials and Components</h2>
+        <p>
+          The hardware selection pairs a motorized scissor platform with a rigid, low-profile
+          sliding tool board and standardized linear/fastener hardware to balance stiffness,
+          weight, serviceability, and cost.
+        </p>
+
+        <div class="table-wrap c3-table-wrap">
+          <table class="c3-table">
+            <thead>
+              <tr>
+                <th>Component / Assembly</th>
+                <th>Selected Option</th>
+                <th>Role &amp; Key Trade-Offs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c3-param-cell"><strong>Elevation Platform</strong></td>
+                <td>VEVOR electric scissor lift (330 lb nominal rating)</td>
+                <td>Provides powered height adjustment and height reference markings; used with board removal during height changes rather than manual cranking or unverified lifts.</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Structural Board Backing</strong></td>
+                <td>1/4 in. aluminum plate</td>
+                <td>Delivers strong stiffness-to-weight performance, corrosion resistance, and clean mounting without heavy steel dead weight or flimsy unreinforced sheets.</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Tool Retention Layer</strong></td>
+                <td>Magnetic retention layer on board underside</td>
+                <td>Enables fast one-handed tool grab and re-attachment under load (&le; 6 s / &le; 4 s targets) without latches or bins; requires checking coating/contact limits for SF 3.0.</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Linear Slide Hardware</strong></td>
+                <td>Premade slide channels &amp; rolling trolleys</td>
+                <td>Provides smooth, repeatable horizontal travel with alignment tolerances; preferred over custom bare slots for lower friction and easier part replacement.</td>
+              </tr>
+              <tr>
+                <td class="c3-param-cell"><strong>Fasteners &amp; Securement</strong></td>
+                <td>Locking fasteners, washers &amp; torque/inspection checks</td>
+                <td>Resists loosening or racking under sliding and vibration while preserving serviceability compared to permanent welds or adhesives.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>POC vs. MVP Materials &amp; Components</h3>
+        <p>
+          Using actual MVP components—such as the VEVOR electric scissor lift, premade slide
+          channels and trolleys, and the 1/4 in. aluminum board with magnetic retention layer—in
+          the Proof of Concept (POC) is deliberate so physical tests measure real hardware behavior
+          rather than artificial substitutes. POC-specific items include temporary test
+          fixtures/mock-ups, calibrated test weights or sandbags, a tape measure or ruler, a
+          stopwatch, and any interim bench rigs used to isolate single parameters. MVP-specific
+          items cover finalized production finishes, verified locking hardware/torque across all
+          joints, clear operational/height markings, and full assembly integration. Final part
+          numbers, exact joint load calculations, and completed test logs will be locked in as
+          bench verification finishes.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
