@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | C2 — Failure Mode and Effects Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .sheet-embed-wrap {
+      margin: 1.25rem 0 1.75rem;
+      padding: 0.75rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .sheet-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: 540px;
+      border: 0;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .fmea-cards-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .fmea-card {
+      padding: 1.3rem 1.4rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .fmea-card h3 {
+      margin-top: 0;
+      margin-bottom: 0.85rem;
+      font-size: 1.1rem;
+      color: #fbbf24;
+    }
+
+    .fmea-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .fmea-points li {
+      font-size: 0.94rem;
+      line-height: 1.52;
+    }
+
+    .fmea-sublist {
+      margin: 0.35rem 0 0.25rem 1.15rem;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .fmea-sublist li {
+      font-size: 0.92rem;
+      line-height: 1.48;
+    }
+
+    .fmea-points strong,
+    .fmea-sublist strong {
+      color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a class="active" href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase C &bull; C2</div>
+      <h1>FMEA</h1>
+      <p class="lead">
+        Failure Mode and Effects Analysis for the LiftTable under-vehicle tool table, covering
+        risk ratings, design controls, prototype representation, and verification plans.
+      </p>
+
+      <section class="content-section" id="fmea-matrix">
+        <h2>FMEA Matrix</h2>
+        <div class="sheet-embed-wrap">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSCLR9nv-mgQ8XMvDuJDLRZogFbuTrqIMX9SD83h5oErQI0sdSxvrk-EvF2EnxF1ZdTe0zZV6jaVCz5/pubhtml?gid=850299074&amp;single=true&amp;widget=true&amp;headers=false"
+            title="LiftTable FMEA Google Sheet"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="content-section" id="critical-failure-modes">
+        <h2>Critical Failure Modes</h2>
+        <div class="fmea-cards-list">
+          <article class="fmea-card">
+            <h3>Critical Failure Mode 1: Steel Tools Slipping or Detaching Overhead (RPN 216)</h3>
+            <ul class="fmea-points">
+              <li><strong>What could fail and under what conditions:</strong> Steel tools can slide, peel, or detach from the magnetic-bottom tool board while positioned beneath a vehicle. This is most likely under normal or active use when sliding/tugging the board along its premade channels, pulling a tool free with an upward/sideways jerk, vibrating during work, or loading heavier/smaller-contact steel tools near the 25 lb payload limit—as well as if oil, grease, or dust reduces magnetic contact or if wear/end-of-life weakens holding margin.</li>
+              <li><strong>Consequences for users, non-users, the product, and the environment:</strong> A falling wrench, socket, or tool can strike a supine user&rsquo;s face, eyes, neck, or chest directly, causing blunt impact, lacerations, or eye injury. Bystanders or team members nearby face minor ricochet/drop risk if tools fall near the edge of the vehicle. The product or nearby vehicle parts can get scratched, dented, or knocked loose, while shop floors or nearby fluids are unaffected unless a tool hits a component/container.</li>
+              <li>
+                <strong>Evidence supporting SEV, OCC, and DET ratings:</strong>
+                <ul class="fmea-sublist">
+                  <li><strong>SEV (9):</strong> Overhead drops toward a supine user&rsquo;s head/torso carry high injury potential, though typically less fatal than a full vehicle collapse.</li>
+                  <li><strong>OCC (4):</strong> Magnetic retention on an overhead/inverted-facing surface is sensitive to tool geometry, surface coatings, and dynamic sliding/pull forces during real garage tasks.</li>
+                  <li><strong>DET (6):</strong> A user lying supine may only notice slight tool creep or partial release right before detachment, especially when focused on underbody work or pulling on a nearby tool.</li>
+                </ul>
+              </li>
+              <li><strong>How the MVP design was modified or controlled:</strong> The MVP pairs a 1/4 in. aluminum backing with a magnetic retention layer on a sliding board within a 25 lb tool weight limit, reducing flex/sag that could break contact and organizing tool placement so heavy items are kept secure.</li>
+              <li><strong>Connection to dimensions, materials, components, safeguards, warnings, or operating limits:</strong> Connects directly to the 1/4 in. aluminum backing plate, magnetic retention layer, 25 lb max tool load limit, channel/trolley slide system, and 19 in. supine working height (under a 20 in. clearance check).</li>
+              <li><strong>Whether and how the POC will represent this failure mode or mitigation:</strong> The POC can represent the magnetic retention surface, span/support behavior, and sliding motion to evaluate whether steel tools stay held or shift during movement—even if full under-vehicle supine ergonomics are mocked up separately.</li>
+              <li><strong>How the mitigation was or will be analyzed or tested:</strong> Evaluate magnetic pull/shear resistance and tool weight distribution against the 25 lb limit, and run physical retention/slide/pull tests (including simulated vibration/tug and worst-case tool placement) to verify zero unintended overhead drops.</li>
+              <li><strong>Residual risk:</strong> Even with a magnetic board and 25 lb limit, some residual risk remains from user pull force, tool coating/shape variation, or garage oil/grime—meaning PSEV, POCC, PDET, and PRPN should only be lowered once physical retention tests confirm reliable hold under realistic shop conditions.</li>
+            </ul>
+          </article>
+
+          <article class="fmea-card">
+            <h3>Critical Failure Mode 2: Misuse as a Vehicle Jack (SEV 10, RPN 210)</h3>
+            <ul class="fmea-points">
+              <li><strong>What could fail and under what conditions:</strong> A user places the electric scissor lift / tool-lift assembly under a vehicle frame, chassis, or tire and attempts to lift or support the vehicle rather than using it strictly as an under-car tool organizer/lift within its 25 lb tool payload. This is a foreseeable misuse risk in garage or automotive environments where scissor-style mechanisms visually resemble automotive jacks, especially during rushed work or if load boundaries are unclear.</li>
+              <li><strong>Consequences for users, non-users, the product, and the environment:</strong> If the scissor lift assembly, pins, linkages, or mounting hardware yield, buckle, or lose hold under a multi-thousand-pound vehicle, the vehicle can drop suddenly—causing catastrophic crush injuries or fatality to the user underneath and severe hazard to anyone nearby. The lift assembly and tool board would suffer severe structural deformation or breakage, and a dropped vehicle could damage shop equipment, floor surfaces, or nearby components.</li>
+              <li>
+                <strong>Evidence supporting SEV, OCC, and DET ratings:</strong>
+                <ul class="fmea-sublist">
+                  <li><strong>SEV (10):</strong> A vehicle drop onto a person working underneath carries extreme potential for fatal or life-altering crush injury.</li>
+                  <li><strong>OCC (3):</strong> While the intended use is a 25 lb tool lift rather than a car jack, automotive/garage settings create realistic occasional risk of someone misjudging what a scissor mechanism can support.</li>
+                  <li><strong>DET (7):</strong> There are no active electronic load-cell/vehicle-weight interlocks to stop a user before attempting a lift, and structural overload warning signs right before collapse are minimal or instantaneous.</li>
+                </ul>
+              </li>
+              <li><strong>How the MVP design was modified or controlled:</strong> The MVP scope and documentation explicitly define the assembly as an under-car tool lift/organizer with a 25 lb tool limit rather than a vehicle jack, pairing clear operating limits with visible safety labeling/warnings so intended vs. prohibited use is unambiguous.</li>
+              <li><strong>Connection to dimensions, materials, components, safeguards, warnings, or operating limits:</strong> Ties directly to the 25 lb maximum tool load limit, VEVOR electric scissor lift / sliding board hardware, and explicit non-jacking warnings (&ldquo;NOT A VEHICLE JACK &mdash; MAX 25 LB TOOL LOAD&rdquo; / clear scope limits).</li>
+              <li><strong>Whether and how the POC will represent this failure mode or mitigation:</strong> Because real vehicle-jack overload testing is unsafe, the POC does not need to test vehicle lifting; instead, it can represent clear operating-limit markings/documentation and demonstrate the intended low-load tool-lift architecture so scope boundaries are clear.</li>
+              <li><strong>How the mitigation was or will be analyzed or tested:</strong> Review safety markings/warnings for visibility and legibility, verify operating-limit documentation and load ratings against the 25 lb tool limit, and conduct design/safety walkthroughs to confirm no ambiguous jack-like instructions or unstated load claims exist.</li>
+              <li><strong>Residual risk:</strong> Even with clear labels and operating limits, a determined or careless user can still ignore warnings—so severity stays high (PSEV remains near 10), while POCC and PDET can only be reasonably updated once clear warning markings and operating limits are verified in place.</li>
+            </ul>
+          </article>
+
+          <article class="fmea-card">
+            <h3>Critical Failure Mode 3: Lift Slipping Downward or Losing Height Hold (SEV 9, RPN 189)</h3>
+            <ul class="fmea-points">
+              <li><strong>What could fail and under what conditions:</strong> The electric scissor lift can drift downward, settle, or lose its set height while stationary under load. This can occur during normal operation or wear/repeated use when supporting the tool board and up to 25 lb of tools (or if off-center loading creates uneven linkage/actuator forces), or due to mechanical linkage wear/friction, drive/holding mechanism slip, power/control interruption, or garage dust, oil, and grime affecting moving parts.</li>
+              <li><strong>Consequences for users, non-users, the product, and the environment:</strong> Unintended downward movement can lower the board or hardware unexpectedly onto a supine user&rsquo;s face, chest, hands, or fingers—creating pinch, crush, or impact injuries—or cause a sudden drop against underbody components. Non-users or bystanders are unlikely to be directly struck unless reaching near the lift edge, though sudden movement could shift tools or nearby parts. The product&rsquo;s scissor linkages, mounting hardware, or sliding board could bind, misalign, or sustain wear/damage, while garage surfaces or fluids are only affected if dropped items knock something over.</li>
+              <li>
+                <strong>Evidence supporting SEV, OCC, and DET ratings:</strong>
+                <ul class="fmea-sublist">
+                  <li><strong>SEV (9):</strong> An unexpected downward drop or pinch under a vehicle carries high potential for blunt impact or crush injury to a person working underneath, even though load scales are smaller than a full car drop.</li>
+                  <li><strong>OCC (3):</strong> Rated lifting capacity is well above the 25 lb tool target, making routine catastrophic collapse uncommon, though gradual settling, linkage wear, or uneven load behavior remains plausible over repeated cycles.</li>
+                  <li><strong>DET (7):</strong> Gradual downward creep or internal mechanical/control slip can be hard to spot immediately while lying supine and focused on under-car work, especially without height markings or a dedicated hold/drift check.</li>
+                </ul>
+              </li>
+              <li><strong>How the MVP design was modified or controlled:</strong> The MVP pairs the electric scissor lift with a controlled 25 lb tool payload, establishes clear under-car clearance and supine working height targets (20 in. clearance check / 19 in. working height with a 0.5 in. safety margin), and plans static hold/drift verification and height/stop checks.</li>
+              <li><strong>Connection to dimensions, materials, components, safeguards, warnings, or operating limits:</strong> Connects to the electric scissor lift assembly, 25 lb max tool load limit, 20 in. under-car clearance benchmark (0.5 in. clearance margin), 19 in. supine working height, height/position markers, and load-placement reference boundaries.</li>
+              <li><strong>Whether and how the POC will represent this failure mode or mitigation:</strong> The POC can represent the lift/height-positioning setup and test vertical positioning and static holding behavior under representative load so any downward creep or height loss is observed early.</li>
+              <li><strong>How the mitigation was or will be analyzed or tested:</strong> Check static force/moment loading against the 25 lb payload, inspect height markers/stops, and run weighted static hold/drift measurements and lift cycle tests to verify that height stays steady without unexpected slip.</li>
+              <li><strong>Residual risk:</strong> Even with proper load limits and static hold checks, mechanical wear over time, off-center loading, or power/control anomalies can still introduce residual risk—so PSEV, POCC, PDET, and PRPN should only be finalized after static hold and cycle tests confirm consistent height retention.</li>
+            </ul>
+          </article>
+
+          <article class="fmea-card">
+            <h3>Critical Failure Mode 4: Board Left On During Height Change or Loose Fasteners/Trolleys (RPN 175)</h3>
+            <ul class="fmea-points">
+              <li><strong>What could fail and under what conditions:</strong> A user leaves the sliding magnetic-bottom board mounted while adjusting the lift height, or fasteners/trolley connections become loose, misaligned, or improperly secured. This can happen during assembly, setup, or maintenance/height adjustment—especially when rushing between tasks, skipping a pre-adjustment check, or experiencing vibration, repeated sliding/lifting cycles, or uneven load/torque during assembly.</li>
+              <li><strong>Consequences for users, non-users, the product, and the environment:</strong> Leaving the board on during height changes can cause binding, uneven lift travel, awkward geometry, or interference/scraping against nearby structures or underbody components; loose fasteners or trolleys can let hardware shift, back out, or allow the board/trolley to catch or detach unexpectedly, creating pinch, drop, or impact hazards for the user and potential damage to the lift, channels, board, or nearby garage floor/parts. Bystanders face low direct risk unless near the edge of the workspace when something shifts or drops.</li>
+              <li>
+                <strong>Evidence supporting SEV, OCC, and DET ratings:</strong>
+                <ul class="fmea-sublist">
+                  <li><strong>SEV (7):</strong> Binding, shifting hardware, or a board/trolley catching or dropping during height adjustment carries meaningful potential for pinch, impact, or component damage, though typically less severe than a full vehicle drop.</li>
+                  <li><strong>OCC (5):</strong> Hands-on assembly, fastener tightening, and height adjustments are routine human steps where skipped checks or gradual loosening over repeated cycles occur moderately often without enforced stops/interlocks.</li>
+                  <li><strong>DET (5):</strong> Loose fasteners or slight misalignment may be visible on a deliberate pre-use check, but can easily go unnoticed during routine work or while lying supine under a vehicle.</li>
+                </ul>
+              </li>
+              <li><strong>How the MVP design was modified or controlled:</strong> The MVP defines explicit height-change and assembly steps—including removing the board prior to height adjustments and verifying fastener/trolley alignment and securement—alongside the 20 in. clearance check (0.5 in. safety margin) and 19 in. supine working height target.</li>
+              <li><strong>Connection to dimensions, materials, components, safeguards, warnings, or operating limits:</strong> Connects to the electric scissor lift, sliding magnetic-bottom board (1/4 in. aluminum + magnetic layer), premade channels and trolleys, 25 lb max tool load limit, 20 in. clearance benchmark (0.5 in. margin), 19 in. supine height, and explicit step-by-step board-removal / fastener-inspection procedures.</li>
+              <li><strong>Whether and how the POC will represent this failure mode or mitigation:</strong> The POC can represent the core channel/trolley and mounting/board interface so the team can check fit-up, fastener security, and whether height/slide adjustments behave cleanly or bind during early hands-on assembly.</li>
+              <li><strong>How the mitigation was or will be analyzed or tested:</strong> Inspect fastener engagement/alignment and review the height-change sequence during MVP build and test runs, verifying smooth lift/slide operation without binding, shifting, or loose hardware across repeated setup and adjustment checks.</li>
+              <li><strong>Residual risk:</strong> Because assembly and height-change steps still rely on human execution and periodic inspection, some residual risk remains from overlooked steps or gradual fastener loosening—so PSEV, POCC, PDET, and PRPN should only be updated once assembly/height-change checks and physical test runs confirm reliable operation.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
