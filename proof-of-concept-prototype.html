@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | C5 — Proof-of-Concept Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .c5-table-wrap {
+      margin: 1.25rem 0 1.85rem;
+      overflow-x: auto;
+    }
+
+    .c5-table {
+      min-width: 880px;
+    }
+
+    .c5-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .c5-table td {
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .c5-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .c5-lead-cell strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .c5-drawing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+
+    .c5-drawing-card {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .c5-drawing-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .c5-drawing-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .c5-step-list {
+      margin: 0.75rem 0 1.25rem;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .c5-step-list li {
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .c5-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 1.15rem 0 1.35rem;
+    }
+
+    .c5-gallery-item {
+      margin: 0;
+      padding: 0.45rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-radius: 7px;
+    }
+
+    .c5-gallery-item img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    .c5-gallery-item figcaption {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .c5-bom-badge {
+      display: inline-block;
+      padding: 0.55rem 0.85rem;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 6px;
+      color: #fbbf24;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a class="active" href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a href="phase-c-social-impact.html"><span class="sidebar-code">C7</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="business-plan.html"><span class="sidebar-code">D1</span><span>Business Plan</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase C &bull; C5</div>
+      <h1>Proof-of-Concept Prototype</h1>
+      <p class="lead">
+        Proof-of-concept scope, validation criteria, test procedures, CAD drawings, fabrication
+        plan, assembly workflow, and prototype build documentation for LiftTable.
+      </p>
+
+      <section class="content-section" id="poc-purpose-scope">
+        <h2>POC Purpose, Scope, and Validation Objectives</h2>
+        <p>
+          The functions, requirements, design drivers, and failure modes being investigated:
+        </p>
+        <div class="table-wrap c5-table-wrap">
+          <table class="c5-table">
+            <thead>
+              <tr>
+                <th>Design Driver / Focus Area</th>
+                <th>Core Function &amp; Requirement Investigated</th>
+                <th>Associated FMEA Failure Modes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c5-lead-cell"><strong>Lift Load &amp; Actuation</strong></td>
+                <td>Raise and hold the Tool-Holder Sliding Board and up to 25 lb tool payload across the working height range using VEVOR electric scissor lifts.</td>
+                <td>Motor stalls or trips overload cut-off under off-center/peak load; lift slips downward or loses height hold while stationary.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Undercar Clearance &amp; Height Range</strong></td>
+                <td>Roll cleanly beneath a raised vehicle when collapsed and reach a usable supine working height (19 in.) without scraping underbody components.</td>
+                <td>Collapsed assembly stack-up exceeds 20 in. clearance or scrapes exhaust/subframe; insufficient vertical stroke to reach ergonomic working height.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Magnetic Plate Retention &amp; Span Integrity</strong></td>
+                <td>Securely hold up to 25 lbs of steel tools overhead across an unsupported span without excessive sag, delamination, or dropped tools.</td>
+                <td>Plate sags/bends (&gt;0.25 in.) or delaminates across unsupported span; steel tools slip or detach overhead.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Channel &amp; Trolley Slide Performance</strong></td>
+                <td>Guide the loaded Tool Holder Sliding Board smoothly along channels and rolling trolleys during extension and retraction.</td>
+                <td>Trolley binds, racks, or catches under off-center load; trolley derails or channel deforms under downward pull/load.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Supine Tool Accessibility &amp; Reach</strong></td>
+                <td>Allow a user lying supine under a vehicle to easily see, retrieve, and replace tools with one hand without strain or collisions.</td>
+                <td>Tools hard to see/reach or exceed retrieval/return time targets; awkward torso lift-offs or head/torso bumps against the underbody.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>User Usability &amp; Loaded Handling</strong></td>
+                <td>Verify a single user can smoothly slide the loaded magnetic board (25 lbs) and reposition the entire LiftTable system under max load (25 lbs).</td>
+                <td>Excessive push/pull effort, jerky movement, user strain, or loss of control when moving loaded components.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Measurable Outcomes or Success Criteria</h3>
+        <ol class="c5-step-list">
+          <li><strong>Lifting Capacity &amp; Hold Stability:</strong> Complete full lift/lower cycles under the calculated single-lift test load with 0 stalls, 0 overload cut-offs, and 0 mm downward slip/drift when stopped.</li>
+          <li><strong>Collapsed Clearance &amp; Entry:</strong> Maintain a collapsed assembly height below the 20 in. target clearance with at least a 0.5 in. safety margin (&le;19.5 in.), rolling beneath the 20 in. clearance bar with 0 contact.</li>
+          <li><strong>Overhead Tool Retention &amp; Rigidity:</strong> Hold 25 lbs of tools/weights at the critical unsupported mid-span location with &lt;0.25 in. deflection, 0 dropped tools, and 0 fastener/bond failures.</li>
+          <li><strong>Sliding Smoothness &amp; Track Integrity:</strong> Complete full-stroke slide cycles with 0 jams or binding spots, 0 derailments or channel damage, and pull effort within an easy one-handed limit.</li>
+          <li><strong>User Ergonomics &amp; Retrieval Speed:</strong> At a 19 in. board height, achieve 0 awkward torso lift-offs, 0 underbody collisions, tool retrieval in &le; 6 seconds, and tool replacement in &le; 4 seconds.</li>
+          <li><strong>Loaded Board &amp; System Mobility:</strong> A single user can slide the 25 lb loaded magnetic board back and forth smoothly with one hand and maneuver/reposition one full-scale scissor lift under max 25 lb load without excessive strain, tipping, or snagging.</li>
+        </ol>
+
+        <h3>MVP Elements Represented</h3>
+        <ul>
+          <li><strong>Actuation Subsystem:</strong> The VEVOR scissor lifts that we test follow a similar electric-hydraulic actuation that the stand-alone legs will have.</li>
+          <li><strong>Tool-Holding Surface:</strong> Pouch of similar dimensions to the MVP&rsquo;s pouch is mounted to our board.</li>
+          <li><strong>Linear Sliding Motion Hardware:</strong> Purchased channel and rolling trolley identical to the components planned for the MVP.</li>
+          <li><strong>Test Loads:</strong> Up to 25 lbs of steel tools for the magnetic board, plus calibrated weights simulating the board and tool weight carried by a single lift.</li>
+        </ul>
+
+        <h3>Features Omitted or Simplified</h3>
+        <ul>
+          <li><strong>Full Mechanical Integration:</strong> The base lift assembly (both electric scissor lifts, aluminum mounting plates, sliding channels, connecting rod, and mounted power strip) is not bolted or wired together into a single unit. Likewise, the tool-holder board assembly (the 1/4 in. aluminum plate, magnetic board, and side-mounted trolley wheels) is not fastened together. Each subsystem is tested independently. Additionally the board will be removable given the lower max height the POC has compared to the MVP.</li>
+          <li><strong>Second Electric Scissor Lift:</strong> Used in our POC as it fits within our budget. It provides a way simpler and safer prototype that showcases exactly how our product is meant to function, just in a bulkier way.</li>
+          <li><strong>Tool Board:</strong> The tool board in the POC is made out of HDPE and magnets are bolted in. This is a gross reduction from the MVP&rsquo;s board which would be made out of fully magnetic material. Part of the HDPE + magnets is that it provides the same functionality to the fully magnetic board, and since removal of the board is part of the POC workflow.</li>
+          <li><strong>Board Removal:</strong> In the MVP, board removal will not be optioned, nor will it be necessary since the total height of the product will be chest-level.</li>
+          <li><strong>Total Height Actuation:</strong> The VEVOR scissor lifts for the POC will be only at a maximum height of 28 in. as a taller board would not be practical to build or source for the POC given budget + time constraints.</li>
+          <li><strong>Stacked Mounting Hardware (for Clearance):</strong> Replaced by a book spacer cut/stacked to the exact additional assembly height measured from CAD.</li>
+          <li><strong>Board Pull Handle:</strong> The fastened handle planned for the MVP magnetic board (for easier one-handed sliding) is omitted from the POC, and replaced with a 3D printed component.</li>
+          <li><strong>Actual Vehicle Underbody:</strong> Replaced with a 20 in. hand-held clearance bar and a 19 in. two-person held board setup over a creeper/mat.</li>
+          <li><strong>Final Finishes, Warnings &amp; Durability:</strong> Production coatings, &ldquo;NOT A VEHICLE JACK &mdash; MAX 25 LB TOOL LOAD&rdquo; warning decals, and long-term garage oil/corrosion wear testing are deferred to the MVP.</li>
+        </ul>
+
+        <h3>Features Added Specifically for Testing</h3>
+        <ul>
+          <li><strong>Height &amp; Drift Reference Setup:</strong> A stationary vertical yardstick positioned beside the lift paired with a small tape pointer attached to the edge of the top platform, allowing the team to read exact travel height and immediately spot any downward slipping once the motor stops.</li>
+          <li><strong>Load-Placement Reference Point:</strong> A marked spot on the lift platform indicating the calculated worst-case load center for repeatable weight placement.</li>
+          <li><strong>CAD-Measured Clearance Spacer:</strong> A book matching the CAD height of the omitted mounting plate + channels, placed atop the bare lift for the limbo-bar clearance test.</li>
+          <li><strong>Benchtop Test Fixtures:</strong> Two adjacent table edges used to pin opposite ends of the magnetic board across an open span, and a wall brace used to stabilize the sliding channel during downward-tug trolley testing.</li>
+        </ul>
+
+        <h3>Planned Test Procedures &amp; Required Equipment</h3>
+        <div class="table-wrap c5-table-wrap">
+          <table class="c5-table">
+            <thead>
+              <tr>
+                <th>Test Name</th>
+                <th>Planned Test Procedure Summary</th>
+                <th>Required Equipment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c5-lead-cell"><strong>Lift Load &amp; Hold Cycle Test (V4 Test)</strong></td>
+                <td>Place calibrated weights at the marked reference point on the bare lift; run full up/down cycles, time travel, and measure stationary height drift.</td>
+                <td>One VEVOR electric scissor lift, calibrated weights, stopwatch, ruler/tape measure, frame height markings while holding the SF of 3.0 times the expected load (35 lbs &rarr; 105 lbs)</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Undercar Clearance (&ldquo;Limbo-Bar&rdquo;) Test (V5 Test)</strong></td>
+                <td>Measure additional assembly stack-up height from CAD, place an equivalent book spacer on top of the collapsed bare scissor lift, and roll beneath a 20 in. tall bar (held by team members) to verify zero contact.</td>
+                <td>Singular bare VEVOR scissor lift, CAD-measured book spacer, tape measure, 20 in. clearance bar</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Magnetic Plate Span (V3a Test)</strong></td>
+                <td>Pin opposite ends of the POC board to two adjacent table edges with the center spanning open space; place 50 lbs of tools/weights at the critical load spot, measure mid-span sag.</td>
+                <td>MVP magnetic board, two adjacent tables, 25 lbs of steel tools/weights, ruler or straightedge (tested at SF = 2.0, 50 lbs)</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Magnetic Retention Test (V3b Test)</strong></td>
+                <td>Screw down a singular magnet onto the wooden board. Using C-Clamps to hold the magnet on a table above with overhang, test how much weight the magnet can hold using calibrated weights.</td>
+                <td>Wooden Board, Magnet with fasteners, calibrated weights, C-clamps, screwdriver or hex key</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Supine Tool Reach Test (V2 Test)</strong></td>
+                <td>Position a test user lying supine on a mechanic&rsquo;s creeper, elevated mat, or raised surface beneath the holstered board (held no greater than 19 in.); measure reach/clearance.</td>
+                <td>POC magnetic board with target tools, elevated mat, tape measure/ruler</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>User Ability to Move Loaded Magnetic Board (General Test)</strong></td>
+                <td>Clamp both channels parallel to each other on two elevated surfaces (e.g., tables or workbenches) spaced at the POC board width. Connect the two rolling trolleys using a temporary surrogate board (scrap plywood or wooden crossbar) fastened to the trolley mounts, and secure a 25 lb load (sandbag, weights, or a strapped bucket of tools) to the surrogate board. Have a user slide the loaded setup back and forth across the full channel travel range using one hand to evaluate push/pull effort, smoothness, racking, and control.</td>
+                <td>Two purchased channels and rolling trolleys, C-clamps, two elevated tables/workbenches, wooden board with temporary fasteners, 25 lb weight (sandbag/tools). Tested at a safety factor of 3.0 (75 lbs or 14.625 lbs per magnet).</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>User Ability to Move One Scissor Lift Under Max Load + Safety Factor (General Test)</strong></td>
+                <td>Load one full-scale VEVOR scissor lift with the max 25 lb load + safety factor and have a single user roll/reposition it across garage-like floor space to assess maneuverability, effort, tipping stability, and snagging.</td>
+                <td>One full-scale VEVOR scissor lift, 25 lb load + safety factor (tools or equivalent weights), flat floor test area</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What the POC Can Support</h3>
+        <ul>
+          <li>Whether a single VEVOR electric scissor lift can lift and hold the peak static/off-center load without stalling or drifting.</li>
+          <li>Whether the bare lift plus the CAD-derived stack-up height clears a 20 in. under-car envelope with a 0.5 in. margin.</li>
+          <li>Whether the MVP magnetic board resists &gt;0.25 in. sag and retains 25 lbs of tools overhead across an unsupported span (if the HDPE can, so can Aluminum).</li>
+          <li>Whether the premade channel and trolley glide smoothly under downward/offset pull loads without binding or derailing.</li>
+          <li>Whether a supine user can comfortably see, reach, retrieve, and return tools at a 19 in. working height, and handle the 25 lb board/lift loads.</li>
+        </ul>
+
+        <h3>What the POC Cannot Support</h3>
+        <ul>
+          <li><strong>Full-Assembly Structural Integration &amp; Dual-Lift Synchronization:</strong> Because subsystems are tested separately, the POC cannot verify how two pair of &ldquo;scissor-legs&rdquo; behave together when bridged by the actual brackets, channels, and board, or how the fully assembled LiftTable rolls and tracks as a single rigid unit under 25 lbs.</li>
+          <li><strong>Synchronized Actuation:</strong> The POC will not be able to test how the two linear actuators on the MVP will behave in tandem, as the VEVOR lifts are controlled independently.</li>
+          <li><strong>Real-World Underbody Geometry Fit:</strong> A flat 20 in. bar and book spacers do not replicate uneven vehicle low points (exhaust pipes, subframes, suspension) or exact mounting tolerances.</li>
+          <li><strong>Final Handle Ergonomics:</strong> Because the fastened pull handle is omitted, the POC cannot verify final grip comfort, handle placement, or wrist angle during one-handed sliding.</li>
+          <li><strong>Long-Term Durability &amp; Environmental Resistance:</strong> Short-term bench tests cannot validate multi-year wear, corrosion, or performance degradation from garage oil, grime, and debris.</li>
+          <li><strong>Misuse &amp; Full Population Ergonomics:</strong> The POC does not test foreseeable misuse (e.g., attempting to jack up a vehicle) or capture body-size and strength variations across a broad user population.</li>
+        </ul>
+
+        <h3>MVP vs. POC Comparison</h3>
+        <div class="table-wrap c5-table-wrap">
+          <table class="c5-table">
+            <thead>
+              <tr>
+                <th>Design Element</th>
+                <th>MVP</th>
+                <th>POC</th>
+                <th>Reason for Difference</th>
+                <th>Effect on Validation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c5-lead-cell"><strong>Material</strong></td>
+                <td>Aluminum board backing, aluminum mounting plates, steel channels/trolleys, steel scissor lift legs, steel actuators</td>
+                <td>HDPE board backing, HDPE mounting plates, steel VEVOR scissor lifts, 3D printed handles</td>
+                <td>HDPE is lighter for board removal (a necessity for the POC). HDPE was readily available.</td>
+                <td>Minimal effect on validation as the difference in the weight difference between HDPE and aluminum is small.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Geometry / Scale</strong></td>
+                <td>Maximum height of 60 in.</td>
+                <td>Lower maximum and minimum spanning 28 in.&ndash;8 in.</td>
+                <td>Impractical given time and budget constraints to include full 60 in. actuation.</td>
+                <td>Can&rsquo;t measure the ergonomics of adding tools to underside of magnetic board while standing (and not removing the board).</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Component</strong></td>
+                <td>2 scissor legs subsystems, 1 aluminum Tool Board, 16 70 lbs-rated magnets, 1 mesh tool pouch, 2 aluminum mounting plates, 2 steel struts, 2 steel trolleys, hard stops on strut entrances</td>
+                <td>2 VEVOR scissor lifts, 1 HDPE Tool Board, 16 70 lbs-rated magnets, 1 mesh tool pouch, 2 HDPE mounting plates, aluminum connecting rod, 2 steel struts, 2 steel trolleys, 2 aluminum garage handles, 2 3D printed handles</td>
+                <td>Reduces upfront cost, fabrication time, and complexity while isolating the highest-risk mechanical components first for safety.</td>
+                <td>Cannot validate dual-lift synchronization, single-plug power strip routing, or final pull-handle ergonomics.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Manufacturing Process</strong></td>
+                <td>Cut/machined aluminum mounting plates, permanent fasteners, finished surfaces, defined assembly sequence. Consistent coloring.</td>
+                <td>Off-the-shelf parts used as-is with temporary C-clamps, straps, zipties, and hand-held fixtures; no permanent machining or finishing.</td>
+                <td>Supports fast, low-cost, reversible benchtop testing before committing to permanent MVP fabrication.</td>
+                <td>Temporary clamps and hand-held setups introduce slight alignment and height variability compared to permanently bolted MVP interfaces.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Included Function</strong></td>
+                <td>Integrated dual-lift electric height adjustment, smooth one-handed overhead sliding with welding aluminum handle, magnetic tool retention, under-car entry, and large supine access.</td>
+                <td>Isolated single-lift lifting/holding, isolated magnetic retention, isolated channel/trolley sliding (substitute board), simulated clearance roll-under, and supine reach/mobility trials.</td>
+                <td>Decouples subsystems so individual failure modes (motor stall, sag, binding, reach) can be diagnosed cleanly without confounding factors.</td>
+                <td>Proves each subsystem works on its own, but does not verify how they perform once bolted together.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Testing Feature</strong></td>
+                <td>No extra testing features will be added</td>
+                <td>Vertical yardstick with tape pointer, load-placement reference mark, CAD-measured clearance spacer, substitute wood board, table-edge span supports, wall-braced channel, tools &amp; equivalent calibrated weights needed.</td>
+                <td>Needed to safely apply worst-case loads and capture repeatable, measurable data on unintegrated subsystems.</td>
+                <td>Introduces external supports not present in the MVP; results must be interpreted knowing that real loads will be carried by the integrated frame.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="poc-cad-drawings">
+        <h2>POC CAD and Engineering Drawings</h2>
+        <div class="c5-drawing-grid">
+          <article class="c5-drawing-card">
+            <h3>Strut Channel</h3>
+            <img src="assets/strut-channel.png" alt="POC Strut Channel CAD Drawing" />
+          </article>
+          <article class="c5-drawing-card">
+            <h3>Tool Holder Board</h3>
+            <img src="assets/tool-board.png" alt="POC Tool Holder Board CAD Drawing" />
+          </article>
+          <article class="c5-drawing-card">
+            <h3>Wooden Board</h3>
+            <img src="assets/wood.png" alt="POC Wooden Board CAD Drawing" />
+          </article>
+          <article class="c5-drawing-card">
+            <h3>Mounting Plate</h3>
+            <img src="assets/mounting-plate.png" alt="POC Mounting Plate CAD Drawing" />
+          </article>
+          <article class="c5-drawing-card">
+            <h3>Connecting Bar</h3>
+            <img src="assets/connecting-bar.png" alt="POC Connecting Bar CAD Drawing" />
+          </article>
+          <article class="c5-drawing-card">
+            <h3>Bottom Handle</h3>
+            <img src="assets/bottom-handle.png" alt="POC Bottom Handle CAD Drawing" />
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section" id="poc-fabrication-plan">
+        <h2>POC Fabrication Plan</h2>
+        <div class="table-wrap c5-table-wrap">
+          <table class="c5-table">
+            <thead>
+              <tr>
+                <th>Drawing Title</th>
+                <th>BOM / Drawing #</th>
+                <th>Material</th>
+                <th>Planned Process</th>
+                <th>Proposed Process &amp; Inspection</th>
+                <th>Tooling &amp; Safety</th>
+                <th>Labor Planning Estimate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c5-lead-cell"><strong>Strut Channel</strong></td>
+                <td>1</td>
+                <td>6061-T6 Aluminum COTS structural channel</td>
+                <td>Bandsaw</td>
+                <td><strong>Process:</strong> Cut channel evenly in half. Measure &amp; scribe midpoint (accounting for saw kerf), cut on horizontal bandsaw, deburr all cut edges.<br /><strong>Inspection:</strong> Digital calipers / measuring tape to verify equal half-lengths ([L/2 &plusmn; 0.03 in]).</td>
+                <td><strong>Facility:</strong> ME Undergraduate Shop.<br /><strong>Tools:</strong> Horizontal bandsaw, deburring tool, calipers / measuring tape, Sharpie.<br /><strong>Safety:</strong> Basic shop safety training, Z87.1 glasses, closed-toe shoes, no gloves near rotating blades/spindles, clamp work securely.</td>
+                <td>0.25 &ndash; 0.5 hr<br />Owner: Majid A.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Tool Holder Board</strong></td>
+                <td>2</td>
+                <td>HDPE (High-Density Polyethylene) flat board</td>
+                <td>Vertical Bandsaw</td>
+                <td><strong>Process:</strong> Lay out outer perimeter dimensions with Sharpie &amp; square/scale, cut board to size on vertical bandsaw, deburr all cut edges.<br /><strong>Inspection:</strong> Calipers / tape measure &amp; square to verify outer dimensions ([W &times; L &plusmn; 0.06 in]) and clean, burr-free edges.</td>
+                <td><strong>Facility:</strong> Wilson Center.<br /><strong>Tools:</strong> Vertical bandsaw (coarse plastic blade), deburring knife, Sharpie, calipers / tape measure, square.<br /><strong>Safety:</strong> Wilson Center safety training, Z87.1 glasses, closed-toe shoes, no gloves near rotating blades, keep hands clear of blade path (use push stick), never laser-cut HDPE (melts/fire hazard).</td>
+                <td>0.25 &ndash; 0.5 hr<br />Owner: JP</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Wooden Board</strong></td>
+                <td>3</td>
+                <td>3/4 in Baltic Birch Plywood precut panel</td>
+                <td>Hand Drill</td>
+                <td><strong>Process:</strong> Lay out hole locations for one magnet with Sharpie &amp; scale, clamp board over scrap wood backer with C-clamps, drill both holes.<br /><strong>Inspection:</strong> Dry-mount the magnet using M3 fasteners to verify hole spacing and fit.</td>
+                <td><strong>Facility:</strong> ME Assembly Room.<br /><strong>Tools:</strong> Hand drill, 1/8 in drill bit, M3 fasteners (for fit-check), Sharpie, scale/ruler, C-clamps, sacrificial wood backer.<br /><strong>Safety:</strong> Z87.1 glasses, closed-toe shoes, tie back hair/loose clothing, clamp board &amp; wood backer securely before drilling.</td>
+                <td>0.15 &ndash; 0.3 hr<br />Owner: Majid A.</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Mounting Plate</strong></td>
+                <td>4</td>
+                <td>HDPE (High-Density Polyethylene) flat board</td>
+                <td>Drill Press</td>
+                <td><strong>Process:</strong> Bandsaw the material leaving a total width of 11.5 in. remaining. Mark the holes on the plate at the appropriate spots. Use the drill press to drill the appropriate holes, the two holes for the scissor connection (use 13/32&rdquo; drill bit) and the holes for the rail mount (use a 17/32&rdquo; drill bit).<br /><strong>Inspection:</strong> Tape measure to verify outer dimensions and clean, burr-free edges.</td>
+                <td><strong>Facility:</strong> Wilson Center.<br /><strong>Tools:</strong> Vertical bandsaw (coarse plastic blade), deburring knife, Sharpie, calipers / tape measure, square.<br /><strong>Safety:</strong> Wilson Center safety training, Z87.1 glasses, closed-toe shoes, no gloves near rotating blades, keep hands clear of blade path (use push stick), never laser-cut HDPE (melts/fire hazard).</td>
+                <td>0.25 &ndash; 0.5 hr<br />Owner: JP</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Connecting Bar</strong></td>
+                <td>5</td>
+                <td>6061-T6 Aluminum channel bar</td>
+                <td>Horizontal Band Saw</td>
+                <td><strong>Process:</strong> Measure the bar until roughly 30.5&rdquo; and make a mark with a black Sharpie. Then, bandsaw at that marking.</td>
+                <td><strong>Facility:</strong> ME Undergraduate Machine Shop.<br /><strong>Tools:</strong> Horizontal Bandsaw, Sharpie.<br /><strong>Safety:</strong> Shop safety training, Z87.1 glasses, closed-toe shoes.</td>
+                <td>0.10 &ndash; 0.25 hr<br />Owner: Majid</td>
+              </tr>
+              <tr>
+                <td class="c5-lead-cell"><strong>Bottom Handle</strong></td>
+                <td>6</td>
+                <td>PLA</td>
+                <td>Bambu Lab 3D Printer</td>
+                <td><strong>Process:</strong> Verify with Kamal that this part will print. Then upload the file from our computer to the USB MicroSD card holder, and place the MicroSD card into the 3D printer and begin the print.<br /><strong>Inspection:</strong> Verify that the print completed without any damage to the printer and that there was not a misprint. If a base was printed alongside the product, break off the base.</td>
+                <td><strong>Facility:</strong> ME X50 Assembly Room.<br /><strong>Tools:</strong> Bambu Lab 3D Printer.<br /><strong>Safety:</strong> Z87.1 glasses, closed-toe shoes.</td>
+                <td>0.30 &ndash; 1.00 hrs<br />Owner: Natoria</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="poc-assembly-plan">
+        <h2>POC Assembly Plan</h2>
+        <div class="c5-drawing-grid">
+          <article class="c5-drawing-card">
+            <h3>Exploded POC Assembly</h3>
+            <img src="assets/exploded-poc.png" alt="Exploded POC Assembly Diagram" />
+          </article>
+        </div>
+
+        <h3>Part Number and Name</h3>
+        <ol class="c5-step-list">
+          <li>Rail Mount (BOM 13)</li>
+          <li>Rail Strut (BOM 1)</li>
+          <li>Mounting Plate (BOM 7)</li>
+          <li>VEVOR Scissor Lift (BOM 3)</li>
+          <li>Tool Board (BOM 1)</li>
+          <li>Trolley (BOM 2)</li>
+          <li>Mesh Tool Pouch (BOM 14)</li>
+          <li>Magnets (BOM 12)</li>
+          <li>Surge Protector (BOM 1)</li>
+          <li>Connecting Rod (BOM 4)</li>
+          <li>Fasteners (BOM 5, 6, 8, 11, 17, 18)</li>
+          <li>Top Handles (BOM 10)</li>
+          <li>Bottom Handle (BOM 16)</li>
+        </ol>
+
+        <h3>Assembly Sequence</h3>
+        <ol class="c5-step-list">
+          <li><strong>Step 1:</strong> Take the connecting bar (10) and connect both of the VEVOR electric scissor lifts (4) together. Use the nuts provided in the fasteners bag (11).</li>
+          <li><strong>Step 2:</strong> Assemble both of the mounting plates (3) onto each one of the two VEVOR electric scissor lifts. Use the 3/8&rdquo;-16 x 2&rdquo; bolts to fasten the plates on.</li>
+          <li><strong>Step 3:</strong> Take four of the rail mounts (1) and attach them to the appropriate holes on the mounting plate.</li>
+          <li><strong>Step 4:</strong> Take the two railings (2) and place them into the mounts.</li>
+          <li><strong>Step 5:</strong> Tighten the railings from the 4 3/8&rdquo;-16 fasteners in (11).</li>
+          <li><strong>Step 6:</strong> Take the tool board (5) and place it top-side down. Take the 16 magnets (8) and screw them in.</li>
+          <li><strong>Step 7:</strong> Flip the board right side up, and fasten the two trolleys (6) at the appropriate holes on both sides.</li>
+          <li><strong>Step 8:</strong> Attach the two top handles (12) on that same side at their respective holes.</li>
+          <li><strong>Step 9:</strong> Flip the board back down, and install the tool pouch (7) using the 1/4&rdquo;-20 fasteners.</li>
+          <li><strong>Step 10:</strong> Adhere the bottom handle (13) at the designated spot in front of all the magnets at the front of the tool board.</li>
+          <li><strong>Step 11:</strong> Attach the surge protector (9) onto the connecting rod.</li>
+          <li><strong>Step 12:</strong> Take the two power cables for each of the scissor lifts, and connect them into the surge protector. Connect the surge protector to a nearby wall outlet.</li>
+          <li><strong>Step 13:</strong> Use the connected remotes to each scissor lift to raise and lower each of the scissor lifts to the desired height, verifying that the apparatus is level.</li>
+          <li><strong>Step 14:</strong> Verify that the handles are on correctly by lifting the board up by the handles, and verify that the entire apparatus can enter and exit the channels correctly.</li>
+          <li><strong>Step 15:</strong> Done!</li>
+        </ol>
+      </section>
+
+      <section class="content-section" id="poc-bom">
+        <h2>POC Bill of Materials</h2>
+        <div class="c5-bom-badge">Updated BOM.xlsx</div>
+      </section>
+
+      <section class="content-section" id="poc-reproducibility-documentation">
+        <h2>POC Reproducibility and Prototype Documentation</h2>
+        <div class="c5-gallery-grid">
+          <figure class="c5-gallery-item"><img src="assets/IMG_4379.jpg" alt="Prototype build photo IMG_4379.jpg" /><figcaption>IMG_4379.jpg</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3976.JPG" alt="Prototype build photo IMG_3976.JPG" /><figcaption>IMG_3976.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3978.JPG" alt="Prototype build photo IMG_3978.JPG" /><figcaption>IMG_3978.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3979.JPG" alt="Prototype build photo IMG_3979.JPG" /><figcaption>IMG_3979.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3983.JPG" alt="Prototype build photo IMG_3983.JPG" /><figcaption>IMG_3983.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3984.JPG" alt="Prototype build photo IMG_3984.JPG" /><figcaption>IMG_3984.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3988.JPG" alt="Prototype build photo IMG_3988.JPG" /><figcaption>IMG_3988.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3992.JPG" alt="Prototype build photo IMG_3992.JPG" /><figcaption>IMG_3992.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_3996.JPG" alt="Prototype build photo IMG_3996.JPG" /><figcaption>IMG_3996.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4007.JPG" alt="Prototype build photo IMG_4007.JPG" /><figcaption>IMG_4007.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4008.JPG" alt="Prototype build photo IMG_4008.JPG" /><figcaption>IMG_4008.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4011.JPG" alt="Prototype build photo IMG_4011.JPG" /><figcaption>IMG_4011.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4014.JPG" alt="Prototype build photo IMG_4014.JPG" /><figcaption>IMG_4014.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4018.JPG" alt="Prototype build photo IMG_4018.JPG" /><figcaption>IMG_4018.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4019.JPG" alt="Prototype build photo IMG_4019.JPG" /><figcaption>IMG_4019.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4022.JPG" alt="Prototype build photo IMG_4022.JPG" /><figcaption>IMG_4022.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4024.JPG" alt="Prototype build photo IMG_4024.JPG" /><figcaption>IMG_4024.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4027.JPG" alt="Prototype build photo IMG_4027.JPG" /><figcaption>IMG_4027.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4029.JPG" alt="Prototype build photo IMG_4029.JPG" /><figcaption>IMG_4029.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4032.JPG" alt="Prototype build photo IMG_4032.JPG" /><figcaption>IMG_4032.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4036.JPG" alt="Prototype build photo IMG_4036.JPG" /><figcaption>IMG_4036.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4038.JPG" alt="Prototype build photo IMG_4038.JPG" /><figcaption>IMG_4038.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4039.JPG" alt="Prototype build photo IMG_4039.JPG" /><figcaption>IMG_4039.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4042.JPG" alt="Prototype build photo IMG_4042.JPG" /><figcaption>IMG_4042.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4044.JPG" alt="Prototype build photo IMG_4044.JPG" /><figcaption>IMG_4044.JPG</figcaption></figure>
+          <figure class="c5-gallery-item"><img src="assets/IMG_4045.JPG" alt="Prototype build photo IMG_4045.JPG" /><figcaption>IMG_4045.JPG</figcaption></figure>
+        </div>
+
+        <p>
+          The images above depict the assembly process of the final LiftTable. The first steps
+          include connecting the lifts together via the connecting rod and then getting the mounting
+          tables on each of the lifts. These two first steps serve as the foundation for supporting
+          the boards. Getting the struts on board is the next step, so the mounts followed by the
+          strut rails themselves are attached. Then, the assembly of the board commences, which gets
+          all the attachments onto there. This includes the magnets, top handles, the pouch, and the
+          bottom handle.
+        </p>
+        <p>
+          Overall, this process found our team building and testing our prototype LiftTable, but
+          not without its challenges. We found that our initial attachment of the rail to the
+          mounting plate was not correct, prompting us to buy the rail mounts that we used in our
+          final assembly. We also found that the magnets that we purchased initially were lackluster
+          in strength, also prompting us to buy new magnets that would be better suited for holding
+          tools, and sure enough they were plenty strong for holding tools.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
