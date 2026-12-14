@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D8 — Social Impact</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d8-highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.95rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .d8-highlight-card {
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d8-highlight-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      color: #fbbf24;
+    }
+
+    .d8-highlight-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: #e2e8f0;
+    }
+
+    .d8-works-cited {
+      margin: 1rem 0 0;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .d8-works-cited li {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a class="active" href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D8</div>
+      <h1>Social Impact</h1>
+      <p class="lead">
+        Social Impact Statement covering workflow accessibility, safety and hazard controls,
+        plant and supply-chain labor standards, environmental footprint, repairability, and
+        equitable access for LiftTable.
+      </p>
+
+      <section class="content-section" id="social-impact-statement">
+        <h2>Social Impact Statement</h2>
+
+        <div class="d8-highlights-grid">
+          <div class="d8-highlight-card">
+            <h3>Accessibility &amp; Inclusion</h3>
+            <p>Bench-height board loading, multilingual visual guides, and testing across varied reach, strength, and mobility.</p>
+          </div>
+          <div class="d8-highlight-card">
+            <h3>Safety &amp; Labor Standards</h3>
+            <p>Independent vehicle support, locking-pin and retention testing, machine guarding, and ethical supplier accountability.</p>
+          </div>
+          <div class="d8-highlight-card">
+            <h3>Environment &amp; Repairability</h3>
+            <p>62.5% thinner pilot plate option, recycled aluminum pathways, modular spare parts, and proper end-of-life streams.</p>
+          </div>
+          <div class="d8-highlight-card">
+            <h3>Affordability &amp; Privacy</h3>
+            <p>Shared-use garage pilots at $450 + shipping, no remote account or personal tracking, and consent-based feedback.</p>
+          </div>
+        </div>
+
+        <p>
+          When a mechanic has to slide out from under a car, find a socket and get back into
+          position, a short task can interrupt the whole repair. In our survey, 18 of 24
+          respondents identified lost time and 13 reported losing focus. A sliding tool board could
+          help home mechanics and family members sharing a garage keep tools in reach and small
+          parts together. We need to measure whether these benefits outweigh setup, cleanup and the
+          space the unit occupies in a shared driveway or garage.
+        </p>
+
+        <p>
+          Our accessibility study identified the need to bend, grip and support weight with both
+          hands during manual adjustment. Powered height control and a removable board allow loading
+          at bench height. The plate still has to be handled, the lock pins require reach and
+          dexterity, and small tools can be hard to see overhead. The pilot should include people
+          with different reach, grip strength, mobility and experience. We will observe whether they
+          can identify the controls, engage both locks and remove a tool with one hand. Illustrated
+          instructions, tactile labels and demonstrations in users&rsquo; preferred languages can
+          make training less dependent on reading ability or prior shop experience.
+        </p>
+
+        <p>
+          A falling tool was the highest-ranked hazard in the team&rsquo;s failure analysis, with a
+          risk priority number of 216. Using LiftTable to support a vehicle carried a severity score
+          of 10. The vehicle must be independently supported.<sup>1</sup> We would label LiftTable for
+          tools only, keep people clear during adjustment and test retention above a catch fixture
+          with oily tools, vibration and sudden stops. A stronger magnet can make one-handed removal
+          harder. We would evaluate both pull-off effort and retention. The new mechanism also
+          requires tests of pinch protection, locking pins, power loss and unequal actuator travel
+          before anyone works beneath it. Minimum-height stops alone cannot hold the board at its
+          working height.
+        </p>
+
+        <p>
+          In-house fabrication creates skilled work in machining, assembly and repair. It also brings
+          high-pressure cutting, rotating tools, coating exposure and heavy sheet handling into the
+          plant. Guarding, workholding, lifting aids, ventilation and supervised training must be in
+          place before the production trial.<sup>2</sup> A line scheduled near capacity can pressure
+          workers to skip checks. Operators need authority to stop the line and report defects without
+          penalty. For overseas sourcing, we would require evidence of safe conditions, freely chosen
+          work and fair treatment, provide a way to report concerns and make corrective action part of
+          supplier renewal.<sup>3</sup>
+        </p>
+
+        <p>
+          Most purchased parts would come from China. Ocean freight and truck deliveries shift some
+          air pollution to port and freight-corridor communities.<sup>4</sup> Consolidated shipments
+          reduce travel but tie up more cash in inventory. The earlier eco-audit covered a different
+          design. The new assessment must count aluminum production, abrasives, paint, electricity,
+          freight and the service life of both actuators. The thinner pilot plate uses 62.5% less
+          metal than the &frac12;-inch alternative at the same area. That reduction only helps if
+          the plate lasts. We would compare deflection and fatigue, segregate clean offcuts and seek
+          certified recycled content. Secondary aluminum production uses about 6% of the energy of
+          primary production.<sup>5</sup> That comparison applies to the metal production stage.
+        </p>
+
+        <p>
+          Bolted joints and a removable board make it possible to replace a trolley, magnet, pouch or
+          actuator without discarding the whole unit. We would stock spares, publish illustrated
+          service instructions and direct powered repairs to trained personnel. Reuse serviceable parts
+          first.<sup>6</sup> Separate aluminum and steel for recycling, send motors and controls to an
+          electronics recycler,<sup>7</sup> and dispose of fabric, plastics and paint residues through
+          locally accepted waste streams. Keeping repair parts available matters especially to
+          households and small shops that cannot afford a full replacement.
+        </p>
+
+        <p>
+          At $450 plus shipping, the people most likely to benefit from doing their own repairs may
+          still find LiftTable unaffordable. A pilot with home mechanics and community garages should
+          compare individual purchase with shared use, including training and responsibility for
+          inspection between users. Recruitment should reach across genders, income levels and
+          cultural backgrounds. The proposed remote needs no account or personal data. We would
+          collect pilot feedback with consent and limit order records to fulfillment and service. We
+          recommend expansion only if testing shows that the product improves access at a price users
+          will pay without sacrificing protection, repairability or working conditions.
+        </p>
+      </section>
+
+      <section class="content-section" id="works-cited">
+        <h2>Works Cited</h2>
+        <ol class="d8-works-cited">
+          <li>Health and Safety Executive. Working under vehicles.</li>
+          <li>OSHA. Machine Guarding.</li>
+          <li>International Labour Organization. Fundamental Principles and Rights at Work.</li>
+          <li>U.S. EPA. Ports Primer, &sect;7.2 Air Emissions.</li>
+          <li>U.S. Energy Information Administration. Primary and secondary aluminum production.</li>
+          <li>U.S. EPA. Waste management hierarchy.</li>
+          <li>U.S. EPA. certified electronics recyclers.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
