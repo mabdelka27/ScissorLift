@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D1 — Purpose</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d1-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .d1-metric-box {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d1-metric-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .d1-metric-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .d1-metric-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    .d1-table-wrap {
+      margin: 1.25rem 0 1.85rem;
+      overflow-x: auto;
+    }
+
+    .d1-table {
+      min-width: 720px;
+    }
+
+    .d1-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .d1-table td {
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .d1-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .d1-lead-cell strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .d1-link {
+      color: #fbbf24;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .d1-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a class="active" href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D1</div>
+      <h1>Purpose</h1>
+      <p class="lead">
+        Executive objective, decision framework, key baseline metrics, and navigation map across
+        the LiftTable Business Plan and supporting engineering portfolio.
+      </p>
+
+      <section class="content-section" id="business-plan-purpose">
+        <h2>Purpose of the Business Plan</h2>
+        <p>
+          This Business Plan presents an objective, evidence-based case for evaluating and staging
+          investment in LiftTable, a sliding magnetic tool-organization and height-positioning
+          system designed for automotive do-it-yourselfers working beneath vehicles. Rather than
+          treating early engineering assumptions as proven facts, the plan summarizes current market,
+          design, manufacturing, cost, financial, and social findings so a multidisciplinary
+          decision-making team across engineering, manufacturing, marketing, finance, product
+          management, and leadership can assess readiness and risk.
+        </p>
+        <p>
+          Full production is not recommended immediately. Instead, the plan supports a controlled
+          pilot and stage-gate commitment using a $50,000 trials and launch allowance before
+          releasing the remaining portion of a proposed $1.5 million funding package. Committing to
+          full-scale manufacturing depends on validating overhead tool retention and mechanical
+          restraints, confirming paid customer demand at $450 plus shipping, and verifying that the
+          plant can repeatedly hit its $360.51 product cost and 11,300-unit annual output target.
+        </p>
+
+        <div class="d1-metrics-grid">
+          <div class="d1-metric-box">
+            <div class="d1-metric-label">Target Price / Unit Cost</div>
+            <div class="d1-metric-value">$450 / $360.51</div>
+            <div class="d1-metric-sub">$89.49 pre-SG&amp;A unit margin (19.9%)</div>
+          </div>
+          <div class="d1-metric-box">
+            <div class="d1-metric-label">Annual Target / Revenue</div>
+            <div class="d1-metric-value">11,300 / $5.085M</div>
+            <div class="d1-metric-sub">$658,983 modeled annual EBITDA</div>
+          </div>
+          <div class="d1-metric-box">
+            <div class="d1-metric-label">5-Yr NPV (10%) / IRR</div>
+            <div class="d1-metric-value">$1.34M / 91.4%</div>
+            <div class="d1-metric-sub">Simple payback projected in Q1 2028</div>
+          </div>
+          <div class="d1-metric-box">
+            <div class="d1-metric-label">Funding / Pilot Gate</div>
+            <div class="d1-metric-value">$1.50M / $50k</div>
+            <div class="d1-metric-sub">$512,946 initial project outflow</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="business-plan-roadmap">
+        <h2>Business Plan Sections &amp; Supporting Portfolio Links</h2>
+        <p>
+          The sections below outline the structure of the Business Plan and point to detailed
+          evidence across the portfolio.
+        </p>
+
+        <div class="table-wrap d1-table-wrap">
+          <table class="d1-table">
+            <thead>
+              <tr>
+                <th>Section</th>
+                <th>Core Question Addressed</th>
+                <th>Key Summary &amp; Portfolio Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="d1-lead-cell"><strong>Business Opportunity</strong></td>
+                <td>Is there a clear customer workflow problem, addressable DIY market, and competitive niche?</td>
+                <td>Addresses under-car tool retrieval interruptions across an estimated 6.99M U.S. (~226.8k Michigan) under-vehicle DIY screening segment; proposes direct online sales starting in Michigan. See <a class="d1-link" href="d2-business-opportunity.html">D2: Business Opportunity</a>, <a class="d1-link" href="market-research.html">A2</a>, and <a class="d1-link" href="competition-analysis.html">A4</a>.</td>
+              </tr>
+              <tr>
+                <td class="d1-lead-cell"><strong>Product Description</strong></td>
+                <td>How does the MVP architecture work, what are its key safety controls, and what does early testing show?</td>
+                <td>Defines dual scissor mechanisms, a solid aluminum top plate, 45 in. rails/trolleys, a removable magnetic/pouch tool board, and dual feedback actuators; notes POC limits and early bench tests. See <a class="d1-link" href="d3-product-description.html">D3: Product Description</a>, <a class="d1-link" href="fmea.html">C2</a>, <a class="d1-link" href="parameter-analysis.html">C3</a>, and <a class="d1-link" href="proof-of-concept-prototype.html">C5</a>.</td>
+              </tr>
+              <tr>
+                <td class="d1-lead-cell"><strong>Business Investment Analysis</strong></td>
+                <td>Does the project justify capital commitment, and what stage gates protect against key risks?</td>
+                <td>Recommends a $1.5M total funding plan gated after a $50k pilot, weighing $1.34M NPV and Q1 2028 payback against price sensitivity ($405 yields -$71,675 NPV) and plate-thickness cost risk. See <a class="d1-link" href="d4-business-investment-analysis.html">D4: Business Investment Analysis</a>.</td>
+              </tr>
+              <tr>
+                <td class="d1-lead-cell"><strong>Mass Manufacturing Plan</strong></td>
+                <td>How are scissor mechanisms, sheet/bar stock, and subassemblies produced to meet annual volume?</td>
+                <td>Covers in-house fabrication (including waterjet cutting and assembly) alongside purchased components, tooling, quality checks, and pilot verification of yield and cycle capacity. See <a class="d1-link" href="d5-mass-manufacturing.html">D5: Mass Manufacturing</a> and <a class="d1-link" href="proof-of-concept-prototype.html">C5</a>.</td>
+              </tr>
+              <tr>
+                <td class="d1-lead-cell"><strong>Cost Model</strong></td>
+                <td>What drives unit product cost ($360.51), full operating cost ($391.68), and equipment capex ($198,729.64)?</td>
+                <td>Breaks down $272.04 materials, $77.27 manufacturing (18 operations), and $11.19 non-manufacturing expenses per unit, plus $352,288/yr SG&amp;A and plate-thickness trade-offs. See <a class="d1-link" href="d6-cost-model.html">D6: Cost Model</a>.</td>
+              </tr>
+              <tr>
+                <td class="d1-lead-cell"><strong>Financial Forecast</strong></td>
+                <td>How do cash flows, pro-forma balances, working capital, and sensitivity cases behave over five years?</td>
+                <td>Models 11,300 units/yr at $450 (2027&ndash;2031), $1,335,484 NPV at 10%, 91.4% IRR, quarterly cash balances, Q1 2027 supplier-invoice exposure ($1,374,286 tight 30-day funding need), and price/material shocks. See <a class="d1-link" href="d7-financial-forecast.html">D7: Financial Forecast</a>.</td>
+              </tr>
+              <tr>
+                <td class="d1-lead-cell"><strong>Social Impact</strong></td>
+                <td>How does LiftTable affect user safety, accessibility, worker conditions, environment, and affordability?</td>
+                <td>Evaluates ergonomics, independent vehicle support and tool-drop/pin hazards, plant/supply-chain labor standards, 3/16 in. plate material savings and recyclability, repairability, and shared-use access. See <a class="d1-link" href="d8-social-impact.html">D8: Social Impact</a>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
