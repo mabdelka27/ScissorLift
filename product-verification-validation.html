@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D3 — Product Description</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d3-table-wrap {
+      margin: 1.25rem 0 1.85rem;
+      overflow-x: auto;
+    }
+
+    .d3-table {
+      min-width: 720px;
+    }
+
+    .d3-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .d3-table td {
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .d3-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .d3-lead-cell strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .d3-embed-card {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d3-embed-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d3-embed-card img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .d3-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.15rem 0 1.5rem;
+    }
+
+    .d3-feature-card {
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d3-feature-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d3-feature-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a class="active" href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D3</div>
+      <h1>Product Description</h1>
+      <p class="lead">
+        Uniqueness, MVP architecture, controls, safety features, operating procedures, and
+        development/validation summary for LiftTable.
+      </p>
+
+      <section class="content-section" id="product-uniqueness">
+        <h2>1. Product Uniqueness</h2>
+        <p>
+          A socket left on a workbench can turn a quick tool change into a trip out from under the
+          car. LiftTable lets a mechanic pull a loaded tool board into view, remove a tool and slide
+          the board out of the way. The board comes out for loading at a bench. Unlike a tray
+          attached to a creeper, it stays in position when the mechanic moves.
+        </p>
+      </section>
+
+      <section class="content-section" id="product-design-features">
+        <h2>2. Product Design and Features</h2>
+
+        <div class="d3-embed-card">
+          <h3>Fully Raised and Fully Lowered States</h3>
+          <!-- [INSERT FULLY-RAISED AND FULLY-LOWERED] -->
+          <img src="assets/fully-raised-and-fully-lowered.png" alt="LiftTable Fully Raised and Fully Lowered" />
+        </div>
+
+        <div class="d3-embed-card">
+          <h3>Under-Board View</h3>
+          <!-- [INSERT UNDER-BOARD] -->
+          <img src="assets/under-board.png" alt="LiftTable Under-Board View" />
+        </div>
+
+        <h3>Overall Architecture (Include with labelled CAD Photo)</h3>
+        <p>
+          The proof of concept (POC) shown at the Design Expo used two purchased VEVOR lifts. The
+          minimum viable product (MVP) proposed for sale uses two scissor mechanisms built from
+          aluminum links, guides and lower supports. A solid aluminum plate spans both sides. Two
+          powered actuators adjust its height, while trolleys carry the removable board along two
+          rails underneath. The business plan prices this second design.
+        </p>
+
+        <div class="d3-embed-card">
+          <h3>Labelled MVP CAD Architecture</h3>
+          <!-- [INSERT LABELLED] -->
+          <img src="assets/labelled.png" alt="Labelled LiftTable MVP CAD" />
+        </div>
+
+        <h3>Major Components (Figure labels coincide with labelled CAD Image)</h3>
+        <div class="d3-table-wrap">
+          <table class="d3-table">
+            <thead>
+              <tr>
+                <th>Figure Label</th>
+                <th>Major Component</th>
+                <th>Description and Function</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="d3-lead-cell"><strong>1</strong></td>
+                <td>Scissor mechanisms</td>
+                <td>Eight aluminum links form two powered mechanisms. Fixed pivots and four guided rollers control their motion.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>2</strong></td>
+                <td>Aluminum top plate</td>
+                <td>One solid plate spans the two sides and locates the rail hangers. The pilot compares a thinner plate with the CAD design.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>3</strong></td>
+                <td>Rails and rolling trolleys</td>
+                <td>Two 45-inch steel tracks and two trolleys carry the board front to back.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>4</strong></td>
+                <td>Removable tool board</td>
+                <td>A black-painted, 30 &times; 12 &times; &frac14;-inch aluminum board carries the tool hardware and underside pull.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>5</strong></td>
+                <td>Magnets and pouch</td>
+                <td>Sixteen magnets hold compatible tools flat. A bolted fabric pouch holds small parts.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>6</strong></td>
+                <td>Lower supports</td>
+                <td>The lower bars locate the scissor pivots, guide channels and caster attachment points.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>7</strong></td>
+                <td>Locking casters</td>
+                <td>Eight 2-inch swivel casters provide mobility and brakes for positioning.</td>
+              </tr>
+              <tr>
+                <td class="d3-lead-cell"><strong>8</strong></td>
+                <td>Feedback actuators</td>
+                <td>Two 12 V linear actuators report travel to the common controller. Each drives one side.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The assembly is 45 inches deep and 43 inches wide. The CAD envelope ranges from 12 to 55
+          inches high. The usable clearance is smaller because the rails, board and tools hang below
+          the platform. The 45 &times; 34.20-inch upper plate is &frac12; inch thick in CAD. The
+          cost model evaluates a 3/16-inch solid plate for the pilot. Its stiffness and the
+          alignment of the loaded rails determine whether the thinner part can be used.
+        </p>
+
+        <h3>User Controls &amp; Interfaces</h3>
+        <p>
+          A wireless remote commands a single controller. The controller compares pulses from the two
+          actuators to correct differences in travel. One grounded cord feeds a shared 12 V supply.
+          Both sides move together during setup. The pilot must establish how much mismatch the
+          mechanism can tolerate and whether it stops reliably if one side stalls or loses feedback.
+        </p>
+        <p>
+          The handle moves the board front to back along the 45-inch rails. The user controls its
+          position by hand and can reach the tools without running the actuators. Removable end
+          fittings allow the board to come off for bench loading.
+        </p>
+        <p>
+          Eight locking swivel casters allow the unit to roll into position. The lower supports leave
+          space between the mechanisms for the user. The operator needs room to maneuver the unit,
+          reach the brakes and keep the cord out of the wheel path.
+        </p>
+
+        <h3>Safety Features</h3>
+        <p>
+          The caster brakes limit rolling. Separate locking pins are proposed for matching holes in
+          the lower guide channels to restrain the mechanism at working height. The solid stops at
+          the base set the minimum height only. The pilot must demonstrate that the pins engage fully
+          and hold under load.
+        </p>
+        <p>
+          Through-bolts, washers and nuts secure the rail hangers and trolleys. Rail-end retention
+          must keep both trolleys captive during travel and at an abrupt stop. The snap-in covers in
+          the bill of materials require a retention test before the team can rely on them as stops.
+        </p>
+        <p>
+          The principal hazards are a falling tool, unintended descent and contact with moving
+          links. A flat, clean magnetic contact surface helps hold a steel tool. The pouch separates
+          small or nonmagnetic items. Tools with poor contact or uncertain retention stay off the
+          overhead board.
+        </p>
+        <p>
+          Each motor branch has a fuse. The enclosure and cord restraint keep connections away from
+          the linkage. Before user trials, the team must demonstrate safe stopping on command, power
+          loss and a failed feedback signal, then test the mechanical restraint independently. The
+          purchased lifts&rsquo; protective features cannot be assumed for the new mechanism.
+        </p>
+        <p>
+          LiftTable carries tools only. A raised vehicle requires its own rated supports. Keep
+          people out from beneath the board during setup, movement and height adjustment. The 25 lb
+          tool load is a validation target. A working load limit depends on testing the complete
+          assembly.
+        </p>
+
+        <h3>Key Product Features &amp; Points of Differentiation</h3>
+        <p>
+          The feature illustrations below show the prototype workflow. The descriptions identify how
+          the production design implements each function.
+        </p>
+
+        <div class="d3-feature-grid">
+          <article class="d3-feature-card">
+            <h4>Powered Height Adjustment</h4>
+            <p>A single remote commands both actuators. Feedback lets the controller compare their travel.</p>
+          </article>
+          <article class="d3-feature-card">
+            <h4>Sliding Tool Access</h4>
+            <p>Pull the board into view or slide it forward to clear the repair area.</p>
+          </article>
+          <article class="d3-feature-card">
+            <h4>Magnetic Organization</h4>
+            <p>Sixteen magnets hold tools flat. A pouch keeps small parts together.</p>
+          </article>
+          <article class="d3-feature-card">
+            <h4>Open Workspace Structure</h4>
+            <p>The board spans the space between the mechanisms, leaving the floor open for the user.</p>
+          </article>
+          <article class="d3-feature-card">
+            <h4>Mobility and Positioning</h4>
+            <p>Eight locking casters let the unit roll into place and help keep it stationary.</p>
+          </article>
+          <article class="d3-feature-card">
+            <h4>Removable Tool Board</h4>
+            <p>Load and unload the board at a workbench, with the magnets facing up.</p>
+          </article>
+        </div>
+
+        <div class="d3-embed-card">
+          <h3>Differentiation Graphic</h3>
+          <!-- [INSERT DIFFERENT] -->
+          <img src="assets/different.png" alt="LiftTable Points of Differentiation" />
+        </div>
+
+        <h4>We are different because&hellip;</h4>
+        <p>
+          The board travels independently of the mechanic and the vehicle. It can hold several tools
+          in an organized arrangement, move out of the repair area and return in the same order. A
+          magnetic tray organizes small parts well, but the user still has to find somewhere within
+          reach to place it.
+        </p>
+        <p>
+          A freestanding unit also lets the user choose a creeper or work from a mat. The tradeoff
+          is the floor space needed for the two scissor mechanisms. The pilot will compare setup
+          time and clearance across different vehicles and garages.
+        </p>
+
+        <h4>Potential graphic:</h4>
+        <div class="d3-embed-card">
+          <h3>Comparison Graphic</h3>
+          <!-- [INSERT COMPARE] -->
+          <img src="assets/compare.png" alt="LiftTable Comparison Graphic" />
+        </div>
+      </section>
+
+      <section class="content-section" id="product-operation">
+        <h2>3. Product Operation</h2>
+
+        <div class="d3-embed-card">
+          <h3>Set-Up Illustration</h3>
+          <!-- [INSERT SET-UP] -->
+          <img src="assets/set-up.png" alt="LiftTable Set-Up Sequence" />
+        </div>
+
+        <h3>Preparation and setup</h3>
+        <p>
+          The proposed operating sequence starts with an unloaded, lowered unit on a level surface.
+          Engage the brakes, support the board, release the removable ends and slide it out. Set the
+          board on a workbench with the magnets facing up. Lay each compatible tool flat against the
+          magnets and put small parts in the pouch. Check retention over the bench.
+        </p>
+        <p>
+          With the board off and everyone clear, use the remote to set both sides together. Check
+          that the platform is level and that both mechanical locks engage at matching positions.
+          Support the board while feeding both trolleys into the rails. Refit and check the end
+          restraints. Route the cord clear, move the unit into position under the independently
+          supported vehicle and lock all eight casters. Confirm stability and clearance before
+          entering.
+        </p>
+
+        <h3>Primary use</h3>
+        <p>
+          With the mechanism secured, work between the two sides facing along the direction of board
+          travel. Pull the handle toward you until the tools are visible. Support the selected tool
+          as you remove it. Keep your face out of its path.
+        </p>
+        <p>
+          Slide the board away to clear the repair area. When the task is complete, draw it back and
+          return the tool to an open magnetic position. Check that it sits flat before letting go.
+        </p>
+
+        <h3>Feedback and control</h3>
+        <p>
+          Use the remote during setup and the handle during the repair. If one side lags, a pin will
+          not seat or a trolley binds, stop and keep everyone clear. Do not force the board or try to
+          level the unit from underneath it. A qualified technician should investigate the fault
+          before use resumes.
+        </p>
+
+        <h3>Completion of the task</h3>
+        <p>
+          Leave the work area and check the path before releasing the brakes. Roll the unit clear of
+          the vehicle, secure the casters and transfer the board to the bench. Return tools and loose
+          hardware to storage. With the board off and nobody underneath, unload the locks under the
+          approved lowering procedure, lower both sides and reinstall the empty board.
+        </p>
+
+        <h3>Cleaning and maintenance</h3>
+        <p>
+          Disconnect power with the unit lowered. Wipe the magnets and remove chips from the
+          channels. Inspect the board, fasteners, casters, pins, wires and end restraints for
+          looseness, wear or damage. Remove the unit from service if a restraint is damaged, the
+          board binds or the two sides move unevenly.
+        </p>
+
+        <h3>Storage and transportation</h3>
+        <p>
+          Store LiftTable fully lowered with the board empty and retained, casters locked and cord
+          secured. Keep the controls away from children. For transport, secure the base and board
+          separately against movement. Use suitable handling equipment for the assembled weight.
+        </p>
+
+        <h3>Disposal, reuse, and end-of-life handling</h3>
+        <p>
+          Replace worn components where practical. Separate aluminum and steel for recycling and
+          send actuators, controls and the power supply to an electronics recycler. Use local
+          collection options for fabric and plastics, and dispose of nonrecoverable materials under
+          local waste rules.
+        </p>
+      </section>
+
+      <section class="content-section" id="development-validation-summary">
+        <h2>4. Development and validation summary</h2>
+        <p>
+          The team evaluated tool access first, built a powered proof of concept for the Design
+          Expo and then redesigned the lift for production. The evidence below distinguishes those
+          stages.
+        </p>
+        <ul>
+          <li>The design priorities were short retrieval and return times, one-handed use, reliable retention and enough clearance to work beneath a vehicle.</li>
+          <li>The team compared storage arrangements and used rail travel, board layout and magnetic contact to address reach and visibility. A removable board also moves the loading task to a bench.</li>
+          <li>The Expo POC used two purchased lifts. It demonstrated the arrangement and exposed fit issues that led the team to use dedicated hangers and stronger magnets.</li>
+          <li>Drawing review establishes the overall envelope, the 45-inch channels and the 48-hole board pattern. The pilot must check actual fits, travel and deflection under load.</li>
+          <li>In three trials with one participant and a stationary board, retrieval averaged 1.74 seconds and return averaged 1.53 seconds, within the respective six- and four-second targets. The farthest tool and an empty return spot were harder to see.</li>
+          <li>A separate static test used one magnet on plywood and clean, flat steel. A 5 lb load held once and a 14.2 lb load held twice for 60 seconds without visible slip. Those trials do not establish a safe overhead load for moving, oily or irregular tools.</li>
+          <li>The MVP carries forward the sliding board. The new design pairs two feedback actuators with one controller and adds proposed mechanical locks. The purchased lift tests cannot validate those changes.</li>
+          <li>Before release, test the platform and guides with uneven loads, cycle the mechanism, interrupt power and feedback, challenge the end restraints and repeat the usability trials with varied users and vehicles. Keep testing over a catch fixture until retention and restraint are established.</li>
+        </ul>
+        <p>
+          See Product Concept for the alternatives and Product Detailed Design and
+          Validation/Verification for the test methods, results and limitations.
+        </p>
+        <p>
+          The evidence supports a controlled pilot. A commercial build depends on demonstrating safe
+          retention, predictable movement and enough time saved over a complete job to justify the
+          delivered price.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
