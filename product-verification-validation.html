@@ -3,89 +3,141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiftTable | D3 — Product Description</title>
+  <title>LiftTable | C6 — Product Verification/Validation</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .d3-table-wrap {
-      margin: 1.25rem 0 1.85rem;
+    .c6-table-wrap {
+      margin: 1.15rem 0 1.65rem;
       overflow-x: auto;
     }
 
-    .d3-table {
+    .c6-table {
       min-width: 720px;
     }
 
-    .d3-table th {
+    .c6-table th {
       background: rgba(245, 158, 11, 0.14);
       color: #fbbf24;
       border-bottom: 1px solid rgba(251, 191, 36, 0.35);
       vertical-align: top;
     }
 
-    .d3-table td {
+    .c6-table td {
       vertical-align: top;
-      font-size: 0.92rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.48;
     }
 
-    .d3-table tbody tr:hover {
+    .c6-table tbody tr:hover {
       background: rgba(255, 255, 255, 0.03);
     }
 
-    .d3-lead-cell strong {
+    .c6-lead-cell strong {
       color: #fbbf24;
       display: block;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
-    .d3-embed-card {
-      margin: 1.25rem 0 1.75rem;
-      padding: 1rem 1.15rem;
+    .c6-sheet-wrap {
+      margin: 1.2rem 0 1.75rem;
+      padding: 0.75rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .c6-sheet-wrap iframe {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: 520px;
+      border: 0;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .c6-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.35rem;
+    }
+
+    .c6-meta-box {
+      padding: 0.85rem 1rem;
       background: rgba(20, 23, 29, 0.82);
       border: 1px solid var(--steel-border);
       border-left: 3px solid #f59e0b;
       border-radius: 8px;
     }
 
-    .d3-embed-card h3 {
-      margin: 0 0 0.65rem;
-      font-size: 1rem;
-      color: #fbbf24;
+    .c6-meta-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
     }
 
-    .d3-embed-card img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      border: 1px solid var(--steel-border);
+    .c6-meta-val {
+      font-size: 0.92rem;
+      color: #f8fafc;
+      line-height: 1.45;
     }
 
-    .d3-feature-grid {
+    .c6-fig-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin: 1.15rem 0 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.95rem;
+      margin: 1.15rem 0 1.55rem;
     }
 
-    .d3-feature-card {
-      padding: 1rem 1.15rem;
-      background: rgba(20, 23, 29, 0.78);
+    .c6-fig-card {
+      margin: 0;
+      padding: 0.75rem;
+      background: rgba(20, 23, 29, 0.82);
       border: 1px solid var(--steel-border);
       border-left: 3px solid #f59e0b;
       border-radius: 8px;
     }
 
-    .d3-feature-card h4 {
-      margin: 0 0 0.4rem;
-      font-size: 1rem;
+    .c6-fig-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .c6-fig-card figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: #cbd5e1;
+    }
+
+    .c6-fig-card figcaption strong {
       color: #fbbf24;
     }
 
-    .d3-feature-card p {
-      margin: 0;
-      font-size: 0.92rem;
-      line-height: 1.5;
+    .c6-formula {
+      display: inline-block;
+      margin: 0.25rem 0;
+      padding: 0.25rem 0.55rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+
+    .c6-test-divider {
+      margin-top: 2.6rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid rgba(245, 158, 11, 0.35);
     }
   </style>
 </head>
@@ -103,6 +155,7 @@
       <span>Lift<span>Table</span></span>
     </a>
     <nav class="topnav" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
       <a href="3d-explorer.html">3D Explorer</a>
       <a class="active" href="portfolio.html">Portfolio</a>
     </nav>
@@ -146,7 +199,7 @@
           <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
           <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
           <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
-          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+          <li><a class="active" href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
         </ul>
       </div>
 
@@ -155,7 +208,7 @@
         <ul class="sidebar-links">
           <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
           <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
-          <li><a class="active" href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
           <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
           <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
           <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
@@ -165,8 +218,9 @@
       </div>
 
       <div class="sidebar-phase">
-        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <div class="sidebar-phase-label">Conclusion, Team &amp; Appendix</div>
         <ul class="sidebar-links">
+          <li><a href="final-recommendation.html"><span class="sidebar-code">REC</span><span>Final Recommendation</span></a></li>
           <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
           <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
         </ul>
@@ -174,329 +228,485 @@
     </aside>
 
     <article class="doc-main">
-      <div class="eyebrow">Phase D &bull; D3</div>
-      <h1>Product Description</h1>
+      <div class="eyebrow">Phase C &bull; C6</div>
+      <h1>Product Verification/Validation</h1>
       <p class="lead">
-        Uniqueness, MVP architecture, controls, safety features, operating procedures, and
-        development/validation summary for LiftTable.
+        Verification and validation methodology, V&amp;V matrix, and test protocols, data,
+        analysis, conclusions, and next actions for LiftTable.
       </p>
 
-      <section class="content-section" id="product-uniqueness">
-        <h2>1. Product Uniqueness</h2>
+      <!-- Validation Overview -->
+      <section class="content-section" id="validation-overview">
+        <h2>Validation Overview</h2>
         <p>
-          A socket left on a workbench can turn a quick tool change into a trip out from under the
-          car. LiftTable lets a mechanic pull a loaded tool board into view, remove a tool and slide
-          the board out of the way. The board comes out for loading at a bench. Unlike a tray
-          attached to a creeper, it stays in position when the mechanic moves.
+          To verify subsystem performance against LiftTable&rsquo;s key design drivers and mitigate
+          high-risk FMEA failure modes prior to full MVP integration, our validation plan
+          distinguishes among five formal verification and validation methods:
         </p>
+        <ul>
+          <li><strong>Analysis:</strong> Quantitative engineering calculations, free-body modeling, material stiffness scaling, and safety factor derivations used to predict performance or extrapolate POC test measurements to MVP hardware.</li>
+          <li><strong>Inspection:</strong> Direct physical examination and dimensional measurement (using calipers, straightedges, measuring tapes, and visual datum checks) before and after testing to verify tolerances, fastener flushness, height alignment, and absence of structural damage.</li>
+          <li><strong>Demonstration:</strong> Qualitative functional operation showing that a prototype assembly performs an intended physical interaction or sequence (such as rolling cleanly beneath a vehicle clearance envelope without interference).</li>
+          <li><strong>Engineering Testing:</strong> Controlled, repeatable benchtop or floor experiments using calibrated loads, instruments, and timers to measure quantitative hardware performance (pull-off retention, mid-span deflection, lift capacity, and stationary drift) against predefined pass/fail criteria.</li>
+          <li><strong>User Testing:</strong> Structured ergonomic and usability evaluations with representative end users performing realistic maintenance tasks to assess retrieval speed, reachability, comfort, safety, and workflow efficiency.</li>
+        </ul>
+
+        <h3>Validation &amp; Verification Matrix</h3>
+        <div class="c6-sheet-wrap">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vS_KPiFZHNjYSKU5dcml5oSEGKHVlHz9F3CRWnWv_GMDRMPDrHYJYfI4swt7i3AD83QWEjiu0iT6K3I/pubhtml?widget=true&amp;headers=false"
+            title="LiftTable Validation and Verification Matrix"
+            loading="lazy"
+          ></iframe>
+        </div>
       </section>
 
-      <section class="content-section" id="product-design-features">
-        <h2>2. Product Design and Features</h2>
-
-        <div class="d3-embed-card">
-          <h3>Fully Raised and Fully Lowered States</h3>
-          <!-- [INSERT FULLY-RAISED AND FULLY-LOWERED] -->
-          <img src="assets/fully-raised-and-fully-lowered.png" alt="LiftTable Fully Raised and Fully Lowered" />
+      <!-- V&V #1 -->
+      <section class="content-section c6-test-divider" id="vv-1">
+        <h2>Validation/Verification #1: Tool Retrieval &amp; Replacement Time (X-Axis on Positioning Chart)</h2>
+        <div class="c6-meta-strip">
+          <div class="c6-meta-box">
+            <div class="c6-meta-label">Verification Method</div>
+            <div class="c6-meta-val">User Testing (quantitative task-timing evaluation) paired with Demonstration (one-handed supine tool retrieval and replacement).</div>
+          </div>
+          <div class="c6-meta-box">
+            <div class="c6-meta-label">Test Lead / Safety</div>
+            <div class="c6-meta-val">Majid A. / Team 2 (ME Assembly Room)</div>
+          </div>
         </div>
 
-        <div class="d3-embed-card">
-          <h3>Under-Board View</h3>
-          <!-- [INSERT UNDER-BOARD] -->
-          <img src="assets/under-board.png" alt="LiftTable Under-Board View" />
-        </div>
-
-        <h3>Overall Architecture (Include with labelled CAD Photo)</h3>
+        <h3>Goal</h3>
         <p>
-          The proof of concept (POC) shown at the Design Expo used two purchased VEVOR lifts. The
-          minimum viable product (MVP) proposed for sale uses two scissor mechanisms built from
-          aluminum links, guides and lower supports. A solid aluminum plate spans both sides. Two
-          powered actuators adjust its height, while trolleys carry the removable board along two
-          rails underneath. The business plan prices this second design.
+          Evaluate LiftTable&rsquo;s primary workflow efficiency and accessibility design drivers by
+          determining whether an elevated magnetic tool board allows a user lying in a supine
+          position beneath a vehicle to locate, retrieve, and replace tools rapidly using one hand
+          without exiting their working position. This test directly evaluates the product&rsquo;s
+          core performance claim and establishes LiftTable&rsquo;s position along the tool retrieval
+          time (x-axis) of the competitive positioning matrix.
         </p>
 
-        <div class="d3-embed-card">
-          <h3>Labelled MVP CAD Architecture</h3>
-          <!-- [INSERT LABELLED] -->
-          <img src="assets/labelled.png" alt="Labelled LiftTable MVP CAD" />
+        <h3>Hypothesis / Expected Result</h3>
+        <p>
+          Positioning tools on an elevated downward-facing magnetic board within the user&rsquo;s
+          immediate supine reach envelope will enable the user to visually identify, retrieve, and
+          return tools using one hand within &le; 6.0 seconds for retrieval and &le; 4.0 seconds for
+          replacement, without requiring torso lift-offs or causing tool collisions.
+        </p>
+
+        <h3>Success Criterion</h3>
+        <ul>
+          <li><strong>Tool Retrieval Time:</strong> Retrieve a called-out tool from the magnetic board and bring it to the chest in &le; 6.0 seconds.</li>
+          <li><strong>Tool Replacement Time:</strong> Return the tool from the chest and securely re-attach it to the magnetic board in &le; 4.0 seconds.</li>
+          <li><strong>Ergonomic &amp; Collision-Free Interaction:</strong> 100% one-handed operation with 0 awkward torso lift-offs and 0 collisions with the board or neighboring tools.</li>
+        </ul>
+
+        <h3>POC Configuration</h3>
+        <ul>
+          <li><strong>Tested Subsystem:</strong> Stationary elevated magnetic tool board (plywood POC panel) mounted onto a single electric scissor lift at a maximum board height of &le; 19.0 in., outfitted with 3 magnets holding 3 representative tools across light, medium, and heavy weight categories.</li>
+          <li><strong>Omitted MVP Features:</strong> MVP Scissor lift &amp; Tool Board assembly mounted below the scissor lift.</li>
+        </ul>
+
+        <h3>Connection to the MVP</h3>
+        <ul>
+          <li><strong>What This Test Supports:</strong> Provides preliminary quantitative evidence that an overhead magnetic presentation interface enables fast, one-handed tool retrieval and replacement while supine, supporting LiftTable&rsquo;s core design drivers of tool accessibility, organization, and reduced maintenance interruptions.</li>
+          <li><strong>What This Test Cannot Support:</strong> Performance when tools are distributed across a larger 16-magnet board, usability gains or rail-actuation delays introduced by the MVP horizontal sliding mechanism, repeatability across diverse user body sizes (n=1 convenience participant), or quantitative speed advantages over conventional creepers and floor toolboxes.</li>
+        </ul>
+
+        <h3>Test Setup</h3>
+        <p>
+          The POC magnetic tool board is clamped onto the top rail of a single electric scissor lift
+          and elevated to a comfortable supine reaching height (&le; 19.0 in. above the floor). Three
+          magnets are mounted underneath the board holding three distinct test items (light, medium,
+          and heavy), while the participant lies supine directly beneath the board with both hands
+          resting on their chest at the start of each trial.
+        </p>
+
+        <div class="c6-fig-grid">
+          <figure class="c6-fig-card">
+            <img src="assets/tool-things.png" alt="Figure 1-1: Representative Test Tools" />
+            <figcaption><strong>Figure 1-1 (Representative Test Tools):</strong> Pre-test layout of the three selected test items representing light (metal bracket/strap), medium (small Phillips screwdriver), and heavy (hex bolt with wingnut and washer) tool categories.</figcaption>
+          </figure>
+          <figure class="c6-fig-card">
+            <img src="assets/graphic-thing.png" alt="Figure 1-2: POC Supine Retrieval Schematic" />
+            <figcaption><strong>Figure 1-2 (POC Supine Retrieval Schematic):</strong> Conceptual side-view schematic showing the electric scissor lift, elevated downward-facing magnetic tool board at height &le; 19.0 in., three mounted magnets/tools (Positions 1&ndash;3), and the supine user reaching upward.</figcaption>
+          </figure>
+          <figure class="c6-fig-card">
+            <img src="assets/jace-rule.png" alt="Figure 1-3: Board Height and Supine Reach Setup" />
+            <figcaption><strong>Figure 1-3 (Board Height &amp; Supine Reach Setup):</strong> Photograph of the supine participant positioned beneath the C-clamped plywood magnetic board on the scissor lift while verifying vertical clearance height with a measuring stick.</figcaption>
+          </figure>
         </div>
 
-        <h3>Major Components (Figure labels coincide with labelled CAD Image)</h3>
-        <div class="d3-table-wrap">
-          <table class="d3-table">
+        <h3>Equipment</h3>
+        <ul>
+          <li><strong>Test Specimen &amp; Hardware:</strong> 1&times; POC magnetic tool board (plywood), 1&times; electric scissor lift (to set working elevation), 3&times; magnets secured with M3 screws and nuts, 2&times; C-clamps (to secure board to lift frame), and 3&times; representative test tools (light, medium, and heavy categories).</li>
+          <li><strong>Measurement Instruments:</strong>
+            <ul>
+              <li>Digital stopwatch (resolution: [&plusmn;0.1 s]) to record retrieval and replacement durations.</li>
+              <li>Tape measure / rigid ruler (resolution: [1/16 in. / 0.0625 in.]) to verify board height (&le; 19.0 in.).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>Variables</h3>
+        <ul>
+          <li><strong>Independent Variables:</strong> Called-out tool selection, relative tool weight category (light, medium, heavy), and magnet mounting position on the board.</li>
+          <li><strong>Dependent Variables:</strong>
+            <ul>
+              <li>Tool retrieval time (seconds; pass criterion &le; 6.0 s).</li>
+              <li>Tool replacement time (seconds; pass criterion &le; 4.0 s).</li>
+              <li>Qualitative interaction metrics: number of collisions, torso lift-offs, or fumbling events.</li>
+            </ul>
+          </li>
+          <li><strong>Controlled Variables:</strong>
+            <ul>
+              <li>Stationary elevated board configuration and height (&le; 19.0 in.).</li>
+              <li>Supine participant starting posture (lying flat on back with both hands resting on chest).</li>
+              <li>Single-handed operation requirement and verbal cue timing protocol.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>Procedure</h3>
+        <ol>
+          <li><strong>Establish Working Height:</strong> Position the participant supine on the floor and adjust the electric scissor lift to a comfortable overhead reaching height (&le; 19.0 in.), engaging the lift&rsquo;s wheel locks and verifying C-clamp security.</li>
+          <li><strong>Stage Tools:</strong> Attach the three representative tools (light, medium, and heavy) onto the three magnets on the underside of the board and verify secure magnetic adhesion.</li>
+          <li><strong>Initialize Participant Posture:</strong> Instruct the participant to lie flat with both hands resting on their chest.</li>
+          <li><strong>Timed Retrieval Phase:</strong> Have the test administrator call out a target tool and start the stopwatch simultaneously; stop the timer once the participant detaches the tool with one hand and brings it to their chest.</li>
+          <li><strong>Timed Replacement Phase:</strong> Instruct the participant to return the tool, starting the stopwatch on the verbal cue and stopping it once the tool is securely re-attached to its magnet and the participant&rsquo;s hand returns to their chest.</li>
+          <li><strong>Repeat &amp; Log Observations:</strong> Repeat Steps 3&ndash;5 for the remaining two tools and record all times along with any collisions, fumbling, or unintended tool movement.</li>
+        </ol>
+
+        <h3>Samples or Trials</h3>
+        <ul>
+          <li><strong>Participants &amp; Specimen:</strong> 1 adult convenience participant (team member, n=1) interacting with 1 POC magnetic tool board holding 3 representative tools.</li>
+          <li><strong>Number of Trials:</strong> 3 total retrieval-and-replacement cycles (1 timed retrieval and 1 timed replacement per tool across the light, medium, and heavy tools).</li>
+        </ul>
+
+        <h3>Safety Plan</h3>
+        <ul>
+          <li><strong>Facility &amp; PPE:</strong> Conducted in the ME Assembly Room; participants and observers wear closed-toe shoes and eye protection, with loose clothing and hair secured away from the scissor-lift mechanism.</li>
+          <li><strong>Lift &amp; Overhead Retention Precautions:</strong> Engage the scissor lift&rsquo;s caster wheel locks, verify both C-clamps firmly anchor the board to the lift frame, and manually tug-test all three tools before the participant lies beneath the board.</li>
+          <li><strong>Pinch-Point &amp; Falling-Object Mitigation:</strong> Keep hands clear of scissor linkages during height adjustment and avoid placing the participant&rsquo;s face directly beneath heavy suspended items. (Note: Full MVP human-subject testing will require instructor-approved structural/magnetic retention sign-off, an independently supported safety frame, and falling-object protection.)</li>
+          <li><strong>Ethical &amp; Privacy Considerations:</strong> Participation was voluntary, no sensitive personal or biometric data was collected, and performance observations are reported anonymously.</li>
+          <li><strong>Responsible Personnel:</strong> Test Lead / Safety Responsible: Majid A. / Team 2.</li>
+        </ul>
+
+        <h3>Data</h3>
+        <div class="table-wrap c6-table-wrap">
+          <table class="c6-table">
             <thead>
               <tr>
-                <th>Figure Label</th>
-                <th>Major Component</th>
-                <th>Description and Function</th>
+                <th>Tool # &amp; Weight Category</th>
+                <th>Tool Description</th>
+                <th>Retrieval Time</th>
+                <th>Retrieval Target</th>
+                <th>Replacement Time</th>
+                <th>Replacement Target</th>
+                <th>Combined Cycle Time</th>
+                <th>Observed Collisions / Torso Lift-Offs</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="d3-lead-cell"><strong>1</strong></td>
-                <td>Scissor mechanisms</td>
-                <td>Eight aluminum links form two powered mechanisms. Fixed pivots and four guided rollers control their motion.</td>
+                <td class="c6-lead-cell"><strong>Tool 1 (Light)</strong></td>
+                <td>Metal bracket / strap</td>
+                <td>1.26 s</td>
+                <td>&le; 6.0 s</td>
+                <td>1.48 s</td>
+                <td>&le; 4.0 s</td>
+                <td>2.74 s</td>
+                <td>0 collisions; 0 lift-offs</td>
               </tr>
               <tr>
-                <td class="d3-lead-cell"><strong>2</strong></td>
-                <td>Aluminum top plate</td>
-                <td>One solid plate spans the two sides and locates the rail hangers. The pilot compares a thinner plate with the CAD design.</td>
+                <td class="c6-lead-cell"><strong>Tool 2 (Medium)</strong></td>
+                <td>Small Phillips screwdriver</td>
+                <td>1.36 s</td>
+                <td>&le; 6.0 s</td>
+                <td>1.42 s</td>
+                <td>&le; 4.0 s</td>
+                <td>2.78 s</td>
+                <td>0 collisions; 0 lift-offs</td>
               </tr>
               <tr>
-                <td class="d3-lead-cell"><strong>3</strong></td>
-                <td>Rails and rolling trolleys</td>
-                <td>Two 45-inch steel tracks and two trolleys carry the board front to back.</td>
+                <td class="c6-lead-cell"><strong>Tool 3 (Heavy)</strong></td>
+                <td>Hex bolt + wingnut + washer</td>
+                <td>2.60 s</td>
+                <td>&le; 6.0 s</td>
+                <td>1.70 s</td>
+                <td>&le; 4.0 s</td>
+                <td>4.30 s</td>
+                <td>0 collisions; 0 lift-offs</td>
               </tr>
               <tr>
-                <td class="d3-lead-cell"><strong>4</strong></td>
-                <td>Removable tool board</td>
-                <td>A black-painted, 30 &times; 12 &times; &frac14;-inch aluminum board carries the tool hardware and underside pull.</td>
-              </tr>
-              <tr>
-                <td class="d3-lead-cell"><strong>5</strong></td>
-                <td>Magnets and pouch</td>
-                <td>Sixteen magnets hold compatible tools flat. A bolted fabric pouch holds small parts.</td>
-              </tr>
-              <tr>
-                <td class="d3-lead-cell"><strong>6</strong></td>
-                <td>Lower supports</td>
-                <td>The lower bars locate the scissor pivots, guide channels and caster attachment points.</td>
-              </tr>
-              <tr>
-                <td class="d3-lead-cell"><strong>7</strong></td>
-                <td>Locking casters</td>
-                <td>Eight 2-inch swivel casters provide mobility and brakes for positioning.</td>
-              </tr>
-              <tr>
-                <td class="d3-lead-cell"><strong>8</strong></td>
-                <td>Feedback actuators</td>
-                <td>Two 12 V linear actuators report travel to the common controller. Each drives one side.</td>
+                <td class="c6-lead-cell"><strong>Mean &plusmn; SD (n=3)</strong></td>
+                <td>All Tested Tools</td>
+                <td>1.74 &plusmn; 0.75 s</td>
+                <td>&le; 6.0 s</td>
+                <td>1.53 &plusmn; 0.15 s</td>
+                <td>&le; 4.0 s</td>
+                <td>3.27 &plusmn; 0.89 s</td>
+                <td>PASS (All Criteria Met)</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p>
-          The assembly is 45 inches deep and 43 inches wide. The CAD envelope ranges from 12 to 55
-          inches high. The usable clearance is smaller because the rails, board and tools hang below
-          the platform. The 45 &times; 34.20-inch upper plate is &frac12; inch thick in CAD. The
-          cost model evaluates a 3/16-inch solid plate for the pilot. Its stiffness and the
-          alignment of the loaded rails determine whether the thinner part can be used.
-        </p>
-
-        <h3>User Controls &amp; Interfaces</h3>
-        <p>
-          A wireless remote commands a single controller. The controller compares pulses from the two
-          actuators to correct differences in travel. One grounded cord feeds a shared 12 V supply.
-          Both sides move together during setup. The pilot must establish how much mismatch the
-          mechanism can tolerate and whether it stops reliably if one side stalls or loses feedback.
-        </p>
-        <p>
-          The handle moves the board front to back along the 45-inch rails. The user controls its
-          position by hand and can reach the tools without running the actuators. Removable end
-          fittings allow the board to come off for bench loading.
-        </p>
-        <p>
-          Eight locking swivel casters allow the unit to roll into position. The lower supports leave
-          space between the mechanisms for the user. The operator needs room to maneuver the unit,
-          reach the brakes and keep the cord out of the wheel path.
-        </p>
-
-        <h3>Safety Features</h3>
-        <p>
-          The caster brakes limit rolling. Separate locking pins are proposed for matching holes in
-          the lower guide channels to restrain the mechanism at working height. The solid stops at
-          the base set the minimum height only. The pilot must demonstrate that the pins engage fully
-          and hold under load.
-        </p>
-        <p>
-          Through-bolts, washers and nuts secure the rail hangers and trolleys. Rail-end retention
-          must keep both trolleys captive during travel and at an abrupt stop. The snap-in covers in
-          the bill of materials require a retention test before the team can rely on them as stops.
-        </p>
-        <p>
-          The principal hazards are a falling tool, unintended descent and contact with moving
-          links. A flat, clean magnetic contact surface helps hold a steel tool. The pouch separates
-          small or nonmagnetic items. Tools with poor contact or uncertain retention stay off the
-          overhead board.
-        </p>
-        <p>
-          Each motor branch has a fuse. The enclosure and cord restraint keep connections away from
-          the linkage. Before user trials, the team must demonstrate safe stopping on command, power
-          loss and a failed feedback signal, then test the mechanical restraint independently. The
-          purchased lifts&rsquo; protective features cannot be assumed for the new mechanism.
-        </p>
-        <p>
-          LiftTable carries tools only. A raised vehicle requires its own rated supports. Keep
-          people out from beneath the board during setup, movement and height adjustment. The 25 lb
-          tool load is a validation target. A working load limit depends on testing the complete
-          assembly.
-        </p>
-
-        <h3>Key Product Features &amp; Points of Differentiation</h3>
-        <p>
-          The feature illustrations below show the prototype workflow. The descriptions identify how
-          the production design implements each function.
-        </p>
-
-        <div class="d3-feature-grid">
-          <article class="d3-feature-card">
-            <h4>Powered Height Adjustment</h4>
-            <p>A single remote commands both actuators. Feedback lets the controller compare their travel.</p>
-          </article>
-          <article class="d3-feature-card">
-            <h4>Sliding Tool Access</h4>
-            <p>Pull the board into view or slide it forward to clear the repair area.</p>
-          </article>
-          <article class="d3-feature-card">
-            <h4>Magnetic Organization</h4>
-            <p>Sixteen magnets hold tools flat. A pouch keeps small parts together.</p>
-          </article>
-          <article class="d3-feature-card">
-            <h4>Open Workspace Structure</h4>
-            <p>The board spans the space between the mechanisms, leaving the floor open for the user.</p>
-          </article>
-          <article class="d3-feature-card">
-            <h4>Mobility and Positioning</h4>
-            <p>Eight locking casters let the unit roll into place and help keep it stationary.</p>
-          </article>
-          <article class="d3-feature-card">
-            <h4>Removable Tool Board</h4>
-            <p>Load and unload the board at a workbench, with the magnets facing up.</p>
-          </article>
-        </div>
-
-        <div class="d3-embed-card">
-          <h3>Differentiation Graphic</h3>
-          <!-- [INSERT DIFFERENT] -->
-          <img src="assets/different.png" alt="LiftTable Points of Differentiation" />
-        </div>
-
-        <h4>We are different because&hellip;</h4>
-        <p>
-          The board travels independently of the mechanic and the vehicle. It can hold several tools
-          in an organized arrangement, move out of the repair area and return in the same order. A
-          magnetic tray organizes small parts well, but the user still has to find somewhere within
-          reach to place it.
-        </p>
-        <p>
-          A freestanding unit also lets the user choose a creeper or work from a mat. The tradeoff
-          is the floor space needed for the two scissor mechanisms. The pilot will compare setup
-          time and clearance across different vehicles and garages.
-        </p>
-
-        <h4>Potential graphic:</h4>
-        <div class="d3-embed-card">
-          <h3>Comparison Graphic</h3>
-          <!-- [INSERT COMPARE] -->
-          <img src="assets/compare.png" alt="LiftTable Comparison Graphic" />
-        </div>
-      </section>
-
-      <section class="content-section" id="product-operation">
-        <h2>3. Product Operation</h2>
-
-        <div class="d3-embed-card">
-          <h3>Set-Up Illustration</h3>
-          <!-- [INSERT SET-UP] -->
-          <img src="assets/set-up.png" alt="LiftTable Set-Up Sequence" />
-        </div>
-
-        <h3>Preparation and setup</h3>
-        <p>
-          The proposed operating sequence starts with an unloaded, lowered unit on a level surface.
-          Engage the brakes, support the board, release the removable ends and slide it out. Set the
-          board on a workbench with the magnets facing up. Lay each compatible tool flat against the
-          magnets and put small parts in the pouch. Check retention over the bench.
-        </p>
-        <p>
-          With the board off and everyone clear, use the remote to set both sides together. Check
-          that the platform is level and that both mechanical locks engage at matching positions.
-          Support the board while feeding both trolleys into the rails. Refit and check the end
-          restraints. Route the cord clear, move the unit into position under the independently
-          supported vehicle and lock all eight casters. Confirm stability and clearance before
-          entering.
-        </p>
-
-        <h3>Primary use</h3>
-        <p>
-          With the mechanism secured, work between the two sides facing along the direction of board
-          travel. Pull the handle toward you until the tools are visible. Support the selected tool
-          as you remove it. Keep your face out of its path.
-        </p>
-        <p>
-          Slide the board away to clear the repair area. When the task is complete, draw it back and
-          return the tool to an open magnetic position. Check that it sits flat before letting go.
-        </p>
-
-        <h3>Feedback and control</h3>
-        <p>
-          Use the remote during setup and the handle during the repair. If one side lags, a pin will
-          not seat or a trolley binds, stop and keep everyone clear. Do not force the board or try to
-          level the unit from underneath it. A qualified technician should investigate the fault
-          before use resumes.
-        </p>
-
-        <h3>Completion of the task</h3>
-        <p>
-          Leave the work area and check the path before releasing the brakes. Roll the unit clear of
-          the vehicle, secure the casters and transfer the board to the bench. Return tools and loose
-          hardware to storage. With the board off and nobody underneath, unload the locks under the
-          approved lowering procedure, lower both sides and reinstall the empty board.
-        </p>
-
-        <h3>Cleaning and maintenance</h3>
-        <p>
-          Disconnect power with the unit lowered. Wipe the magnets and remove chips from the
-          channels. Inspect the board, fasteners, casters, pins, wires and end restraints for
-          looseness, wear or damage. Remove the unit from service if a restraint is damaged, the
-          board binds or the two sides move unevenly.
-        </p>
-
-        <h3>Storage and transportation</h3>
-        <p>
-          Store LiftTable fully lowered with the board empty and retained, casters locked and cord
-          secured. Keep the controls away from children. For transport, secure the base and board
-          separately against movement. Use suitable handling equipment for the assembled weight.
-        </p>
-
-        <h3>Disposal, reuse, and end-of-life handling</h3>
-        <p>
-          Replace worn components where practical. Separate aluminum and steel for recycling and
-          send actuators, controls and the power supply to an electronics recycler. Use local
-          collection options for fabric and plastics, and dispose of nonrecoverable materials under
-          local waste rules.
-        </p>
-      </section>
-
-      <section class="content-section" id="development-validation-summary">
-        <h2>4. Development and validation summary</h2>
-        <p>
-          The team evaluated tool access first, built a powered proof of concept for the Design
-          Expo and then redesigned the lift for production. The evidence below distinguishes those
-          stages.
-        </p>
+        <h3>Analysis</h3>
         <ul>
-          <li>The design priorities were short retrieval and return times, one-handed use, reliable retention and enough clearance to work beneath a vehicle.</li>
-          <li>The team compared storage arrangements and used rail travel, board layout and magnetic contact to address reach and visibility. A removable board also moves the loading task to a bench.</li>
-          <li>The Expo POC used two purchased lifts. It demonstrated the arrangement and exposed fit issues that led the team to use dedicated hangers and stronger magnets.</li>
-          <li>Drawing review establishes the overall envelope, the 45-inch channels and the 48-hole board pattern. The pilot must check actual fits, travel and deflection under load.</li>
-          <li>In three trials with one participant and a stationary board, retrieval averaged 1.74 seconds and return averaged 1.53 seconds, within the respective six- and four-second targets. The farthest tool and an empty return spot were harder to see.</li>
-          <li>A separate static test used one magnet on plywood and clean, flat steel. A 5 lb load held once and a 14.2 lb load held twice for 60 seconds without visible slip. Those trials do not establish a safe overhead load for moving, oily or irregular tools.</li>
-          <li>The MVP carries forward the sliding board. The new design pairs two feedback actuators with one controller and adds proposed mechanical locks. The purchased lift tests cannot validate those changes.</li>
-          <li>Before release, test the platform and guides with uneven loads, cycle the mechanism, interrupt power and feedback, challenge the end restraints and repeat the usability trials with varied users and vehicles. Keep testing over a catch fixture until retention and restraint are established.</li>
+          <li><strong>Comparison Against Engineering Requirements:</strong>
+            <ul>
+              <li>Mean Retrieval Time: <span class="c6-formula">t_ret = (1.26 + 1.36 + 2.60) / 3 = 1.74 s</span>, which is 4.26 s (71.0%) faster than the 6.0 s maximum allowable target. Even the slowest item (Tool 3, heavy: 2.60 s) cleared the requirement by 3.40 s (56.7%).</li>
+              <li>Mean Replacement Time: <span class="c6-formula">t_rep = (1.48 + 1.42 + 1.70) / 3 = 1.53 s</span>, which is 2.47 s (61.7%) faster than the 4.0 s maximum allowable target. The slowest replacement (Tool 3, heavy: 1.70 s) cleared the target by 2.30 s (57.5%).</li>
+              <li>Combined Interaction Time: Average full retrieve-and-return cycle time was 3.27 s.</li>
+            </ul>
+          </li>
+          <li><strong>Effect of Tool Mass &amp; Geometry:</strong> Tool 3 (heavy) required 106% longer to retrieve than Tool 1 (light) (2.60 s vs. 1.26 s), indicating that higher magnetic breakaway force and awkward grip geometry increase detachment time.</li>
+          <li><strong>Measurement Uncertainty &amp; Sample Limitations:</strong> Timing measurements are bounded by manual stopwatch reaction uncertainty (&plusmn;0.2 s), which represents ~11%&ndash;13% of the measured 1.53&ndash;1.74 s means but does not affect pass/fail conclusions given the &gt; 2.4 s safety margins. Because only n=1 participant and 1 trial per tool were conducted without a conventional toolbox baseline, within-subject variance and comparative time savings remain unquantified.</li>
         </ul>
+
+        <h3>Results</h3>
         <p>
-          See Product Concept for the alternatives and Product Detailed Design and
-          Validation/Verification for the test methods, results and limitations.
+          The supine participant successfully retrieved and replaced all three tools using one hand
+          without collisions or torso lift-offs. All individual trials satisfied the design targets,
+          yielding an average retrieval time of 1.74 s (range: 1.26&ndash;2.60 s vs. &le; 6.0 s limit)
+          and an average replacement time of 1.53 s (range: 1.42&ndash;1.70 s vs. &le; 4.0 s limit),
+          with the heavy tool requiring the longest handling durations.
         </p>
+
+        <h3>Conclusion</h3>
         <p>
-          The evidence supports a controlled pilot. A commercial build depends on demonstrating safe
-          retention, predictable movement and enough time saved over a complete job to justify the
-          delivered price.
+          The measurable success criteria&mdash;tool retrieval &le; 6.0 s, tool replacement &le; 4.0 s,
+          one-handed operation, and zero collisions or torso lift-offs&mdash;were MET across all
+          three tested tools. For the MVP, this provides strong preliminary evidence that an overhead
+          magnetic tool board keeps tools rapidly accessible within a supine mechanic&rsquo;s working
+          envelope. However, because the POC tested only three tools on a stationary board with a
+          single participant, full-board retrieval speed must be re-verified once the 16-magnet array
+          and horizontal sliding channels are integrated.
         </p>
+
+        <h3>Next Action</h3>
+        <ol>
+          <li><strong>Integrated Sliding-Board Timing Trials:</strong> Repeat retrieval and replacement timing on the full MVP Tool Board Assembly (1/4 in. aluminum board with 16 magnets, tool pouch, and horizontal sliding channels) to verify that sliding adjustment maintains or improves the &le; 6.0 s / &le; 4.0 s targets for peripheral tool locations.</li>
+          <li><strong>Multi-User &amp; Baseline Benchmarking Study:</strong> Test a broader sample of representative users (n&ge;5 across varied arm lengths) using real automotive hand tools (wrenches, sockets, ratchets, pliers) and compare total task time directly against a standard floor tool tray/creeper baseline.</li>
+        </ol>
       </section>
-    </article>
-  </main>
-</body>
-</html>
+
+      <!-- V&V #2 -->
+      <section class="content-section c6-test-divider" id="vv-2">
+        <h2>Validation/Verification #2: Ease of Use &amp; Ergonomic Interaction (Y-Axis on Positioning Chart)</h2>
+        <div class="c6-meta-strip">
+          <div class="c6-meta-box">
+            <div class="c6-meta-label">Validation Method</div>
+            <div class="c6-meta-val">User Testing (structured task-based ergonomic evaluation and post-test Likert questionnaire) paired with Observation (behavioral error and collision tracking).</div>
+          </div>
+          <div class="c6-meta-box">
+            <div class="c6-meta-label">Test Lead / Safety</div>
+            <div class="c6-meta-val">Majid A. / Team 2 (ME Assembly Room)</div>
+          </div>
+        </div>
+
+        <h3>Goal</h3>
+        <p>
+          Evaluate LiftTable&rsquo;s usability, visibility, and movement-interference design drivers by
+          assessing how intuitively and comfortably a supine user can see, reach, remove, return,
+          and exchange tools on the overhead magnetic board&mdash;including while one hand is
+          occupied holding an underbody component. This test directly informs LiftTable&rsquo;s
+          placement along the ease of use (y-axis) of the competitive positioning matrix.
+        </p>
+
+        <h3>Hypothesis / Expected Result</h3>
+        <p>
+          The elevated magnetic tool board will allow a supine user to clearly view all staged tools
+          without lifting their head, smoothly remove and replace tools with one hand, and perform
+          sequential tool exchanges without bumping into the board or adjacent tools, achieving
+          favorable subjective ease-of-use ratings (&ge; 4.0 / 5.0).
+        </p>
+
+        <h3>Success Criterion</h3>
+        <ul>
+          <li><strong>Visual &amp; Physical Accessibility:</strong> User identifies all staged tools without lifting their head and accesses tools using one hand without awkward torso movements or collisions.</li>
+          <li><strong>Tool Exchange &amp; Busy-Hand Operability:</strong> User completes back-to-back tool exchanges and single-handed retrieval while looking slightly away without dropping tools or colliding with adjacent items.</li>
+          <li><strong>Subjective Usability Rating:</strong> Descriptive evaluation on a 5-point Likert scale (1 = very difficult to 5 = very easy); no hard numerical threshold was pre-specified in the POC protocol, so ratings are interpreted descriptively alongside qualitative observations.</li>
+        </ul>
+
+        <h3>POC Configuration</h3>
+        <ul>
+          <li><strong>Tested Subsystem:</strong> Stationary elevated magnetic tool board mounted onto a single electric scissor lift (same physical fixture as Test #1), holding 3 representative tools (light, medium, heavy) at varied spatial positions&mdash;specifically placing two magnets close together and one magnet farther down the board to evaluate magnet spacing and reach envelope effects.</li>
+          <li><strong>Omitted MVP Features:</strong> Horizontal sliding extension mechanism (which brings distant tools closer to the user), dual-lift frame, 16-magnet bilateral grid layout, tool pouch.</li>
+        </ul>
+
+        <h3>Connection to the MVP</h3>
+        <ul>
+          <li><strong>What This Test Supports:</strong> Confirms the intuitive ergonomics of one-handed magnetic attachment/detachment (rated 4.5&ndash;5.0/5) and validates collision-free supine interaction, while directly revealing how magnet spacing, peripheral reach distance, and visual focus affect usability.</li>
+          <li><strong>What This Test Cannot Support:</strong> Ergonomic reach and visibility once the horizontal sliding track is added to pull peripheral tools into the central chest zone, usability across diverse user anthropometrics (n=1 convenience participant), or quantitative completion times for busy-hand and back-to-back tool exchanges (which were not recorded in the POC session).</li>
+        </ul>
+
+        <h3>Test Setup</h3>
+        <p>
+          The participant lies supine beneath the stationary elevated magnetic tool board supported by
+          the electric scissor lift, simulating under-vehicle maintenance posture. Three tools are
+          attached to magnets arranged with asymmetric spacing (two closely spaced near the primary
+          reach zone and one positioned farther away), while an observer records movement paths,
+          collisions, and verbal feedback prior to administering a 4-item post-test questionnaire.
+        </p>
+
+        <h3>Equipment</h3>
+        <ul>
+          <li><strong>Test Specimen &amp; Hardware:</strong> 1&times; elevated magnetic tool board (plywood POC panel) mounted on 1&times; electric scissor lift, 3&times; magnets mounted at varied spacing intervals, and 3&times; representative tools (light, medium, heavy).</li>
+          <li><strong>Data Collection Instruments:</strong>
+            <ul>
+              <li>Structured observation sheet (to log collisions, reaching strain, and handling errors).</li>
+              <li>4-item post-test subjective usability questionnaire (5-point Likert scale, 1&ndash;5).</li>
+              <li>Digital stopwatch (intended for exchange timing, though quantitative times were omitted in the recorded notes).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>Variables</h3>
+        <ul>
+          <li><strong>Independent Variables:</strong> Tool location on board (central vs. extended reach), magnet spacing (close pair vs. isolated far magnet), relative tool weight, and hand selection (dominant right hand vs. non-dominant left hand).</li>
+          <li><strong>Dependent Variables:</strong>
+            <ul>
+              <li>Perceived tool visibility, ease of one-handed removal, ease of one-handed replacement, and smoothness of rapid tool exchanges (1&ndash;5 Likert ratings).</li>
+              <li>Qualitative reachability, blind/busy-hand magnet localization difficulty, and observed collisions.</li>
+            </ul>
+          </li>
+          <li><strong>Controlled Variables:</strong>
+            <ul>
+              <li>Stationary board elevation and mounting configuration.</li>
+              <li>Supine participant starting posture and standardized task sequence (Tests A&ndash;D).</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3>Procedure</h3>
+        <ol>
+          <li><strong>Task A &mdash; Tool Visibility:</strong> With the participant lying supine and keeping their head resting flat, instruct them to visually identify all three tools on the board; observe whether any tool lies outside their natural field of view.</li>
+          <li><strong>Task B &mdash; One-Handed Placement &amp; Retrieval:</strong> Instruct the participant to attach a loose tool to an open magnet with one hand, then individually retrieve each of the three tools to their chest and return them while observing for collisions, awkward reaching, or neighboring-tool interference.</li>
+          <li><strong>Task C &mdash; Busy-Hand Interaction:</strong> Instruct the participant to simulate holding a vehicle component overhead with one hand while looking slightly away from the board, and retrieve/replace a tool using only their free hand.</li>
+          <li><strong>Task D &mdash; Back-to-Back Tool Exchange:</strong> Starting with Tool 1 in hand over their chest, instruct the participant to return Tool 1 to the board, immediately retrieve Tool 2, and then exchange Tool 2 for Tool 3 (simulating mid-repair tool switching).</li>
+          <li><strong>Post-Test Usability Questionnaire:</strong> Administer the 4-question 5-point rating survey and record open-ended ergonomic feedback.</li>
+        </ol>
+
+        <h3>Samples or Trials</h3>
+        <ul>
+          <li><strong>Participants &amp; Specimen:</strong> 1 adult convenience participant (n=1) interacting with 1 POC magnetic tool board and 3 staged tools.</li>
+          <li><strong>Number of Trials:</strong> 1 complete evaluation session comprising 4 sequential interaction tasks (Tests A&ndash;D) followed by 1 post-test questionnaire.</li>
+        </ul>
+
+        <h3>Safety Plan</h3>
+        <ul>
+          <li><strong>Facility &amp; PPE:</strong> Conducted in the ME Assembly Room; closed-toe shoes and safety glasses required, with hair and loose clothing kept clear of the scissor lift.</li>
+          <li><strong>Fixture &amp; Overhead Safety:</strong> Scissor-lift wheel locks engaged, C-clamps tightened to secure the board, and magnetic adhesion verified prior to positioning the participant underneath. (As noted in Test #1, full MVP human testing requires an instructor-approved structural fixture and falling-object protection.)</li>
+          <li><strong>Ethical &amp; Privacy Considerations:</strong> Participation was voluntary with full briefing on the task sequence; responses were anonymized and no sensitive personal data was collected.</li>
+          <li><strong>Responsible Personnel:</strong> Test Lead / Safety Responsible: Majid A. / Team 2.</li>
+        </ul>
+
+        <h3>Data</h3>
+        <div class="table-wrap c6-table-wrap">
+          <table class="c6-table">
+            <thead>
+              <tr>
+                <th>Evaluation Task / Questionnaire Item</th>
+                <th>Task Focus</th>
+                <th>Observed Qualitative Findings</th>
+                <th>Subjective Rating (1&ndash;5 Scale)</th>
+                <th>Status / Interpretation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c6-lead-cell"><strong>Task A: Seeing all tools clearly</strong></td>
+                <td>Overhead field-of-view visibility without head lift</td>
+                <td>Two central tools clearly visible; farthest tool harder to see at edge of viewing cone</td>
+                <td>4.5 / 5.0</td>
+                <td>Partially supported (informs sliding rail)</td>
+              </tr>
+              <tr>
+                <td class="c6-lead-cell"><strong>Task B1: Pulling tools off with one hand</strong></td>
+                <td>One-handed detachment &amp; reachability</td>
+                <td>0 collisions; extra arm reach required for farthest tool; central tools effortless</td>
+                <td>4.5 / 5.0</td>
+                <td>Preliminarily supported</td>
+              </tr>
+              <tr>
+                <td class="c6-lead-cell"><strong>Task B2: Putting tools back with one hand</strong></td>
+                <td>One-handed magnetic re-attachment</td>
+                <td>Intuitive magnetic snap-on; 0 collisions or interference with adjacent tools</td>
+                <td>5.0 / 5.0</td>
+                <td>Preliminarily supported</td>
+              </tr>
+              <tr>
+                <td class="c6-lead-cell"><strong>Task C: Busy-hand interaction</strong></td>
+                <td>Blind/peripheral reach while holding part</td>
+                <td>Harder to locate an open magnet when looking away; completion time not logged</td>
+                <td>(Qualitative only)</td>
+                <td>Limitation identified (needs tactile/visual cues)</td>
+              </tr>
+              <tr>
+                <td class="c6-lead-cell"><strong>Task D: Smoothness of rapid tool exchanges</strong></td>
+                <td>Sequential back-to-back tool switching</td>
+                <td>0 collisions; hesitation finding empty magnet for heavy tool; bilateral hand preference noted (left hand for left side, right hand for right side); time not logged</td>
+                <td>4.0 / 5.0</td>
+                <td>Partially supported</td>
+              </tr>
+              <tr>
+                <td class="c6-lead-cell"><strong>Overall Usability Average (n=1)</strong></td>
+                <td>Combined 4-Item Questionnaire Score</td>
+                <td>0 collisions across all tasks; strong baseline ease of use</td>
+                <td>4.50 &plusmn; 0.41 / 5.0</td>
+                <td>Favorable preliminary feedback</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Analysis</h3>
+        <ul>
+          <li><strong>Usability Score Summary:</strong> Across the four evaluated interaction dimensions, the POC board achieved a mean usability score of 4.50 / 5.0 (SD = 0.41 across items), with one-handed tool replacement scoring highest (5.0 / 5.0) and rapid sequential tool exchange scoring lowest (4.0 / 5.0).</li>
+          <li><strong>Key Ergonomic Insights &amp; Design Drivers:</strong>
+            <ol>
+              <li><em>Peripheral Reach &amp; Visibility Drop-Off:</em> Placing a magnet farther down the stationary board reduced visibility and forced extended reaching&mdash;directly validating the necessity of LiftTable&rsquo;s horizontal sliding track so users can pull distant tools directly into their central chest zone.</li>
+              <li><em>Open-Magnet Localization During Blind/Busy-Hand Use:</em> Difficulty finding an empty magnet while looking away (Task C) or swapping a heavy tool (Task D) indicates a need for high-contrast visual target markings or tactile dividers around magnet zones on the dark/metallic MVP board.</li>
+              <li><em>Bilateral Handedness:</em> The participant naturally preferred their left (non-dominant) hand for tools on their left and right (dominant) hand for tools on their right, supporting a symmetric bilateral magnet layout.</li>
+            </ol>
+          </li>
+          <li><strong>Limitations &amp; Measurement Gaps:</strong> Interpretation is limited by the single convenience participant (n=1), absence of a pre-defined numerical pass/fail cutoff, and unrecorded stopwatch times during Tasks C and D.</li>
+        </ul>
+
+        <h3>Results</h3>
+        <p>
+          The participant completed all four ergonomic interaction tasks from a supine posture with 0
+          collisions against the board or adjacent tools, yielding an overall usability score of 4.5 /
+          5.0. One-handed removal (4.5 / 5.0) and replacement (5.0 / 5.0) were rated highly
+          intuitive, whereas visibility (4.5 / 5.0) and rapid tool exchanges (4.0 / 5.0) revealed
+          minor friction when reaching for the farthest magnet or locating an unoccupied magnet
+          without direct eye contact.
+        </p>
+
+        <h3>Conclusion</h3>
+        <p>
+          The descriptive ease-of-use criteria were PRELIMINARILY SUPPORTED, demonstrating that
+          one-handed magnetic tool interaction while supine is intuitive, collision-free, and
+          comfortable (4.5 / 5.0 overall rating). At the same time, the observed visibility and reach
+          limitations at the board&rsquo;s periphery confirm that a stationary board alone is
+          insufficient&mdash;validating the inclusion of the MVP&rsquo;s horizontal sliding
+          mechanism, bilateral magnet symmetry, and clear visual magnet indicators.
+        </p>
+
+        <h3>Next Action</h3>
+        <ol>
+          <li><strong>Visual &amp; Tactile Magnet Zone Indexing:</strong> Add high-contrast painted outlines or raised alignment guides around each of the 16 magnet positions on the MVP aluminum board so users can locate open spots quickly during busy-hand or peripheral-vision tool returns.</li>
+          <li><strong>Bilateral Layout &amp; Sliding-Track User Study:</strong> Arrange magnets symmetrically on both the left and right sides of the user&rsquo;s chest centerline, attach the tool pouch, and integrate the horizontal sliding channels, and conduct timed multi-user testing (n&ge;5) that explicitly records busy-hand and back-to-back tool exchange durations.</li>
+        </ol>
+      </section>
+
+      <!-- V&V #3a -->
+      <section class="content-section c6-test-divider" id="vv-3a">
+        <h2>Validation/Verification #3a: Magnetic Plate Retention (Highest-Scoring RPN on FMEA)</h2>
+        <div class="c6-meta-strip">
+          <div class="c6-meta-box">
+            <div class="c6-meta-label">Validation Method</div>
+            <div class="c6-meta-val">Engineering Testing (quantitative static load-retention test) paired with Inspection (pre- and post-test verification of fastener torque, flushness, magnet integrity, and substrate bearing).</div>
+          </div>
+          <div class="c6-meta-box">
