@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | C4 — Minimum Viable Product</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .c4-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .c4-metric-box {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .c4-metric-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .c4-metric-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .c4-metric-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    .c4-table-wrap {
+      margin: 1.15rem 0 1.75rem;
+      overflow-x: auto;
+    }
+
+    .c4-table {
+      min-width: 720px;
+    }
+
+    .c4-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .c4-table td {
+      font-size: 0.91rem;
+      line-height: 1.5;
+      vertical-align: top;
+    }
+
+    .c4-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .c4-subsystem-cell strong {
+      color: #fbbf24;
+      display: block;
+    }
+
+    .c4-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.15rem 0 1.85rem;
+    }
+
+    .c4-ref-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.15rem 1.25rem;
+      background: rgba(20, 23, 29, 0.84);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .c4-ref-card:hover {
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .c4-ref-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      margin-bottom: 0.3rem;
+    }
+
+    .c4-ref-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.05rem;
+      color: #f8fafc;
+    }
+
+    .c4-ref-card p {
+      margin: 0 0 0.85rem;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+
+    .c4-ref-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .c4-conclusion-box {
+      margin: 1.1rem 0 1.5rem;
+      padding: 1.35rem 1.45rem;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(20, 23, 29, 0.92));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-left: 4px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .c4-conclusion-box p {
+      margin: 0 0 0.9rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .c4-conclusion-box p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a class="active" href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Conclusion, Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="final-recommendation.html"><span class="sidebar-code">REC</span><span>Final Recommendation</span></a></li>
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase C &bull; C4</div>
+      <h1>Minimum Viable Product (MVP)</h1>
+      <p class="lead">
+        Production-intent architecture, subsystem material specifications, manufacturing and
+        assembly references, and design readiness conclusions for the LiftTable MVP.
+      </p>
+
+      <div class="c4-metrics-grid">
+        <div class="c4-metric-box">
+          <div class="c4-metric-label">Vertical Travel Envelope</div>
+          <div class="c4-metric-value">12&Prime; &ndash; 55&Prime; (Near 60&Prime;)</div>
+          <div class="c4-metric-sub">Standing tool loading; non-detachable board</div>
+        </div>
+        <div class="c4-metric-box">
+          <div class="c4-metric-label">Overall Footprint</div>
+          <div class="c4-metric-value">45&Prime; &times; 43&Prime;</div>
+          <div class="c4-metric-sub">30&Prime; &times; 12&Prime; captive sliding tool board</div>
+        </div>
+        <div class="c4-metric-box">
+          <div class="c4-metric-label">Actuation &amp; Load</div>
+          <div class="c4-metric-value">Dual 12 V / 400 lb</div>
+          <div class="c4-metric-sub">Hall-synchronized actuators; 25 lb tool load</div>
+        </div>
+        <div class="c4-metric-box">
+          <div class="c4-metric-label">Delivered Unit BOM</div>
+          <div class="c4-metric-value">$272.04 / Unit</div>
+          <div class="c4-metric-sub">Engineered for 11,300 units/yr production</div>
+        </div>
+      </div>
+
+      <!-- MVP Purpose & Scope -->
+      <section class="content-section" id="mvp-purpose-scope">
+        <h2>MVP Purpose &amp; Scope</h2>
+        <p>
+          The Minimum Viable Product (MVP) includes two scissor linkages serving as structural and
+          elevatory support to the Tool Board we intend to create to help users hold their tools as
+          they work underneath their vehicles. The main function of the LiftTable product is to
+          allow users to store their tools at a standing height, lower the apparatus to a height
+          that clears the space underneath their jacked vehicles, and allow them to crawl underneath
+          their vehicle alongside this product such that they can work and get their tools in a
+          matter of seconds. This fully fledged product when produced in mass will allow users to
+          stay focused during their job, reduce the discomfort of losing tools and grabbing tools
+          awkwardly around them, and allow them to work more efficiently. This product is required
+          to meet the constraints set in the Gate Reviews beforehand, with an extra emphasis on the
+          user&rsquo;s ability to quickly grab tools in a supine position and replace them as well.
+        </p>
+        <p>
+          The alpha prototype showcases a lower height device, whereas the MVP will bolster a
+          height of near 60&Prime;, and the board will not have to be detachable from the apparatus
+          as all of the loading and unloading can be done from a standing position.
+        </p>
+      </section>
+
+      <!-- MVP Materials and Components -->
+      <section class="content-section" id="mvp-materials-components">
+        <h2>MVP Materials and Components</h2>
+        <div class="table-wrap c4-table-wrap">
+          <table class="c4-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Intended Material</th>
+                <th>Purchased Component + Specs</th>
+                <th>Selection Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="c4-subsystem-cell">
+                  <strong>Scissor Linkage(s) &amp; Linear Actuator</strong>
+                </td>
+                <td>Aluminum</td>
+                <td>5/16&Prime; Aluminum plate + SKU#: FA-240-S-12-24 (Firgelli Automation)</td>
+                <td>400 lb load capacity for the feedback linear actuator paired with lightweight, high-strength aluminum scissor links.</td>
+              </tr>
+              <tr>
+                <td class="c4-subsystem-cell">
+                  <strong>Mounting Plate + Railing System</strong>
+                </td>
+                <td>Aluminum + Steel</td>
+                <td>&frac12;&Prime; Aluminum Plate (3/16&Prime; pilot cost-down) + LookFox&rsquo;s 1 &frac58;&Prime; Strut Channel</td>
+                <td>The POC supports LookFox&rsquo;s products and they work excellently for this project. Aluminum is a strong, readily available material for mass manufacturing.</td>
+              </tr>
+              <tr>
+                <td class="c4-subsystem-cell">
+                  <strong>Tool Board Subsystem</strong>
+                </td>
+                <td>Aluminum backing + Neodymium Magnets + Canvas Tool Pouch</td>
+                <td>See BOM items 7, 10, &amp; 25 (P-7 1/4&Prime; aluminum board, 16 &times; P-9 magnets, P-14 tool pouch)</td>
+                <td>Aluminum is a strong, durable material and will not become attracted by the magnets, preserving full magnetic pull on steel hand tools.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Engineering Documentation Cross-References -->
+      <section class="content-section" id="mvp-documentation-references">
+        <h2>MVP Engineering Documentation &amp; Manufacturing Plans</h2>
+        <p>
+          Detailed CAD drawings, fabrication routing, assembly procedures, and the full production
+          Bill of Materials for the LiftTable MVP are documented in the Mass Manufacturing portfolio:
+        </p>
+
+        <div class="c4-ref-grid">
+          <a class="c4-ref-card" href="d5-mass-manufacturing.html#part-engineering-drawings">
+            <div>
+              <div class="c4-ref-tag">Reference &bull; Section 5 (2)</div>
+              <h3>Part and Engineering Drawings</h3>
+              <p>Detailed fabrication drawings for the upper mounting plate (P-6), 48-hole tool board (P-7), and slotted strut rail (P-1).</p>
+            </div>
+            <span class="c4-ref-link">View Engineering Drawings &rarr;</span>
+          </a>
+
+          <a class="c4-ref-card" href="d5-mass-manufacturing.html#manufacturing-process-plans">
+            <div>
+              <div class="c4-ref-tag">Reference &bull; Section 5 (3)</div>
+              <h3>Manufacturing Process Plans</h3>
+              <p>In-house waterjet nesting, CNC routing, sawing, drilling, painting, and cycle-time plans for 11,300 annual units.</p>
+            </div>
+            <span class="c4-ref-link">View Process Plans &rarr;</span>
+          </a>
+
+          <a class="c4-ref-card" href="d5-mass-manufacturing.html#assembly-plans">
+            <div>
+              <div class="c4-ref-tag">Reference &bull; Section 5 (4)</div>
+              <h3>Assembly Plan</h3>
+              <p>Exploded view callout key, joining methods, Operations 6&ndash;18 build sequence, inspection protocol, and packaging steps.</p>
+            </div>
+            <span class="c4-ref-link">View Assembly Plan &rarr;</span>
+          </a>
+
+          <a class="c4-ref-card" href="d5-mass-manufacturing.html#production-bill-of-materials">
+            <div>
+              <div class="c4-ref-tag">Reference &bull; Section 5 (5)</div>
+              <h3>Preliminary MVP Bill of Materials</h3>
+              <p>Complete 23-component and 22-hardware production BOM ($272.04 delivered material cost per LiftTable) with supplier lead times.</p>
+            </div>
+            <span class="c4-ref-link">View Production BOM &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- MVP Design Conclusions -->
+      <section class="content-section" id="mvp-design-conclusions">
+        <h2>MVP Design Conclusions</h2>
+        <div class="c4-conclusion-box">
+          <p>
+            The LiftTable Minimum Viable Product (MVP) successfully transitions our validated
+            proof-of-concept subsystems into a cohesive, production-intent assembly engineered for
+            high-volume manufacturing ($272.04 delivered BOM cost across 11,300 annual units).
+            Expanding the dual synchronized scissor mechanism to a 12-to-55 inch (near 60-inch)
+            vertical range eliminates the need for a detachable tool board&mdash;allowing users to
+            load and organize up to 25 lb of tools at an ergonomic standing height before lowering
+            the unit beneath a jack-stand vehicle for sub-2-second supine retrieval. Standardizing on
+            6061-T6 aluminum plate and standard slotted strut profiles enables die-free waterjet
+            and CNC fabrication, while dual Hall-feedback actuators, eight locking casters, and 16
+            through-bolted neodymium magnets address the primary stability and retention hazards
+            identified in FMEA.
+          </p>
+          <p>
+            Before releasing capital for full-rate production tooling, a physical pilot build is
+            required to verify four critical MVP design interfaces: (1) bending stiffness and
+            hanger fastener retention on the cost-reduced 3/16-inch common upper platform compared
+            to the 1/2-inch CAD baseline, (2) synchronized lift capacity and lower-guide lock-pin
+            engagement near the collapsed position under asymmetric tool loads, (3) positive trolley
+            containment at the rail end stops when the loaded board is fully extended, and (4)
+            dynamic magnetic retention across curved, chrome-plated automotive tools. Completing
+            these pilot verification checks will finalize fastener torque specifications, operating
+            limits, and assembly work instructions for commercial launch.
+          </p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
