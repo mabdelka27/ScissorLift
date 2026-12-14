@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D2 — Business Opportunity</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d2-table-wrap {
+      margin: 1.25rem 0 1.85rem;
+      overflow-x: auto;
+    }
+
+    .d2-table {
+      min-width: 720px;
+    }
+
+    .d2-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .d2-table td {
+      vertical-align: top;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .d2-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .d2-lead-cell strong {
+      color: #fbbf24;
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .d2-embed-card {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d2-embed-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d2-embed-card img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a class="active" href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D2</div>
+      <h1>Business Opportunity</h1>
+      <p class="lead">
+        Target market, customer problem evidence, market-sizing screening estimates, competitive
+        positioning, market-entry approach, and commercial assessment for LiftTable.
+      </p>
+
+      <section class="content-section" id="customer-problem-target-market">
+        <h2>Customer Problem and Target Market</h2>
+        <p>
+          LiftTable is intended for automotive do-it-yourselfers who perform maintenance and
+          repairs beneath their own vehicles in home garages and driveways. These customers are
+          typically both the users and purchasers of the product. They value self-reliance and cost
+          savings, but must work within limited space while keeping tools and small hardware
+          organized.
+        </p>
+        <p>
+          Before beginning a repair, users often gather the tools they expect to need. Once
+          underneath the vehicle, however, they may discover that a different socket, wrench, or
+          other item is outside their reach. Retrieving it can require them to leave their working
+          position, interrupt the task, and reposition themselves beneath the vehicle. Small parts
+          can also become mixed together or scattered across the floor.
+        </p>
+        <p>
+          The opportunity is to provide an organized, accessible set of tools within the working
+          area. LiftTable is designed to address this need through a movable magnetic tool board
+          that users can bring toward themselves and slide away when they need access to the
+          vehicle. Its principal intended benefit is fewer tool-retrieval interruptions, supported
+          by improved visibility and organization. The system is used alongside appropriate
+          vehicle-support equipment.
+        </p>
+      </section>
+
+      <section class="content-section" id="evidence-of-need">
+        <h2>Evidence of the Need</h2>
+        <p>
+          The team&rsquo;s preliminary survey and interviews identified workflow interruptions and
+          organization as recurring concerns. Among the 24 survey respondents, 75% identified lost
+          time as an inconvenience when leaving a working position, 54.2% identified loss of focus,
+          and 66.7% reported that small parts become mixed together or disorganized. Respondents
+          ranked easy reach, minimal setup effort, and limited interference with movement among their
+          most important product characteristics.
+        </p>
+        <p>
+          The survey included people who work on vehicles at home and individuals with
+          automotive-shop experience. It was a small, nonrepresentative sample, so the results
+          provide directional evidence of a customer problem, rather than a reliable estimate of
+          national demand or willingness to purchase LiftTable. The team&rsquo;s interviews also
+          described improvised methods, including trays, pockets, and other nearby storage, for
+          managing tools and parts in confined spaces. For more information regarding our survey
+          responses, please visit A2: Market Research.
+        </p>
+        <p>
+          Broader market research also suggests a meaningful automotive DIY community. The Federal
+          Highway Administration reported approximately 259 million registered light-duty vehicles in
+          the United States in 2023. Separately, Circana reported that U.S. automotive hand-tool
+          sales revenue grew 3.2% in the 12 months ending March 2026. These figures indicate the
+          scale of vehicle ownership and interest in DIY maintenance; they do not measure demand
+          for LiftTable specifically.
+        </p>
+      </section>
+
+      <section class="content-section" id="market-size-potential">
+        <h2>Market Size and Potential Opportunity</h2>
+        <p>
+          The team used the driver population and two published measures of DIY activity to estimate
+          the number of people who might work under a vehicle. The Product Definition and Market
+          Analysis covers the survey methods, interviews, QFD, market sizing and competing products.
+        </p>
+
+        <div class="table-wrap d2-table-wrap">
+          <table class="d2-table">
+            <thead>
+              <tr>
+                <th>Market-Sizing Step</th>
+                <th>Preliminary Estimate</th>
+                <th>Basis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="d2-lead-cell"><strong>U.S. licensed drivers</strong></td>
+                <td>237.66 million</td>
+                <td>2023 Federal Highway Administration data</td>
+              </tr>
+              <tr>
+                <td class="d2-lead-cell"><strong>Broad automotive DIY market</strong></td>
+                <td>16.64 million</td>
+                <td>Drivers &times; 7% DIY assumption</td>
+              </tr>
+              <tr>
+                <td class="d2-lead-cell"><strong>Relevant under-vehicle DIY market</strong></td>
+                <td>6.99 million</td>
+                <td>Broad DIY estimate &times; 42% performing selected fluid-change activities</td>
+              </tr>
+              <tr>
+                <td class="d2-lead-cell"><strong>Michigan under-vehicle DIY market</strong></td>
+                <td>~226,800</td>
+                <td>Michigan licensed drivers &times; the same 7% and 42% assumptions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          The 7% is drawn from a YouGov finding about car owners who take a DIY approach to repairs
+          and maintenance. The 42% comes from research reporting DIY participation in oil,
+          transmission-fluid, or brake-fluid changes.
+        </p>
+        <p>
+          These are rough screening estimates, not a measured count of LiftTable buyers. Applying a
+          car-owner percentage to licensed drivers mixes populations, and not every fluid-change task
+          requires working beneath a vehicle. The estimate also does not establish whether customers
+          would have sufficient space, need the product, or be willing to purchase it.
+        </p>
+        <p>
+          Selling 11,300 units a year would require about 5% of the estimated Michigan segment or
+          0.16% of the national segment each year. Those percentages describe the reach required to
+          meet the forecast. The survey did not measure how many people would spend $450 plus
+          shipping on a tool organizer, especially if they already own a tray, pouch or rolling
+          chest.
+        </p>
+      </section>
+
+      <section class="content-section" id="competitive-landscape-positioning">
+        <h2>Competitive Landscape and Positioning</h2>
+        <p>
+          Automotive DIYers use a variety of products and workarounds to keep tools and small
+          hardware organized during vehicle maintenance. These range from placing tools on the floor
+          or a baking sheet to using portable organizers, magnetic trays, tool pouches, rolling
+          storage, and creepers with built-in compartments. Each offers a different balance of
+          organization, accessibility, capacity, and convenience.
+        </p>
+        <p>
+          The positioning chart compares these alternatives using two attributes: ease of use and
+          tool-retrieval time. These attributes reflect the customer needs identified in the
+          team&rsquo;s preliminary research, particularly the desire to keep tools accessible without
+          adding excessive setup effort or interrupting the repair process.
+        </p>
+
+        <div class="d2-embed-card">
+          <h3>Competitive Positioning Chart</h3>
+          <!-- [INSERT POSITIONING-CHART] -->
+          <img src="assets/positioning-chart.png" alt="LiftTable Competitive Positioning Chart" />
+        </div>
+
+        <p>
+          The chart positions LiftTable toward the upper-right corner, representing the team&rsquo;s
+          goal of providing a product that is easy to use and allows users to retrieve tools
+          quickly. Portable organizers and magnetic trays provide organization, while creeper-mounted
+          trays and built-in compartments bring selected tools closer to the user. Tool pouches also
+          offer portable access, though their capacity may be limited. Rolling chests, caddies, and
+          stackable bins offer greater storage capacity, but their accessibility depends on where they
+          are positioned.
+        </p>
+        <p>
+          The table below summarizes the benefits and limitations of each alternative shown in the
+          positioning chart.
+        </p>
+
+        <div class="d2-embed-card">
+          <h3>Alternative Benefits &amp; Key Limitations</h3>
+          <!-- [INSERT KEY-LIMITATION] -->
+          <p><em>Insert key benefits and limitations table/summary here.</em></p>
+        </div>
+
+        <p>
+          LiftTable&rsquo;s intended niche is a freestanding tool-access system designed for
+          under-vehicle work. Its adjustable lifts position the magnetic tool board during setup,
+          and the sliding carrier allows users to pull tools toward themselves or move the board
+          aside. This combination is intended to keep tools visible and within reach while preserving
+          access to the repair area.
+        </p>
+        <p>
+          The positions shown in the chart represent the team&rsquo;s qualitative assessment.
+          LiftTable&rsquo;s placement is its intended position, and retrieval times and ease of use
+          have not been compared across all alternatives through standardized testing. Side-by-side
+          testing and customer feedback are needed to determine whether LiftTable provides enough
+          improvement to justify its setup, complexity, and price.
+        </p>
+      </section>
+
+      <section class="content-section" id="stakeholders-market-entry">
+        <h2>Stakeholders and Market Entry</h2>
+        <p>
+          The primary stakeholders are automotive DIYers, who would use and purchase LiftTable, and
+          the venture responsible for designing, producing, selling, and supporting it. Component
+          suppliers and manufacturing personnel affect availability, quality, and cost. Retailers and
+          distributors could provide access to customers as the product develops, while testing
+          organizations and users can help identify safety and usability issues.
+        </p>
+        <p>
+          The proposed market-entry approach is to begin with direct online sales to automotive
+          DIYers, using demonstrations and customer feedback to explain and evaluate the
+          product&rsquo;s benefits. Initial outreach could focus on Michigan, where the team can more
+          readily conduct user testing and collect feedback. If demand and production readiness are
+          demonstrated, the venture could consider expanding through online marketplaces and
+          automotive-tool retailers.
+        </p>
+        <p>
+          A Michigan pilot would compare a complete repair using LiftTable with the same job using
+          each participant&rsquo;s usual storage. We would record setup time, trips out from under
+          the vehicle, dropped items and clearance issues. Showing the full delivered price before
+          taking a paid order lets us measure how much of the stated interest turns into sales.
+        </p>
+      </section>
+
+      <section class="content-section" id="opportunity-assessment">
+        <h2>Opportunity Assessment</h2>
+        <p>
+          At $450, meeting the national sales target would generate $5.085 million in annual
+          revenue. The commercial question is whether easier access saves enough time over a full
+          repair to justify the price, setup effort and storage space. A trial that measures
+          retrieval alone could miss the time spent loading and positioning the board.
+        </p>
+        <p>
+          We recommend a pilot for continued development and validation. Full production depends on
+          safe tool retention and support, a measurable benefit over common alternatives, paid demand
+          at the delivered price and a production run that meets the cost and capacity targets in the
+          Cost Model and Financial Forecast.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
