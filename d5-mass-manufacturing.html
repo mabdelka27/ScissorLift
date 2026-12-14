@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D5 — Mass Manufacturing</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d5-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .d5-metric-box {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d5-metric-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .d5-metric-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .d5-metric-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    .d5-embed-card {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d5-embed-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d5-embed-card img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .d5-callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.55rem 1.1rem;
+      margin: 1.1rem 0 1.65rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .d5-callout-item {
+      display: flex;
+      gap: 0.55rem;
+      align-items: baseline;
+    }
+
+    .d5-callout-num {
+      font-weight: 700;
+      color: #fbbf24;
+      min-width: 1.85rem;
+    }
+
+    .d5-sheet-wrap {
+      margin: 1.2rem 0 1.75rem;
+      padding: 0.75rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .d5-sheet-wrap iframe {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: 520px;
+      border: 0;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+
+    .d5-refs {
+      margin: 1rem 0 0;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .d5-refs li {
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a class="active" href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D5</div>
+      <h1>Mass Manufacturing</h1>
+      <p class="lead">
+        LiftTable MVP &mdash; Master Design &amp; Manufacturing Portfolio covering production-intent
+        design, engineering drawings, fabrication plans, assembly sequence, BOM, plant layout,
+        quality control, safety, and pre-launch feasibility.
+      </p>
+
+      <div class="d5-metrics-grid">
+        <div class="d5-metric-box">
+          <div class="d5-metric-label">Annual Target / Capacity</div>
+          <div class="d5-metric-value">11,300 / 11,475</div>
+          <div class="d5-metric-sub">1 shift (9 hr &times; 250 d) @ 85% uptime</div>
+        </div>
+        <div class="d5-metric-box">
+          <div class="d5-metric-label">Equipment &amp; Tooling</div>
+          <div class="d5-metric-value">$198,729.64</div>
+          <div class="d5-metric-sub">4 waterjets ($144k), CNC, saw, presses, paint</div>
+        </div>
+        <div class="d5-metric-box">
+          <div class="d5-metric-label">Plant &amp; Staffing</div>
+          <div class="d5-metric-value">9,000 ft&sup2; / 12 Staff</div>
+          <div class="d5-metric-sub">7,600 ft&sup2; factory + 5,000 ft&sup2; production</div>
+        </div>
+        <div class="d5-metric-box">
+          <div class="d5-metric-label">Kit &amp; Assembly Time</div>
+          <div class="d5-metric-value">87m 50s / 50m</div>
+          <div class="d5-metric-sub">40m assembly + 8m inspect + 2m pack</div>
+        </div>
+      </div>
+
+      <!-- (1) Production-Intent Design -->
+      <section class="content-section" id="production-intent-design">
+        <h2>(1) Production-Intent Design</h2>
+        <p>
+          The proof of concept (POC) used purchased electric lifts to demonstrate the tool-access
+          concept within the course budget. For the minimum viable product (MVP), the team would
+          manufacture both scissor mechanisms in-house. Each side uses four aluminum links, upper and
+          lower roller guides, and a purchased feedback actuator. For the pilot, a single 3/16-inch
+          aluminum plate spans the two sides and provides mounting points for the tool rails.
+        </p>
+        <p>
+          The aluminum Tool-Holder board rides on two trolleys, one in each rail. The user pulls the
+          captive board forward to reach the tools and slides it back to clear the repair area.
+          Because the MVP raises up to 55 inches, users can bring the board directly to ergonomic
+          working height and attach compatible tools magnetically without removing or carrying the
+          board. Sixteen magnets hold compatible tools against the underside, and a fabric pouch holds
+          small items. Eight locking casters let the user position LiftTable under a vehicle that is
+          already independently supported. The MVP assembly and exploded views appear in Section (4)
+          Assembly Plans.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>MVP CAD Assembly Drawing</h3>
+          <!-- [CAD-DRAWING] -->
+          <img src="assets/cad-drawing.png" alt="LiftTable MVP CAD Drawing" />
+        </div>
+
+        <h3>Overall Dimensions</h3>
+        <div class="d5-embed-card">
+          <h3>Overall Envelope Dimensions</h3>
+          <!-- [OVER-DIM] -->
+          <img src="assets/over-dim.png" alt="LiftTable Overall Dimensions" />
+        </div>
+        <p>
+          The MVP measures 45 inches front to back and 43 inches across. Its overall height ranges
+          from 12 inches fully lowered to 55 inches fully raised. These are the outside dimensions
+          of the assembly. The board rides below the platform, so the clearance beneath a loaded
+          board also depends on the hangers, trolleys, and tools. The 30 &times; 12 inch board spans
+          two 45-inch rails that run front to back.
+        </p>
+
+        <h3>Major Materials and Components</h3>
+        <div class="d5-embed-card">
+          <h3>Major Materials and Components</h3>
+          <!-- [MAJOR-MATS] -->
+          <img src="assets/major-mats.png" alt="LiftTable Major Materials and Components" />
+        </div>
+
+        <h3>Production-Intent Features and Interfaces</h3>
+        <p>
+          <strong>Powered height adjustment.</strong> A single wireless remote commands both 12 V
+          actuators (P-3). Each actuator sends Hall sensor pulses to a common controller (P-16).
+          Comparing the two signals allows the controller to adjust relative travel when one side
+          moves faster.
+        </p>
+        <p>
+          The team selected feedback because one command can move two unloaded lifts together while an
+          uneven tool load can still cause one side to lag. Production testing must compare the
+          heights of the two rails under asymmetric loads and check the response to a jam or a lost
+          feedback signal. The actuator stroke alone cannot establish vertical travel or lifting
+          capacity. Both depend on the pivot and bracket geometry, particularly near the closed
+          position.
+        </p>
+        <p>
+          During setup, adjust the lifts to the desired height, check that the mounting points are
+          level, and verify smooth travel of the captive tool-holder board along the rails. The
+          proposed design uses a removable pin in each lower guide to restrain the mechanism at a
+          working height. The pin holes, load path, and retention require testing before anyone works
+          beneath the board.
+        </p>
+        <p>
+          <strong>Shared external power.</strong> One grounded input cord (P-18) feeds a common 12 V
+          DC supply (P-17). The controller, supply, and terminations share an enclosure (P-19) with a
+          strain relief (P-23). Each motor branch has its own fuse holder and fuse (P-21 and P-22).
+          The 30 A supply is a costing assumption. Final selection depends on simultaneous starting
+          current, wiring protection, and enclosure temperature.
+        </p>
+        <p>
+          <strong>Sliding, captive tool-holder board.</strong> Four hangers support two slotted steel
+          rails. Because the lift raises up to 55 inches, users can bring the board directly to
+          ergonomic working height and attach tools magnetically on the spot&mdash;eliminating the
+          need to remove or carry a loaded board. The underside pull moves the board smoothly along
+          the rails for tool access, while positive end stops/caps (P-13) keep both trolleys
+          permanently captive in the rails during operation. The pilot must show that the end
+          treatment reliably retains a moving, loaded trolley or establish the need for a separate
+          positive stop.
+        </p>
+        <p>
+          <strong>Mobility and working position.</strong> Four locking swivel casters on each side let
+          the user roll the unit into place. The open space between the lift mechanisms accommodates
+          the user, who faces along the direction of board travel. All eight brakes must hold during
+          the stability test with the board fully extended.
+        </p>
+        <p>
+          <strong>Fastened interfaces.</strong> Through-bolts secure the rail hangers to the common
+          platform and the trolleys to the tool board. Each lift has an upper guide attached to the
+          platform and a lower guide attached to the base. Retained pins allow the links and rollers
+          to rotate. The pilot must establish how much the platform deflects at the hangers and
+          whether the guide fasteners stay tight under repeated loading.
+        </p>
+
+        <h3>Safety and Accessibility Features</h3>
+        <p>
+          The design separates vertical adjustment from the manual movement used to retrieve tools.
+          The following features address mobility, reach, and retention:
+        </p>
+        <ul>
+          <li>Locking casters allow a user to position the assembly and then secure both sides against rolling.</li>
+          <li>Rail stops must keep both trolleys permanently captive throughout use. The snap-in caps in the cost model are candidates for this function, subject to positive retention verification.</li>
+          <li>Through-bolts, nuts, and washers distribute loads at the rail and trolley attachments and permit replacement of worn parts.</li>
+          <li>Magnetic retention and a tool pouch provide separate locations for compatible hand tools and small loose items.</li>
+          <li>Powered height adjustment and manual sliding let users set a reachable height before working and move the board without cycling the lifts overhead.</li>
+          <li>Raising the platform up to 55 inches brings the captive tool-holder board directly to comfortable working height, allowing users to attach and organize tools magnetically without lifting, carrying, or reinserting a heavy board.</li>
+        </ul>
+        <p>
+          The square-bar stops set the minimum closed height only. The proposed guide pins serve a
+          separate purpose at working height. Before release, the team must verify pin strength, tool
+          retention, platform stability, pinch-point protection, and the response to a power or
+          control failure. LiftTable carries tools only, and it does not support the vehicle or
+          replace appropriate vehicle-support equipment.
+        </p>
+
+        <h3>Critical Dimensions and Tolerances</h3>
+        <p>
+          The critical dimensions follow the load path from the base to the tool board. The lower
+          pivot centers and guide locations control the travel of each lift. A mismatch between left
+          and right link lengths, hole centers, or bracket locations can tilt the platform even when
+          both actuators extend by the same amount. A common fixture should locate matching parts
+          from the same reference edges.
+        </p>
+        <p>
+          Rail spacing must match the trolley mounting pattern on the board. Check the center
+          distance at both ends, compare rail heights, and pass a reference board through the full
+          travel. This functional check catches binding caused by accumulated errors in the platform,
+          hangers, and trolley holes.
+        </p>
+        <p>
+          Clearance holes simplify general through-bolted joints. Pivot fits, roller clearance, and
+          the proposed lock-pin holes need separate controls because the parts must move freely and
+          engage without forcing. Set acceptance limits from measured mating parts and loaded tests.
+          Measure plate flatness before mounting the guides and repeat the rail checks after
+          tightening.
+        </p>
+      </section>
+
+      <!-- (2) Part & Engineering Drawings -->
+      <section class="content-section" id="part-engineering-drawings">
+        <h2>(2) Part &amp; Engineering Drawings</h2>
+
+        <div class="d5-embed-card">
+          <h3>Upper Plate Drawing</h3>
+          <!-- [UPPER-PLATE] -->
+          <img src="assets/upper-plate.png" alt="Upper Plate Engineering Drawing" />
+        </div>
+
+        <div class="d5-embed-card">
+          <h3>Tool Board Drawing</h3>
+          <!-- [BOARD-TOOL] -->
+          <img src="assets/board-tool.png" alt="Tool Board Engineering Drawing" />
+        </div>
+
+        <div class="d5-embed-card">
+          <h3>Slotted Strut Rail Drawing</h3>
+          <!-- [SLOTTED-STRUT] -->
+          <img src="assets/slotted-strut.png" alt="Slotted Strut Rail Engineering Drawing" />
+        </div>
+      </section>
+
+      <!-- (3) Manufacturing Process Plans -->
+      <section class="content-section" id="manufacturing-process-plans">
+        <h2>(3) Manufacturing Process Plans</h2>
+        <p>
+          The LiftTable cost model lists seven items fabricated in-house. At 11,300 finished
+          LiftTables per year, the plant must produce 90,400 links, 67,800 rail and guide sections,
+          22,600 minimum-height stops, 11,300 lower support sets, 11,300 upper platforms, and 11,300
+          tool boards.
+        </p>
+        <p>
+          The MVP part numbers below supersede the earlier numbers in the headings. Standard
+          profiles need only sawing and hole preparation. Abrasive waterjets can produce both
+          contoured links and rectangular blanks without dedicated dies. The CNC router locates the
+          lower pivots, and two drill presses handle the repeated hole patterns. These processes
+          allow the team to revise the geometry during pilot production without replacing a set of
+          stamping dies.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Fabricated Items Overview</h3>
+          <!-- [FABRICATED-ITEM] -->
+          <img src="assets/fabricated-item.png" alt="LiftTable Fabricated Items" />
+        </div>
+
+        <h3>Part #6 &mdash; Lift Spacer (Superseded by P-5 &amp; P-6)</h3>
+        <p>
+          The MVP replaces the separate lift spacer with a common upper platform (P-6) and machined
+          lower supports (P-5). One 50 &times; 5 &times; 0.75-inch blank provides two 45-inch lower
+          bars and four 8-inch crossbars. Eight scissor links (P-4) start as 37.01 &times; 1.574
+          inch blanks from 5/16-inch plate. Both parts use 6061-T651 aluminum.
+        </p>
+        <p>
+          In Operation 1, two operators tend four waterjets. Cut the link profiles and pivot
+          openings, base blanks, tool boards, and upper platforms in separate batches. One kit uses
+          an estimated 2,270 seconds of jet time. In Operation 2, one operator fixtures the P-5
+          blank, machines the six bars, drills two 0.422-inch through-holes in each, and deburrs the
+          edges. Allow 480 seconds per set. Check hole spacing from center to center in the base
+          fixture. The long bars require 43.92 inches and the short bars 6.92 inches. Compare the
+          pivots on matched links, gauge the bores, and inspect the cut faces for taper or burrs. An
+          error in the position of a pivot can twist the platform even when the actuators travel equal
+          distances.
+        </p>
+
+        <h3>Part #3 &mdash; Guide Rails</h3>
+        <p>
+          Each LiftTable needs two 45-inch slotted steel rails (P-1) for the tool board and four
+          45-inch aluminum U-channels (P-11) for the scissor rollers. Annual demand is 22,600 rails
+          and 45,200 guides. Buying the 41 &times; 41 mm rail profile and 1 &times; 1 &times; 0.25
+          inch guide profile leaves the plant to control length, hole location, and end finish.
+        </p>
+        <p>
+          In Operation 5, one saw operator supports the long stock and uses length stops to cut two
+          rails, four guides, and two minimum-height stop blanks (P-12). The 480-second allowance
+          includes setup, stock handling, cutting, and finishing. Deburr the ends, check squareness,
+          and pass a reference trolley or roller through each matching profile. Each 5.8 m rail and 6
+          m guide length yields five pieces. Annual demand requires 4,520 rail lengths and 9,040
+          guide lengths. The two minimum-height stops start as 10-inch blanks of 1.25-inch square
+          aluminum bar. At 23 blanks per 6 m bar, 983 bars cover 22,600 stops. Match the final stop
+          heights so both sides settle evenly when closed.
+        </p>
+
+        <h3>Part #9 &mdash; Tool-Board Baseplate</h3>
+        <p>
+          Each unit uses one 30 &times; 12 &times; 0.25-inch 6061-T651 aluminum board (P-7). Annual
+          demand is 11,300 boards. The 48-hole pattern includes 32 holes at 0.125 inch, eight at
+          0.203 inch, four at 0.250 inch, and four at 0.562 inch. The trolley holes establish how
+          the board sits between the tracks.
+        </p>
+        <p>
+          After waterjet cutting, the operator at drill press 1 locates the board against two fixture
+          edges, clamps it, and drills by diameter to minimize bit changes. Deburr both faces and
+          check the first article against the hole pattern, including the trolley mounting centers.
+          Only the tool board receives black paint. The painter cleans and prepares the aluminum, coats
+          both faces and edges, and transfers it to a ventilated drying area. Operation 3 allows 480
+          seconds for 48 holes and 120 seconds for setup, indexing, bit changes, and deburring.
+          Operation 4 allows 300 seconds for preparation and spraying. Verify coverage, clean mounting
+          faces, and open holes before assembly. The cycle estimate assumes boards can dry off the
+          line.
+        </p>
+
+        <h3>Part #10 &mdash; Mounting Plate</h3>
+        <p>
+          The MVP uses one common upper platform (P-6) in place of the two mounting plates. The pilot
+          calls for a 45 &times; 34.20-inch solid 6061-T6 aluminum plate, 3/16 inch (4.76 mm) thick.
+          The 1/2-inch plate shown in CAD is the comparison case. Using the same sheet layout, the
+          pilot plate costs an estimated $32.33 delivered, compared with $86.21 for the thicker
+          plate. Annual demand is 11,300 platforms.
+        </p>
+        <p>
+          Waterjet the platform in Operation 1 and deburr its edges. One operator handles Operations
+          6 and 7. Locate the platform and four P-11 channels against their fixture stops, drill the
+          mounting patterns, and clear burrs from the holes (240 seconds). Fit the upper guides to
+          the platform and the lower guides to the machined base supports (360 seconds). Check plate
+          flatness and guide spacing at both ends. During the pilot, measure deflection with the board
+          centered and fully extended, then check for permanent deformation after unloading. Inspect
+          the hanger holes and guide attachments after repeated travel. The cost advantage depends on
+          the thinner plate maintaining alignment under load without additional reinforcement.
+        </p>
+
+        <h3>Cycle Time, Staffing, and Material Yield</h3>
+        <div class="d5-embed-card">
+          <h3>Station Work &amp; Cycle Time Breakdown</h3>
+          <!-- [STATION-WORK] -->
+          <img src="assets/station-work.png" alt="LiftTable Station Work Breakdown" />
+        </div>
+
+        <p>
+          One jet requires 37 minutes 50 seconds of cutting and handling time per kit. The model
+          assumes four staggered machines release a kit every 567.5 seconds on average. The 48-hole
+          board and several shared workstations each require 600 seconds. This sets the line cycle at
+          10 minutes, compared with 609.3 seconds of available production time per unit at the
+          planned volume and uptime.
+        </p>
+        <p>
+          The team budgets one nine-hour shift, five days per week for 50 weeks, with 12 operators.
+          The model projects that 2,250 scheduled hours would yield 13,500 units at uninterrupted
+          operation or 11,475 at 85% uptime. The 175-unit margin leaves little room for delays
+          beyond the downtime allowance.
+        </p>
+        <p>
+          The cut plan allows 1/8 inch between cuts and 1/4 inch of edge trim per side. A
+          1,250 &times; 2,850 mm sheet yields 84 links in a 28 &times; 3 layout. A
+          1,330 &times; 2,580 mm plate yields 20 lower support blanks in a 10 &times; 2 layout. Three
+          upper platforms fit on a 1,170 &times; 2,670 mm sheet. A 1,250 &times; 3,100 mm plate
+          yields 16 tool boards in a 4 &times; 4 layout.
+        </p>
+        <p>
+          Rounded to whole stock, the plant needs 1,077 link sheets, 565 support plates, 3,767
+          platform sheets and 707 board plates. These supply 90,468 links, 11,300 base sets, 11,301
+          platforms and 11,312 boards. Rails, guides and support sets each cover exactly 11,300
+          units. The model includes cutting losses and whole-stock rounding, with no separate
+          allowance for rejected parts.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Sheet &amp; Plate Cutting Layouts</h3>
+          <!-- [SHEET-CUTTING] -->
+          <img src="assets/sheet-cutting.png" alt="LiftTable Sheet Cutting Plan" />
+        </div>
+      </section>
+
+      <!-- (4) Assembly Plans -->
+      <section class="content-section" id="assembly-plans">
+        <h2>(4) Assembly Plans</h2>
+        <p>
+          The MVP assembly team equips the upper platform and two powered scissor mechanisms while a
+          separate operator prepares the Tool-Holder board. The board enters the rails after the
+          platform and controls are in place. The LiftTable cost model allows 40 minutes from
+          platform drilling through board installation and another 10 minutes for inspection and
+          packing.
+        </p>
+
+        <h3>Assembly Drawing and Exploded View</h3>
+        <p>
+          The complete assembly measures 45 inches along the rails and 43 inches across the lifts,
+          with an overall height of 12 to 55 inches. The assembly view establishes the relative
+          positions of the lower bars, two sets of links, and common platform. Use the pilot
+          specification of 3/16-inch solid aluminum for P-6. The 1/2-inch CAD plate serves only as a
+          comparison.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>MVP Assembly View</h3>
+          <!-- [MVP-LIFTABLE] -->
+          <img src="assets/mvp-lifttable.png" alt="LiftTable MVP Assembly View" />
+        </div>
+
+        <p>
+          The main interfaces are the fixed pivots and guided rollers at the ends of each scissor
+          mechanism, the actuator brackets, and the rail hangers under the platform. The two end
+          trolleys carry the captive Tool-Holder board with the magnets, pouch, and pull facing
+          down. The production BOM gives each component a P-number and each mounting hardware item an
+          H-number.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Exploded View Drawing</h3>
+          <!-- [LIFTTABLE-MVP] -->
+          <img src="assets/lifttable-mvp.png" alt="LiftTable MVP Exploded View" />
+        </div>
+
+        <div class="d5-callout-grid" aria-label="Exploded View Callout Key">
+          <div class="d5-callout-item"><span class="d5-callout-num">1</span><span>Slotted strut rail (P-1)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">2</span><span>Rail hanger bracket (H-1)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">3</span><span>&frac12;-inch rail and trolley bolt (H-8)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">4</span><span>&frac12;-inch washer (H-9)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">5</span><span>&frac12;-inch nut (H-10)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">6</span><span>Hoist trolley (P-2)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">7</span><span>Tool magnet (P-9)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">8a</span><span>M3 magnet screw (H-12)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">8b</span><span>M3 magnet nut (H-13)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">9</span><span>Tool board pull handle (P-15)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">10</span><span>Tool pouch (P-14)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">11</span><span>Tool board (P-7)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">12</span><span>Solid upper mounting plate (P-6)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">13</span><span>Locking caster (P-8)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">14</span><span>Aluminum lower support (P-5)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">15</span><span>Roller guide channel (P-11)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">16</span><span>Minimum-height stop (P-12)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">17</span><span>Scissor link (P-4)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">18</span><span>Clevis pins (H-4 at links, H-5 at fixed ends, H-6 at rollers)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">19</span><span>Guide roller (P-10)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">20</span><span>Short actuator bracket (H-3)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">21</span><span>Long actuator bracket (H-2)</span></div>
+          <div class="d5-callout-item"><span class="d5-callout-num">22</span><span>Connecting rod (P-5, included in the base support set)</span></div>
+        </div>
+
+        <h3>Joining and Fastening Methods</h3>
+        <p>
+          Each rail hanger and each trolley uses two H-8 bolts, with an H-9 washer on each face and
+          an H-10 nut per bolt. Pins with retaining rings join the links and locate the rollers. The
+          actuator brackets use through-fasteners and separate pivot pins. The $5 H-22 allowance per
+          LiftTable covers the fasteners for mounting the guide channels to the platform and bases.
+          The pilot build must establish joint details, fastener grades, and tightening torques
+          before production release.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Joint &amp; Fastening Details</h3>
+          <!-- [JOINT-FEATURE] -->
+          <img src="assets/joint-feature.png" alt="LiftTable Joint and Fastening Features" />
+        </div>
+
+        <p>
+          Assembly uses locating fixtures, a drill press, powered drivers, matching sockets, backup
+          wrenches, and a calibrated torque tool. A straightedge, spacing gauge, and reference pins
+          check guide and rail alignment. The electrical bench requires the control supplier&rsquo;s
+          wiring diagram and connector tools. Final inspection uses a supported test fixture, test
+          load, and electrical test equipment.
+        </p>
+
+        <h3>Assembly Sequence</h3>
+        <p>
+          The bold step labels describe the earlier assembly. Use the MVP operation numbers and
+          times immediately following each label for the current build. Here, front means the factory
+          board-insertion end. Keep power disconnected, secure the bases on a level fixture, and
+          independently support the platform during assembly. Follow the pilot drawings for hole
+          locations, joint hardware, and tightening sequence.
+        </p>
+
+        <h4>Lift and Rail Assembly (Operations 6&ndash;9)</h4>
+        <ul>
+          <li><strong>6. Attach the mounting plates (MVP Operations 6&ndash;7 &mdash; 10 minutes):</strong> On T2, clamp the P-6 platform and P-11 guides in their drilling fixtures. Drill and deburr the mounting holes and the proposed lower-guide locking holes (240 seconds). On T3, attach two upper guides to the platform first, then one lower guide to each machined P-5 base with H-22 hardware (360 seconds). Check that fasteners clear the roller paths.</li>
+          <li><strong>7. Install the rails and rear stops (MVP Operations 8&ndash;9 &mdash; 10 minutes):</strong> On T4, secure two H-1 hangers per P-1 rail to the platform with H-8 through H-10 hardware. Seat both rails with their slots facing the trolleys and secure the aligned upper guides (180 seconds). On T5, install four P-8 casters per base with H-11 nuts. Lock all wheels, fit one P-12 stop per side, then secure the lower guides and check equal stop height (420 seconds).</li>
+        </ul>
+
+        <h4>Tool-Board Assembly (Operations 10&ndash;11 &mdash; 9 minutes, in parallel with platform/lift work)</h4>
+        <ul>
+          <li><strong>8. Install the magnets and pouch (MVP Operation 10 &mdash; 300 seconds):</strong> Place the cured P-7 board tool-face up on T6. Seat all 16 P-9 magnets, each with two M3 flat-head screws (H-12) and two nuts (H-13). Attach the P-14 pouch with four H-14 through-bolts and H-16 nuts, placing one H-15 washer against the fabric at each hole. Check that the pouch opens freely and the magnets lie flat.</li>
+          <li><strong>9. Install the trolleys and handles (MVP Operation 11 &mdash; 240 seconds):</strong> Support the board clear of the magnets and pouch. Fit one P-2 trolley at each end using H-8 through H-10 hardware. Align both trolleys for front-to-back travel. Attach the single P-15 underside pull using two H-17 bolts, H-19 washers, and H-18 nuts. Spin the wheels and check fastener clearance.</li>
+        </ul>
+
+        <h4>Final Assembly (Operations 12&ndash;16)</h4>
+        <ul>
+          <li><strong>10. Connect the lift bases (MVP Operations 12&ndash;13 &mdash; 10 minutes on T7 and T8):</strong> Arrange four P-4 links per side in the lift fixture. Install H-4 link pins, H-5 fixed pivots, and H-6 axle pins with four P-10 rollers, one upper and one lower per side. Check the retainers and free rotation (360 seconds). Mount one H-2 and one H-3 bracket per side with two H-20 sets per bracket. Pin one P-3 actuator between each pair and check clearance (240 seconds).</li>
+          <li><strong>11. Join platform to lifts (MVP Operation 14 &mdash; 180 seconds):</strong> On T9 and T10, align the supported platform with both lift assemblies. Engage the upper rollers in their guides and secure the fixed upper pivots and retainers. Check both rails for equal height and spacing at each end. Trial-fit one H-7 locking pin in each lower guide at matching positions. Verify full engagement while the fixture supports the assembly.</li>
+          <li><strong>12. Mount the power splitter and controls (MVP Operation 15 &mdash; 300 seconds):</strong> On T11, mount enclosure P-19 with four H-21 sets. Install the P-16 control kit and P-17 supply. Route the single P-18 cord through strain relief P-23. Connect each actuator and its feedback lead to the matching controller channel, with a P-21 holder and P-22 fuse in each motor branch. Check terminations against the approved wiring diagram, secure cables clear of moving parts, and close the enclosure.</li>
+          <li><strong>13. Install the captive tool-holder board and rail stops (MVP Operation 16 &mdash; 120 seconds):</strong> Fit the rear P-13 end caps/stops, then support the empty board with the magnetic face down. Enter both trolleys together from the front, slide the board inward, and permanently secure the front P-13 end caps/stops so the board remains captive during end-user operation. Check for binding and unequal contact at the ends. The pilot must demonstrate positive trolley retention before this end treatment can be released.</li>
+        </ul>
+
+        <h3>Final Inspection, Safety, and Packaging</h3>
+        <p>
+          <strong>14. Inspect the completed LiftTable (MVP Operation 17 &mdash; 480 seconds / 8 minutes):</strong>
+          Lock the casters on the level test fixture, keep everyone outside the drop zone, and record
+          the following results against the unit identifier:
+        </p>
+        <ul>
+          <li><strong>Board travel and retention:</strong> Move the empty board through its full travel. Verify both trolleys stay engaged and both ends positively retain the board. Hold any unit that binds or releases a trolley.</li>
+          <li><strong>Fasteners and tool storage:</strong> Inspect joint markings and pin retainers. Check 32 magnet screws, four pouch washers against the fabric, and both pull fasteners. With a catch surface below the board, perform the approved tool-retention test from outside the drop zone.</li>
+          <li><strong>Lift, caster, and electrical operation:</strong> Inspect the cord, strain relief, wiring, and fuse selection. With the mechanism supported, disengage the manual pins before powered travel. Check simultaneous travel, side-to-side height difference, cable clearance, and stopping response using the prescribed test load. Verify both locks engage at matching positions and test all eight caster brakes. Return the assembly to the lowered position under the test procedure.</li>
+        </ul>
+        <p>
+          Keep hands clear of the scissor arms and trolley entrances. Keep personnel out from beneath
+          the board during testing. Before servicing a lift, lower it, isolate power, and restrain any
+          raised component against descent under the facility&rsquo;s hazardous-energy procedure
+          (OSHA).
+        </p>
+        <p>
+          <strong>15. Package the inspected unit (MVP Operation 18 &mdash; 120 seconds):</strong>
+          After inspection sign-off, disconnect and secure the cord. Restrain the empty board against
+          movement, protect the finish, and pack the unit, locking pins, remote, and instructions
+          together.
+        </p>
+
+        <h3>Estimated Assembly Time</h3>
+        <p>
+          The LiftTable cost model assigns 10 minutes each to platform and guide preparation, rail and
+          base fitting, lift assembly, and final assembly. The board requires 9 minutes on a separate
+          bench. Because that work finishes before board installation, Operations 6&ndash;16 take 40
+          minutes elapsed and contain 49 minutes of station work. Inspection takes 8 minutes and
+          packaging takes 2 minutes, bringing the elapsed time from platform drilling to a packed
+          unit to 50 minutes.
+        </p>
+
+        <h3>Disassembly, Repair, and End-of-Life Handling</h3>
+        <p>
+          For maintenance or factory repair only: with tools removed, the unit lowered, casters
+          locked, and power isolated, support the board, remove the front retainers, and withdraw
+          both trolleys together. Replace magnets, pouch, pull, or trolleys individually on a bench.
+          Support the platform independently before servicing a pin, roller, or actuator. Repeat the
+          affected alignment, retention, electrical, and motion tests after repair. At retirement,
+          separate steel and aluminum for recycling, send the actuators and electronics to a suitable
+          recycler, and dispose of nonrecyclable plastics and fabric through the local waste stream.
+        </p>
+      </section>
+
+      <!-- (5) Production Bill of Materials -->
+      <section class="content-section" id="production-bill-of-materials">
+        <h2>(5) Production Bill of Materials</h2>
+        <p>
+          The production BOM in the LiftTable cost model contains 23 component lines and 22 hardware
+          lines. Materials cost an estimated $272.04 per LiftTable, including tax and inbound
+          freight. Seven component lines cover fabricated items. The remainder includes the
+          actuators, feedback controls, power supply, carriage hardware, casters and tool storage.
+          The purchased quantity includes cut losses and rounding to whole stock. The finished
+          quantity records what goes into one product. Supplier identifiers refer to purchased stock
+          or components where available.
+        </p>
+
+        <div class="d5-sheet-wrap">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTHwFEZoNOjeLcBN7uNbSDc85jar7VyCMUJ2QQ00L-t3OWk1DOKo1c6z8rcXW_rYg/pubhtml?widget=true&amp;headers=false"
+            title="LiftTable Production Bill of Materials and Cost Model"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <p>
+          The itemized materials table lists the fabrication and purchasing details for the MVP. The
+          exploded view key cross-references the drawing callouts to the production part numbers.
+        </p>
+        <p>
+          The team expects to source most components from China and assumes eight weeks from order to
+          receipt for stocked parts. Freightos estimates 19&ndash;47 days door to door for full ocean
+          containers and 22&ndash;50 days for shared containers. At the high end, only six to nine
+          days remain for supplier preparation. The P-6 supplier, Shandong Huazhu, lists a 30%
+          deposit. The team would need to negotiate the 30&ndash;60 days of supplier credit assumed
+          in the cash forecast or fund that deposit before sales begin.
+        </p>
+      </section>
+
+      <!-- (6) Process Flow, Capital Equipment, and Floor Plan -->
+      <section class="content-section" id="process-flow-equipment-floor-plan">
+        <h2>(6) Process Flow, Capital Equipment, and Floor Plan</h2>
+
+        <h3>Production flow and material movement</h3>
+        <p>
+          At receiving, operators separate plate from long stock and group purchased parts by lot.
+          Four waterjets cut aluminum links, base blanks, tool boards and upper platforms. In
+          parallel, the saw cuts the rails, roller guides and stop blanks. The base blanks go to the
+          CNC router. The tool board goes to drill press 1 and then to the booth for black paint.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Manufacturing Process Flow</h3>
+          <!-- [MANUFACTURING-FLOW] -->
+          <img src="assets/manufacturing-flow.png" alt="LiftTable Manufacturing Process Flow" />
+        </div>
+
+        <p>
+          The operator at drill press 2 prepares the platform and guide holes, then attaches the
+          upper guides while the CNC finishes the base bars. Once the bars arrive, the operator fits
+          the lower guides. The next station installs the rails, casters and stops. At the lift
+          benches, an operator pins the links, rollers and actuators. In parallel, a separate
+          operator equips the painted board. Final assembly joins the lifts to the platform,
+          installs the shared electrical system and inserts the board. Each unit passes through
+          inspection and packing before storage.
+        </p>
+
+        <h3>Capital equipment</h3>
+        <p>
+          The $198,729.64 equipment budget includes four EAAK EK2040 waterjets ($144,000), a VELOX
+          CNC router ($12,100), a metal band saw and two drill presses ($1,128.64), and the paint
+          booth and spray equipment ($25,821). The balance covers 13 worktables ($4,680), powered
+          tools ($1,000) and inspection fixtures ($10,000). The estimate excludes equipment freight
+          and installation and assumes material-handling equipment is available.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Work Area &amp; Station Layout</h3>
+          <!-- [WORK-AREA] -->
+          <img src="assets/work-area.png" alt="LiftTable Work Area Layout" />
+        </div>
+
+        <h3>Preliminary floor plan</h3>
+        <p>
+          The proposed building totals 9,000 ft&sup2;. A 100 &times; 76 ft factory connects to a
+          40 &times; 35 ft office. Of the 7,600 ft&sup2; factory floor, production occupies 5,000
+          ft&sup2;, including four 20 &times; 30 ft waterjet bays and a 20 &times; 35 ft paint
+          area. The saw bay accommodates long stock, and the two drill presses separate the board work
+          from platform preparation.
+        </p>
+        <p>
+          The layout reserves 1,700 ft&sup2; for aisles and clearance. The remaining 900 ft&sup2;
+          covers receiving and sheet stock (400 ft&sup2;), long stock (100 ft&sup2;), packing
+          supplies (100 ft&sup2;) and finished units (300 ft&sup2;). Tables T1&ndash;T6 support
+          drilling, platform preparation, rail and base fitting, and board assembly. T7&ndash;T11
+          serve the lift and final assembly areas. Inspection and packing share a bench near finished
+          storage.
+        </p>
+
+        <div class="d5-embed-card">
+          <h3>Facility Space Allocation</h3>
+          <!-- [SPACE] -->
+          <img src="assets/space.png" alt="LiftTable Preliminary Floor Plan Space" />
+        </div>
+
+        <h3>Production capacity and staffing assumptions</h3>
+        <p>
+          One kit takes an estimated 87 minutes 50 seconds from the start of cutting to a packed
+          LiftTable. The longest sequence includes 37 minutes 50 seconds of waterjet work, 40 minutes
+          of assembly, and 10 minutes of inspection and packing. Sawing, milling and board
+          preparation run in parallel. The assembly operator fits the upper guides while the bases
+          finish machining. The model leaves 14 minutes between board completion and installation. A
+          longer paint-drying delay would require a supply of cured boards between stations or
+          increase the elapsed time.
+        </p>
+        <p>
+          Six operators cover fabrication, including two who each tend two jets. Six more cover
+          platform and guide assembly, rail and base fitting, board assembly, lift assembly, final
+          assembly, and inspection with packing. Once the line is running, several stations reach 600
+          seconds per unit, limiting output to six units per operating hour. At 85% uptime, the
+          model projects that a single nine-hour shift over 250 days would yield 11,475 units against
+          a target of 11,300, or 2,825 per quarter.
+        </p>
+        <p>
+          The LiftTable cost model and financial forecast include the operation times, equipment
+          estimates and floor allocations.
+        </p>
+
+        <h3>Quality Control and Inspection</h3>
+        <p>
+          The inspection plan follows three load paths. The tools must stay on the board, the board
+          must remain captive in both rails, and both lift mechanisms must support the platform at
+          the selected height. Each station checks its own interfaces before transferring the assembly
+          so a misplaced hole or binding roller can be corrected before final testing.
+        </p>
+        <ul>
+          <li><strong>Receiving and fabrication.</strong> Verify stock thickness, profile and material against the purchase order. Check actuator and controller part numbers together, inspect cables and confirm caster stem fit. At each setup change, check a first article for link bore fit, base pivot centers, guide length and rail end squareness. Gauge the board&rsquo;s trolley pattern before painting. Hold the lot if a pin requires force or a reference trolley binds.</li>
+          <li><strong>Subassembly and final fit.</strong> Check platform flatness, guide alignment, rail spacing and height at both ends. Check four link-pin retainers per side, all fixed pivots and roller axles, and both actuator bracket pairs. The rollers must travel freely and both guide pins must engage at corresponding positions. At T6, verify two screws per magnet, four washers against the pouch fabric and clearance around the trolley wheels.</li>
+          <li><strong>Final inspection on every unit.</strong> The plan allows 8 minutes per LiftTable for a functional test immediately before packing. Record board travel and retention, height difference between sides under the test load, stopping response, lock engagement, caster holding and cable clearance. Treat the electronic feedback and manual pins as separate checks. A continuous height match during motion does not establish that the unit can hold a load after power loss. Validate failure behavior during design testing.</li>
+          <li><strong>Failed inspections and traceability.</strong> Record the unit identifier, component lots, failed check, repair and retest result. Quarantine failed units outside the packing route. If a fixture has shifted or a supplier lot is suspect, hold production since the last passing check and inspect affected units before release.</li>
+        </ul>
+
+        <h3>Workshop Safety Considerations</h3>
+        <p>
+          <strong>Receiving and cutting.</strong> Support long profiles on both sides of the saw, clamp
+          the work and keep the feed path out of the aisle. Use suitable handling equipment for sheet
+          stock. Keep guards in place and wear eye protection.<sup>1&ndash;3</sup> At the waterjets,
+          keep clear of the cutting head and never reach into the cutting area while pressurized.
+          Isolate the machine and relieve stored pressure before service.<sup>8</sup> A suspected
+          high-pressure injection injury requires immediate medical attention, even if the wound
+          appears small.<sup>9</sup>
+        </p>
+        <p>
+          <strong>Drilling and deburring.</strong> Clamp the tool board against its indexing stops at
+          T1. At T2, secure narrow channels and the aluminum platform so they cannot spin or lift if
+          the bit catches. Keep loose clothing, hair and gloves clear of rotating parts. Wait for the
+          spindle to stop before indexing the work, changing bits or clearing chips. Remove chips with
+          a brush and deburr the holes and edges before transfer.<sup>4</sup>
+        </p>
+        <p>
+          <strong>Painting.</strong> Apply the black coating inside the paint booth with exhaust
+          ventilation running during spraying and while vapors remain. Keep ignition sources clear of
+          the spray area, close paint and solvent containers between uses, and place
+          coating-contaminated wipes in the designated covered waste container. Use the
+          coating&rsquo;s safety data sheet and the workplace exposure assessment to select gloves,
+          eye protection, and any required respiratory protection.<sup>5&ndash;7</sup>
+        </p>
+        <p>
+          <strong>Assembly and material movement.</strong> Support the platform in a fixture before
+          aligning the pivots. Keep fingers out of link joints and roller tracks. Fit magnets one at
+          a time, away from loose steel hardware. Support the board as both trolleys enter the rails
+          and keep hands clear of the openings. Keep cords, packaging, parts and carts out of the
+          marked aisles.<sup>1</sup>
+        </p>
+        <p>
+          <strong>Powered inspection and rework.</strong> Assign one operator to the controls. Clear
+          the scissor mechanisms, secure the casters and keep everyone outside the drop zone during
+          load and retention tests. If either side lags, a pin binds or a cable snags, stop the test.
+          Before anyone enters the mechanism for rework, follow the facility&rsquo;s
+          hazardous-energy procedure, isolate and verify power loss, and block raised components
+          independently against descent.<sup>8</sup>
+        </p>
+
+        <h3>References</h3>
+        <ol class="d5-refs">
+          <li>Occupational Safety and Health Administration (OSHA). Handling materials&mdash;general, 29 CFR &sect; 1910.176(a). OSHA standard.</li>
+          <li>OSHA. General requirements for all machines, 29 CFR &sect; 1910.212(a). OSHA standard.</li>
+          <li>OSHA. Eye and face protection, 29 CFR &sect; 1910.133(a). OSHA standard.</li>
+          <li>Canadian Centre for Occupational Health and Safety. Metalworking Machines &ndash; Drill Presses. Drill press safety guidance.</li>
+          <li>OSHA. Spray finishing using flammable and combustible materials, 29 CFR &sect; 1910.107(c)&ndash;(g). OSHA standard.</li>
+          <li>OSHA. Hazard communication, 29 CFR &sect; 1910.1200(g), Safety Data Sheets. OSHA standard.</li>
+          <li>OSHA. Respiratory protection, 29 CFR &sect; 1910.134(d), Selection of Respirators. OSHA standard.</li>
+          <li>OSHA. The control of hazardous energy (lockout/tagout), 29 CFR &sect; 1910.147(d), Application of Control. OSHA standard.</li>
+          <li>OMAX. ProtoMAX. Important Safety Information. Manufacturer guidance.</li>
+        </ol>
+      </section>
+
+      <!-- (7) Conclusion -->
+      <section class="content-section" id="conclusion">
+        <h2>(7) Conclusion</h2>
+
+        <h3>Manufacturing Feasibility and Work Before Launch</h3>
+        <p>
+          The model supports a production pilot before a full equipment order. At 85% uptime the line
+          has an estimated capacity of 11,475 units, just 175 above demand. At least 98.5% of that
+          capacity must yield saleable units. The board press and five shared stations each use the
+          full 10-minute cycle. Meeting the schedule depends on repeating those times while
+          performing every inspection and keeping the four waterjets available.
+        </p>
+
+        <h3>Supply and cost</h3>
+        <p>
+          The plant needs 22,600 actuators and 11,300 compatible controller kits annually. Together
+          they account for $70.27 of the $272.04 delivered material cost per product, about 26%.
+          The control price is a volume target. Obtain written prices and delivery dates for the
+          exact feedback configuration, including replacement availability. A $1 change per actuator
+          changes annual purchasing by $22,600 before freight and tax, or $26,216 delivered. Test
+          the selected stroke and force over the full lift geometry before placing a volume order.
+        </p>
+
+        <h3>Quality and yield</h3>
+        <p>
+          The cut plan covers exactly 11,300 sets of rails, guides and lower supports. A single
+          rejected base blank would leave one unit short unless another blank could be sourced. The
+          pilot should record usable parts by stock type, losses at each station, rework minutes and
+          final acceptance. Use those results to revise order quantities by material. A surplus of
+          tool boards cannot make up for a shortage of links.
+        </p>
+
+        <h3>Opportunities to simplify production</h3>
+        <p>
+          The four waterjets represent about 72% of equipment spending and $26.22 of the $77.27
+          conversion cost per unit. Compare supplier-cut kits with in-house cutting at the same
+          tolerances, delivery frequency and inspection requirements. On the floor, trial an indexed
+          board fixture, pre-sort hardware by station and standardize fasteners where loads permit.
+          Timing the full line will show whether these changes reduce waiting at the other 10-minute
+          stations.
+        </p>
+
+        <h3>Work before launch</h3>
+        <p>
+          Build a pilot lot with the proposed materials, fixtures and staffing. Measure drying time,
+          work between stations, full-cycle output and inspection time over successive units. Before
+          release, verify platform stiffness and guide attachment strength, actuator capacity near the
+          closed position, synchronized travel under uneven loads, independent lock retention,
+          trolley containment and stability with the board extended. Test loss of power and feedback
+          with the mechanism supported and personnel clear. Use the results to set operating limits,
+          inspection criteria and production work instructions. Update costs, yield and capacity with
+          the pilot results before deciding whether to invest in the full line.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
