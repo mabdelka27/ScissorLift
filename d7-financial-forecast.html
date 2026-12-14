@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D7 — Financial Forecast</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d7-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .d7-metric-box {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d7-metric-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .d7-metric-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .d7-metric-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    .d7-embed-card {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d7-embed-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d7-embed-card img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a class="active" href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D7</div>
+      <h1>Financial Forecast</h1>
+      <p class="lead">
+        Five-year discounted cash-flow analysis, pro-forma cash balances, working-capital exposure,
+        base-case assumptions, sensitivity cases, and commercial launch recommendations for LiftTable.
+      </p>
+
+      <section class="content-section" id="discounted-cash-flow">
+        <h2>1. Discounted Cash-Flow Analysis</h2>
+        <p>
+          The LiftTable financial model projects a five-year net present value of $1,335,484 at a
+          10% discount rate and an internal rate of return of 91.4%. These returns require 11,300
+          units at $450 each in every operating year from 2027 through 2031. The forecast uses the
+          production design with a solid 3/16-inch aluminum upper plate and in-house scissor
+          fabrication. Customer demand and plate performance are the two main questions for the
+          pilot.
+        </p>
+
+        <div class="d7-metrics-grid">
+          <div class="d7-metric-box">
+            <div class="d7-metric-label">5-Year NPV (10% Rate)</div>
+            <div class="d7-metric-value">$1,335,484</div>
+            <div class="d7-metric-sub">IRR: 91.4% (2027&ndash;2031)</div>
+          </div>
+          <div class="d7-metric-box">
+            <div class="d7-metric-label">Annual Revenue / EBITDA</div>
+            <div class="d7-metric-value">$5.085M / $658,983</div>
+            <div class="d7-metric-sub">11,300 units @ $450/unit</div>
+          </div>
+          <div class="d7-metric-box">
+            <div class="d7-metric-label">Initial Outflow (2026)</div>
+            <div class="d7-metric-value">$512,945.64</div>
+            <div class="d7-metric-sub">2027 CF: $486,299</div>
+          </div>
+          <div class="d7-metric-box">
+            <div class="d7-metric-label">Simple / Discounted Payback</div>
+            <div class="d7-metric-value">~12.7 / ~14.1 mos</div>
+            <div class="d7-metric-sub">Simple payback in Q1 2028</div>
+          </div>
+        </div>
+
+        <h3>Sales and operating costs</h3>
+        <p>
+          Annual revenue reaches $5,085,000 at the target volume. The cost model allocates
+          $4,073,729 to the product and $352,288 to selling, general and administrative expenses.
+          For volume analysis, the same budget divides into $288.70 of variable costs per unit and
+          $1,163,744 of annual fixed costs. These are two views of the same spending. Annual
+          earnings before interest, taxes, depreciation and amortization (EBITDA) total $658,983.
+        </p>
+
+        <div class="d7-embed-card">
+          <h3>Sales and Operating Costs</h3>
+          <!-- [INSERT SALE-OP] -->
+          <img src="assets/sale-op.png" alt="LiftTable Sales and Operating Costs" />
+        </div>
+
+        <div class="d7-embed-card">
+          <h3>Annual Operating Breakdown</h3>
+          <!-- [INSERT AN-OP] -->
+          <img src="assets/an-op.png" alt="LiftTable Annual Operating Analysis" />
+        </div>
+
+        <h3>Investment and annual cash flow</h3>
+        <p>
+          The 2026 cash outlay includes $198,729.64 for equipment, $50,000 for trials and launch and
+          $264,216 for three quarters of preproduction SG&amp;A. The model leases the facility and
+          assumes no property purchase. These costs bring the initial project outflow to
+          $512,945.64. The schedule includes Q1 through Q3 2026, omits Q4 2026 and starts
+          production in January 2027.
+        </p>
+        <p>
+          The model applies a 27% tax assumption and uses the equipment schedules under the Modified
+          Accelerated Cost Recovery System (MACRS) to calculate annual depreciation tax savings. In
+          2027, EBITDA less $177,925 of tax before depreciation plus $5,242 of tax savings produces
+          $486,299 of project cash flow. The DCF excludes borrowing and debt service so the return
+          measures the project independently of how it is funded.
+        </p>
+
+        <div class="d7-embed-card">
+          <h3>Annual Project Cash Flow</h3>
+          <!-- [INSERT AN-CASHFLOW] -->
+          <img src="assets/an-cashflow.png" alt="LiftTable Annual Cash Flow" />
+        </div>
+
+        <h3>Returns and break-even timing</h3>
+        <p>
+          We use 10% as the required annual return. The team raised the workbook&rsquo;s 7.7%
+          benchmark to reflect uncertain demand, supplier pricing and production yield. The five-year
+          forecast discounts each year&rsquo;s project cash flow and deducts the initial investment
+          once. It assumes no terminal proceeds.
+        </p>
+        <p>
+          At the end of 2027, the project has recovered all but $26,646 of its initial outlay. At
+          the 2028 cash generation rate, this takes another 0.65 month. Simple payback falls in Q1
+          2028, about 12.65 months after production starts. Discounted payback takes about 14.1
+          months. The timing assumes cash accrues evenly within each operating year.
+        </p>
+
+        <div class="d7-embed-card">
+          <h3>Investment &amp; Project Returns</h3>
+          <!-- [INSERT INVEST-PROJ] -->
+          <img src="assets/invest-proj.png" alt="LiftTable Investment and Project Returns" />
+        </div>
+
+        <div class="d7-embed-card">
+          <h3>Cumulative Project Cash Flow</h3>
+          <!-- [INSERT CUM-PROJ] -->
+          <img src="assets/cum-proj.png" alt="LiftTable Cumulative Project Cash Flow" />
+        </div>
+
+        <p>
+          The high percentage return reflects annual cash flows near $490,000 against a $512,946
+          initial project outlay. It does not measure the return on the full $1.5 million funding
+          package. The working capital held for supplier bills and the loan repayment schedule appear
+          in the cash analysis below.
+        </p>
+      </section>
+
+      <section class="content-section" id="pro-forma-cash-balance">
+        <h2>2. Pro-Forma &amp; Cash Balance</h2>
+        <p>
+          The quarterly pro forma covers three preproduction quarters and 12 operating quarters
+          through 2029. With $1.5 million of initial funding, all 15 quarter-end balances are
+          positive. The lowest is $882,138 in Q3 2026. Cash rises to $1,245,913 at the end of 2027,
+          $1,612,301 in 2028 and $1,975,094 in 2029.
+        </p>
+
+        <h3>Operating performance</h3>
+        <p>
+          Each operating quarter assumes 2,825 sales and $1,271,250 in receipts. The model charges
+          $1,018,432 for product costs, leaving $252,818 before SG&amp;A. Deducting $88,072 of
+          SG&amp;A leaves $164,746 before depreciation, interest and tax. Annual book depreciation
+          of $18,784 puts 2027 operating profit near $640,199. Loan payments and cash income taxes
+          reduce the first quarter&rsquo;s net cash inflow to $91,076.
+        </p>
+
+        <div class="d7-embed-card">
+          <h3>Annual Pro-Forma Summary</h3>
+          <!-- [INSERT ANNUAL-PRO] -->
+          <img src="assets/annual-pro.png" alt="LiftTable Annual Pro-Forma Summary" />
+        </div>
+
+        <h3>Funding requirement and timing</h3>
+        <p>
+          The plan combines $500,000 from the founders and contributors with a $1 million, ten-year
+          loan at an assumed 7%. Quarterly payments are $34,972. Equipment, launch expenses, SG&amp;A
+          and three debt payments use $617,862 before production. With the loan held constant, the
+          tighter 30-day case requires $1,374,286 total, including $374,286 in equity. The team
+          would retain the planned funding to cover timing risk.
+        </p>
+
+        <div class="d7-embed-card">
+          <h3>Quarter-End Cash Balances</h3>
+          <!-- [INSERT QUARTER-END] -->
+          <img src="assets/quarter-end.png" alt="LiftTable Quarter-End Cash Balances" />
+        </div>
+
+        <h3>Cash-flow exposure and mitigation</h3>
+        <p>
+          January 2027 creates the greatest cash exposure. The model reserves $411,655 of
+          non-material quarterly payments immediately, leaving $470,483 available against a January
+          1 materials invoice of $768,519. Closing the $298,036 gap takes 663 paid orders at $450.
+          With even sales and payment at checkout, the company collects $423,750 by day 30, leaving
+          $125,714 after paying the invoice. A 60-day term lowers minimum startup funding to
+          $1,029,517.
+        </p>
+        <p>
+          This plan uses supplier credit to limit additional borrowing. It only works if sale
+          proceeds clear before invoices fall due. The platform supplier lists a 30% deposit. Before
+          ordering, negotiate written payment terms, staged deliveries and annual pricing. Update the
+          cash schedule for any deposits, test slower collections and arrange a standby credit line
+          if confirmed terms leave a gap. Track paid orders and available cash weekly during launch.
+        </p>
+      </section>
+
+      <section class="content-section" id="assumptions-and-alternatives">
+        <h2>3. Assumptions &amp; Alternatives</h2>
+        <p>
+          The forecast is a full-production scenario. Its most important assumptions are the
+          delivered price customers accept, the cost and performance of the new platform, and the
+          number of finished units the plant can ship. The pilot gives the team a way to test each
+          before buying the full equipment package.
+        </p>
+
+        <h3>Base-case assumptions</h3>
+        <h4>Sales volume, market share, and production ramp-up</h4>
+        <p>
+          The model starts at 2,825 units per quarter in January 2027 and holds sales flat for five
+          years. That requires annual sales equal to about 0.16% of the estimated national segment.
+          There is no gradual ramp or inventory build in the model. One shift produces an estimated
+          11,475 units at 85% uptime, so meeting demand requires 98.5% of the available capacity.
+          Slower sales spread fixed costs over fewer units, while poorer yield can prevent shipments
+          even when orders are available.
+        </p>
+
+        <h4>Selling price, unit cost, and labor</h4>
+        <p>
+          The $450 direct price excludes outbound shipping. The $360.51 cost assumes annual purchase
+          tiers, a 3/16-inch solid platform and 12 workers on a nine-hour shift. Operator rates range
+          from $17.48 to $19.09 per hour. The model adds benefits and station overhead, including
+          consumables, maintenance and idle time. Annual SG&amp;A includes 3.5 salaried equivalents,
+          benefits and outside bookkeeping. The team needs firm component quotes and a timed pilot
+          run to support these estimates.
+        </p>
+
+        <h4>Capital, financing, taxes, and product life</h4>
+        <p>
+          The equipment budget includes four waterjets at $36,000 each. The DCF uses five operating
+          years as the investment horizon. Actual service life depends on wear, repair and parts
+          availability. The forecast takes no resale credit and uses the workbook&rsquo;s
+          depreciation schedules, a 27% tax assumption and a 10% required return. The 7% loan rate
+          determines debt service in the pro forma. The omitted quarter carries no extra interest or
+          SG&amp;A in this planning scenario.
+        </p>
+
+        <h3>Sensitivity analysis</h3>
+        <p>
+          The sensitivity analysis varies selling price and delivered material cost while holding
+          volume, financing and the production plan constant. A 10% price cut to $405 reduces NPV to
+          negative $71,675 and IRR to 4.4%. The project recovers its initial outlay after 52.8 months
+          but misses the required return. At $495, NPV rises to $2.74 million if sales hold. The
+          customer trial must test how many orders the higher price would actually retain.
+        </p>
+
+        <div class="d7-embed-card">
+          <h3>Selling Price Sensitivity</h3>
+          <!-- [INSERT SENSITIVITY-SELL] -->
+          <img src="assets/sensitivity-sell.png" alt="LiftTable Selling Price Sensitivity" />
+        </div>
+
+        <p>
+          A 10% increase in material prices adds $27.20 per unit. NPV falls to $484,802, IRR to
+          42.6% and payback moves to 23.3 months. At a 20% increase the project fails to pay back
+          within five years. The &frac12;-inch platform alone adds $53.88 per unit, close to that
+          $54.41 material-cost shock. A &frac14;-inch plate would add $10.78, making it the next
+          design to test if the thinner plate flexes excessively.
+        </p>
+        <p>
+          At $405 with materials up 10%, the plan loses about $13.89 per unit before depreciation,
+          interest and tax. NPV falls to negative $1.11 million and the initial outlay is never
+          recovered within the forecast. Cash remains positive at $288,512 in Q4 2028 because of
+          the initial funding. That balance would mask a business consuming cash each quarter.
+        </p>
+      </section>
+
+      <section class="content-section" id="conclusion">
+        <h2>4. Conclusion</h2>
+
+        <h3>Financial Forecast Conclusion</h3>
+        <p>
+          We recommend a pilot before commercial production. The base case clears the 10% return
+          requirement and produces an estimated 13.0% EBITDA margin. Those results are attractive
+          only if the thinner platform passes, customers buy at the delivered price and the plant
+          meets its output and quality targets.
+        </p>
+        <p>
+          The proposed funding package is $1.5 million. The highest modeled minimum is $1,374,286
+          with 30-day supplier terms. The project recovers its initial investment in Q1 2028 and
+          generates $1.34 million of net present value with a 91.4% internal rate of return. The
+          quarterly cash balance returns above its original $1.5 million in Q3 2028 after debt
+          service and tax.
+        </p>
+
+        <h3>Assumptions with the greatest effect</h3>
+        <p>
+          A $45 price cut erases the project&rsquo;s positive NPV at unchanged volume. Thicker stock
+          or more expensive actuators can have a similar effect. Test the retail price with real
+          orders, secure quotes at the volumes the team can commit to and record yield and rework on
+          a representative build. Any change in the plate must also pass the rail-alignment and load
+          tests.
+        </p>
+
+        <h3>Timing and risk reduction</h3>
+        <p>
+          The first materials payment in Q1 2027 leaves the smallest short-term cushion. Before
+          committing the full investment, require signed supplier terms, a cash plan based on actual
+          deposits and evidence that customers will pay promptly. If those conditions fail, reduce
+          the initial order and repeat the cash analysis before expanding.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
