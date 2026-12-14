@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D4 — Business Investment Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d4-embed-card {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d4-embed-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d4-embed-card img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .d4-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .d4-metric-box {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d4-metric-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .d4-metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .d4-metric-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a class="active" href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D4</div>
+      <h1>Business Investment Analysis</h1>
+      <p class="lead">
+        Staged pilot gate, market and manufacturing assumptions, five-year financial outlook,
+        cost-sensitivity risks, and capital commitment recommendation for LiftTable.
+      </p>
+
+      <section class="content-section" id="investment-overview">
+        <h2>Business Investment Analysis</h2>
+        <p>
+          We recommend a controlled pilot of the production design. The proof of concept showed how
+          a sliding board can bring tools within reach. The pilot must establish whether the new
+          scissor mechanisms safely carry the board, whether customers will pay $450 plus shipping
+          and whether the plant can repeatedly build the product for $360.51. We would commit to
+          full production only after those tests.
+        </p>
+
+        <div class="d4-metrics-grid">
+          <div class="d4-metric-box">
+            <div class="d4-metric-label">Target Price / Unit Cost</div>
+            <div class="d4-metric-value">$450 / $360.51</div>
+            <div class="d4-metric-sub">$89.49 gross unit margin (19.9%)</div>
+          </div>
+          <div class="d4-metric-box">
+            <div class="d4-metric-label">Annual Volume &amp; Revenue</div>
+            <div class="d4-metric-value">11,300 / $5.085M</div>
+            <div class="d4-metric-sub">$658,983 annual EBITDA (5-yr flat)</div>
+          </div>
+          <div class="d4-metric-box">
+            <div class="d4-metric-label">Base NPV (10%) &amp; IRR</div>
+            <div class="d4-metric-value">$1.34M / 91.4%</div>
+            <div class="d4-metric-sub">Simple payback in Q1 2028</div>
+          </div>
+          <div class="d4-metric-box">
+            <div class="d4-metric-label">Recommended Commitment</div>
+            <div class="d4-metric-value">$1.50M</div>
+            <div class="d4-metric-sub">Gated after pilot &amp; validation</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="market-manufacturing-evidence">
+        <h2>Market and Manufacturing Evidence</h2>
+        <p>
+          Of 24 survey respondents, 18 reported losing time when they left their working position and
+          16 reported mixing up parts. We would test the benefit against the trays, pouches and carts
+          customers already use, then measure paid orders at the delivered price. Selling 11,300
+          units annually would require reaching about 0.16% of the estimated U.S. segment each year.
+          The survey establishes the problem more clearly than it establishes willingness to pay.
+        </p>
+        <p>
+          Making the two scissor mechanisms in-house shifts spending from purchased lift assemblies
+          to cutting equipment, labor and quality control. Four waterjets, 12 production workers and
+          one nine-hour shift yield a modeled 11,475 units per year at 85% uptime. Just 175 units
+          separate that estimate from the sales target. A timed pilot run should measure output after
+          scrap, rework, downtime and inspection.
+        </p>
+      </section>
+
+      <section class="content-section" id="financial-outlook">
+        <h2>Financial Outlook</h2>
+        <p>
+          At $450, each sale leaves $89.49 after the model&rsquo;s $360.51 product cost, a 19.9%
+          margin before selling, general and administrative expenses. At 11,300 units, annual
+          revenue would be $5.085 million. After $352,288 of annual SG&amp;A, operating earnings
+          before interest, tax, depreciation and amortization would be $658,983. The forecast holds
+          price and volume constant for five years.
+        </p>
+
+        <div class="d4-embed-card">
+          <h3>Investment Summary</h3>
+          <!-- [INPUT INVEST SUMMARY] -->
+          <p><em>Insert investment summary table or card here.</em></p>
+        </div>
+
+        <p>
+          The project requires $198,730 for equipment, $50,000 for trials and launch, and $264,216
+          for preproduction SG&amp;A. Against that $512,946 outlay, the base case produces a $1.34
+          million net present value at 10%, a 91.4% internal rate of return and simple payback in Q1
+          2028. Cash needs are higher because the business must also service debt and pay suppliers.
+          The tighter 30-day payment case requires $1,374,286 of startup funding.
+        </p>
+      </section>
+
+      <section class="content-section" id="cost-reduction-necessity">
+        <h2>Why Further Cost Reduction Is Necessary</h2>
+        <p>
+          At $405, the same volume produces a negative $71,675 NPV. Even at $450, reaching a 25%
+          product margin would require bringing cost down to $337.50, a $23.01 reduction. The pilot
+          already assumes a 3/16-inch solid platform. If testing requires the &frac12;-inch CAD
+          thickness, delivered cost rises by another $53.88 per unit, leaving about $4.44 per unit
+          after SG&amp;A and before depreciation, interest and tax.
+        </p>
+
+        <div class="d4-embed-card">
+          <h3>Sensitivity &amp; Cost Comparison Chart</h3>
+          <!-- [INSERT HORZ BAR CHART]] -->
+          <img src="assets/horz-bar-chart.png" alt="LiftTable Horizontal Bar Sensitivity Chart" />
+        </div>
+      </section>
+
+      <section class="content-section" id="investment-recommendation">
+        <h2>Investment Recommendation &amp; Stage-Gate Plan</h2>
+        <p>
+          The team recommends an investment of $1.5 million to support production and working capital
+          after a successful pilot because the analysis projects $1.34 million in five-year net
+          present value and payback in Q1 2028. First, authorize controlled trials within the
+          existing $50,000 trials and launch allowance. Release the remaining commitment only after
+          the design passes load and fault tests, paid orders support the price and volume, and
+          written supplier terms and a timed build confirm the cash and capacity assumptions.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
