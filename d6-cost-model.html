@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | D6 — Cost Model</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .d6-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin: 1.2rem 0 1.65rem;
+    }
+
+    .d6-metric-box {
+      padding: 1rem 1.1rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d6-metric-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .d6-metric-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .d6-metric-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
+    }
+
+    .d6-embed-card {
+      margin: 1.25rem 0 1.75rem;
+      padding: 1rem 1.15rem;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .d6-embed-card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: #fbbf24;
+    }
+
+    .d6-embed-card img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .sheet-embed-wrap {
+      margin: 1.25rem 0 1.75rem;
+      padding: 0.75rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .sheet-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      min-width: 720px;
+      height: 540px;
+      border: 0;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Sections by Phase">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Sections by Phase</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase A &mdash; Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase B &mdash; Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase C &mdash; Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Phase D &mdash; Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a class="active" href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Phase D &bull; D6</div>
+      <h1>Cost Model</h1>
+      <p class="lead">
+        Material and component bill of materials, 18-operation manufacturing cost model,
+        non-manufacturing and SG&amp;A expenses, cost summary, and sensitivity/cost-reduction analysis.
+      </p>
+
+      <section class="content-section" id="material-and-component-costs">
+        <h2>1. Material and Component Costs</h2>
+        <p>
+          The production bill of materials in the LiftTable cost model contains 23 component lines
+          and 22 hardware lines. At 11,300 units, the delivered total is $272.04 per LiftTable, or
+          $3.07 million a year. Each line identifies the component, installed and purchased
+          quantities, material, make-or-buy status, supplier and part number where listed, process,
+          price and extended cost. Seven fabricated items use the raw materials cut plan. Supplier
+          listings and negotiated pricing targets are estimates until quoted.
+        </p>
+        <p>
+          The cut plan charges whole sheets and lengths, including edge trim and cut spacing, to
+          the units produced. For example, three 45 &times; 34.20-inch platforms fit each
+          1,170 &times; 2,670 mm sheet. Ordering 3,767 sheets yields 11,301 platforms. At 3/16
+          inch, the allocated stock weighs 13.39 kg per unit. The published 100-tonne price of
+          $1.90 per kg, 6% tax and $0.40 per kg inbound freight give $32.33 delivered. The annual
+          purchase is about 151 tonnes. Buying a quarter at a time at $2.20 per kg would add $4.26
+          per product without an annual pricing agreement.
+        </p>
+
+        <div class="d6-embed-card">
+          <h3>Fabricated Components</h3>
+          <!-- [INSERT COMP-FABR] -->
+          <img src="assets/comp-fabr.png" alt="LiftTable Fabricated Components" />
+        </div>
+
+        <div class="d6-embed-card">
+          <h3>Mounting Hardware</h3>
+          <!-- [INSERT MOUNT-HARD] -->
+          <img src="assets/mount-hard.png" alt="LiftTable Mounting Hardware" />
+        </div>
+
+        <div class="sheet-embed-wrap">
+          <iframe
+            src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTHwFEZoNOjeLcBN7uNbSDc85jar7VyCMUJ2QQ00L-t3OWk1DOKo1c6z8rcXW_rYg/pubhtml?widget=true&amp;headers=false"
+            title="LiftTable Cost Model Spreadsheet"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="content-section" id="manufacturing-costs">
+        <h2>2. Manufacturing Costs</h2>
+        <p>
+          The 18 operations in Manufacturing Costs add $77.27 per finished LiftTable, or about
+          $873,207 annually. The plant requires $198,729.64 of equipment and tooling. This
+          investment enters cash flow at startup. The operation table assigns equipment to the
+          operation that first uses it so shared benches and tools are counted once.
+        </p>
+
+        <div class="d6-embed-card">
+          <h3>Manufacturing Costs Breakdown</h3>
+          <!-- [INSERT MANU-COSTS] -->
+          <img src="assets/manu-costs.png" alt="LiftTable Manufacturing Costs" />
+        </div>
+
+        <p>
+          Operation cost equals the combined hourly labor and overhead rates multiplied by station
+          seconds and divided by 3,600. For example, a drill operator at $18.20 per hour and
+          $12.68 of hourly overhead work on the board for 600 seconds, adding $5.15. Waterjet
+          cutting takes 2,270 machine-seconds per set. Four jets share the work, so the bank&rsquo;s
+          hourly cost applies to 567.5 seconds of output, or $26.22 per product.
+        </p>
+        <p>
+          The staffing budget covers 12 operators for one nine-hour shift. Overhead includes the
+          modeled payroll burden, downtime, maintenance and operating supplies. The cut plan
+          includes trim, spacing and surplus pieces from whole-stock purchases. No separate reject
+          allowance is included. Failed parts, repeat machining or a slower station would increase
+          the cost per accepted unit.
+        </p>
+      </section>
+
+      <section class="content-section" id="non-manufacturing-costs">
+        <h2>3. Non-Manufacturing Costs</h2>
+        <p>
+          Electricity, rent, the online storefront, marketing and business insurance total
+          $126,445.90 per year, or $11.19 per unit. The model puts these costs in its product
+          subtotal. It tracks $352,288 for salaried staff, benefits and administrative services
+          separately as SG&amp;A, equivalent to $31.18 per unit at the sales target. This separation
+          prevents counting administration twice.
+        </p>
+
+        <div class="d6-embed-card">
+          <h3>Non-Manufacturing &amp; SG&amp;A Breakdown</h3>
+          <!-- [INSERT MANU-NONCOST] -->
+          <img src="assets/manu-noncost.png" alt="LiftTable Non-Manufacturing Costs" />
+        </div>
+
+        <p>
+          Customers pay outbound shipping under the direct-sales plan. The model allows two minutes
+          of packing labor in Operation 18 and includes inbound freight in the BOM. It has no
+          separate provision for cartons, sales commissions, warranty service, licensing or
+          compliance testing. Pilot shipments should track packaging, damage, returns and support
+          time, and the team should obtain compliance and insurance quotes before setting a launch
+          price.
+        </p>
+        <p>
+          The insurance allowance is $1,517 per operating year, or approximately $0.13 per
+          LiftTable. It uses Insureon&rsquo;s published benchmark for a manufacturer&rsquo;s
+          business owner&rsquo;s policy, which combines general liability and commercial property
+          coverage. The actual premium will depend on the powered product, annual sales, and
+          coverage limits.
+        </p>
+      </section>
+
+      <section class="content-section" id="cost-model-summary">
+        <h2>4. Cost Model Summary</h2>
+        <p>
+          At 11,300 units, each LiftTable carries $272.04 of materials, $77.27 of manufacturing
+          cost and $11.19 of allocated non-manufacturing expenses. The unrounded amounts total
+          $360.51 per unit, or $4,073,729 per year. With SG&amp;A, annual operating cost reaches
+          $4,426,017, equivalent to $391.68 per unit. A $450 sale leaves $89.49 before SG&amp;A and
+          $58.32 after SG&amp;A, before depreciation, interest and tax.
+        </p>
+
+        <div class="d6-metrics-grid">
+          <div class="d6-metric-box">
+            <div class="d6-metric-label">Materials &amp; BOM</div>
+            <div class="d6-metric-value">$272.04</div>
+            <div class="d6-metric-sub">$3.07M / yr (23 comp + 22 hw)</div>
+          </div>
+          <div class="d6-metric-box">
+            <div class="d6-metric-label">Manufacturing (18 Ops)</div>
+            <div class="d6-metric-value">$77.27</div>
+            <div class="d6-metric-sub">$873,207 / yr ($198,729.64 equip)</div>
+          </div>
+          <div class="d6-metric-box">
+            <div class="d6-metric-label">Non-Mfg Subtotal</div>
+            <div class="d6-metric-value">$11.19</div>
+            <div class="d6-metric-sub">$126,445.90 / yr (excl. SG&amp;A)</div>
+          </div>
+          <div class="d6-metric-box">
+            <div class="d6-metric-label">Product Cost / Full Cost</div>
+            <div class="d6-metric-value">$360.51 / $391.68</div>
+            <div class="d6-metric-sub">+$31.18/unit SG&amp;A ($352,288/yr)</div>
+          </div>
+        </div>
+
+        <div class="d6-embed-card">
+          <h3>Unit Cost Breakdown</h3>
+          <!-- [INSERT UNIT-COST] -->
+          <img src="assets/unit-cost.png" alt="LiftTable Unit Cost Summary" />
+        </div>
+
+        <h3>Major cost drivers and uncertainties</h3>
+        <p>
+          The two feedback actuators and controller cost $70.27 delivered. The controller price
+          depends on volume negotiations. Plate thickness is another major risk. The solid
+          3/16-inch pilot plate costs $32.33, the &frac14;-inch alternative costs $43.11 and the
+          &frac12;-inch CAD plate costs $86.21 at the same stock price. If the pilot fails its
+          deflection or fatigue checks, the thicker design could absorb most of the operating margin.
+          The retained calculations let the team compare alternatives without overstating the savings.
+          For the same alloy, plate bending rigidity scales with thickness cubed. The 3/16-inch
+          plate has about 5.3% of the &frac12;-inch plate&rsquo;s bending rigidity in isolation.
+          The assembled platform also depends on guide support and fastener placement. Test
+          deflection and trolley travel under the same off-center load at each thickness before
+          selecting the lightest acceptable plate.
+        </p>
+
+        <div class="d6-embed-card">
+          <h3>Plate Thickness Sensitivity</h3>
+          <!-- [INSERT PLATE-THICK] -->
+          <img src="assets/plate-thick.png" alt="LiftTable Plate Thickness Comparison" />
+        </div>
+
+        <h3>Effect of production volume</h3>
+        <p>
+          The operating budget includes $1,163,744 of annual fixed costs and $288.70 of variable
+          cost per unit. The latter includes materials and variable operating supplies. With staffing
+          and the plant held constant, reducing sales to 10,000 raises cost including SG&amp;A to
+          $405.07 per unit. At $450, approximately 7,215 sales cover annual cash operating costs.
+          Recovering startup investment takes longer.
+        </p>
+
+        <h3>Opportunities for cost reduction</h3>
+        <p>
+          The first purchasing priority is a written quote for the actuator and controller set. A $1
+          reduction per actuator saves $2.32 per LiftTable including the modeled tax and freight, or
+          $26,216 annually. The next step is to compare outside cutting bids with four in-house jets
+          and time a locating fixture for the 48 board holes. Hitting a 25% product margin at $450
+          requires $23.01 more in savings per unit. Any change to the plate, pins or restraints must
+          pass the same load tests.
+        </p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
