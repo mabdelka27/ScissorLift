@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LiftTable | Final Recommendation</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .rec-verdict-box {
+      margin: 1.25rem 0 1.85rem;
+      padding: 1.5rem 1.65rem;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(20, 23, 29, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+    }
+
+    .rec-verdict-tag {
+      display: inline-block;
+      padding: 0.26rem 0.65rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0b0e14;
+      background: #fbbf24;
+      border-radius: 999px;
+    }
+
+    .rec-verdict-box h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.48rem;
+      color: #f8fafc;
+    }
+
+    .rec-verdict-box p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: #e2e8f0;
+    }
+
+    .rec-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 1.1rem 0 1.85rem;
+    }
+
+    .rec-option-card {
+      padding: 0.95rem 1.05rem;
+      background: rgba(20, 23, 29, 0.72);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      opacity: 0.68;
+    }
+
+    .rec-option-card.selected {
+      opacity: 1;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.55);
+      border-left: 3px solid #f59e0b;
+    }
+
+    .rec-option-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 0.25rem;
+    }
+
+    .rec-option-card.selected .rec-option-num {
+      color: #fbbf24;
+    }
+
+    .rec-option-text {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .rec-table-wrap {
+      margin: 1.15rem 0 1.85rem;
+      overflow-x: auto;
+    }
+
+    .rec-table {
+      min-width: 720px;
+    }
+
+    .rec-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+      vertical-align: top;
+    }
+
+    .rec-table td {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      vertical-align: top;
+    }
+
+    .rec-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .rec-domain-cell strong {
+      color: #fbbf24;
+      display: block;
+    }
+
+    .rec-gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.15rem 0 1.85rem;
+    }
+
+    .rec-gate-card {
+      padding: 1.15rem 1.25rem;
+      background: rgba(20, 23, 29, 0.84);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .rec-gate-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.05rem;
+      color: #fbbf24;
+    }
+
+    .rec-gate-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-gears" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12.5" cy="12.5" r="6" />
+        <circle cx="12.5" cy="12.5" r="2" />
+        <path d="M12.5 4.5v2M12.5 18.5v2M4.5 12.5h2M18.5 12.5h2M6.8 6.8l1.4 1.4M16.8 16.8l1.4 1.4M18.2 6.8l-1.4 1.4M8.2 16.8l-1.4 1.4" />
+        <circle cx="25.5" cy="9.5" r="4" />
+        <circle cx="25.5" cy="9.5" r="1.3" />
+        <path d="M25.5 4v1.5M25.5 13.5V15M20 9.5h1.5M29.5 9.5H31M21.6 5.6l1.1 1.1M28.3 12.3l1.1 1.1M29.4 5.6l-1.1 1.1M22.7 12.3l-1.1 1.1" />
+      </svg>
+      <span>Lift<span>Table</span></span>
+    </a>
+    <nav class="topnav" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a href="3d-explorer.html">3D Explorer</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container doc-layout">
+    <aside class="phase-sidebar" aria-label="Portfolio Navigation">
+      <div class="sidebar-top">
+        <a class="sidebar-back" href="portfolio.html">&larr; Portfolio Overview</a>
+        <div class="sidebar-title">Portfolio Sections</div>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Problem Framing, Market &amp; Product Definition</div>
+        <ul class="sidebar-links">
+          <li><a href="customers-and-benefits.html"><span class="sidebar-code">A1</span><span>Customers and Benefits</span></a></li>
+          <li><a href="market-research.html"><span class="sidebar-code">A2</span><span>Market Research</span></a></li>
+          <li><a href="product-definition.html"><span class="sidebar-code">A3</span><span>Product Definition</span></a></li>
+          <li><a href="competition-analysis.html"><span class="sidebar-code">A4</span><span>Competition Analysis</span></a></li>
+          <li><a href="market-value-proposition.html"><span class="sidebar-code">A5</span><span>Market Value Proposition</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Concept Generation, Selection &amp; Alpha Prototype</div>
+        <ul class="sidebar-links">
+          <li><a href="conceptualization-methods.html"><span class="sidebar-code">B1</span><span>Conceptualization Methods</span></a></li>
+          <li><a href="functional-decomposition.html"><span class="sidebar-code">B2</span><span>Functional Decomposition</span></a></li>
+          <li><a href="concept-tree.html"><span class="sidebar-code">B3</span><span>Concept Tree</span></a></li>
+          <li><a href="top-concepts.html"><span class="sidebar-code">B4</span><span>Top Concepts</span></a></li>
+          <li><a href="downselection.html"><span class="sidebar-code">B5</span><span>Downselection</span></a></li>
+          <li><a href="proposed-concept-alpha-prototype.html"><span class="sidebar-code">B6</span><span>Proposed Concept &amp; Alpha Prototype</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Detailed Design, Prototyping &amp; Validation</div>
+        <ul class="sidebar-links">
+          <li><a href="technical-development-methods.html"><span class="sidebar-code">C1</span><span>Technical Development Methods</span></a></li>
+          <li><a href="fmea.html"><span class="sidebar-code">C2</span><span>Failure Mode and Effects Analysis</span></a></li>
+          <li><a href="parameter-analysis.html"><span class="sidebar-code">C3</span><span>Parameter Analysis</span></a></li>
+          <li><a href="minimum-viable-product.html"><span class="sidebar-code">C4</span><span>Minimum Viable Product</span></a></li>
+          <li><a href="proof-of-concept-prototype.html"><span class="sidebar-code">C5</span><span>Proof-of-Concept Prototype</span></a></li>
+          <li><a href="product-verification-validation.html"><span class="sidebar-code">C6</span><span>Product Verification/Validation</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Business Plan</div>
+        <ul class="sidebar-links">
+          <li><a href="d1-purpose.html"><span class="sidebar-code">D1</span><span>Purpose</span></a></li>
+          <li><a href="d2-business-opportunity.html"><span class="sidebar-code">D2</span><span>Business Opportunity</span></a></li>
+          <li><a href="d3-product-description.html"><span class="sidebar-code">D3</span><span>Product Description</span></a></li>
+          <li><a href="d4-business-investment-analysis.html"><span class="sidebar-code">D4</span><span>Business Investment Analysis</span></a></li>
+          <li><a href="d5-mass-manufacturing.html"><span class="sidebar-code">D5</span><span>Mass Manufacturing</span></a></li>
+          <li><a href="d6-cost-model.html"><span class="sidebar-code">D6</span><span>Cost Model</span></a></li>
+          <li><a href="d7-financial-forecast.html"><span class="sidebar-code">D7</span><span>Financial Forecast</span></a></li>
+          <li><a href="d8-social-impact.html"><span class="sidebar-code">D8</span><span>Social Impact</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-phase">
+        <div class="sidebar-phase-label">Conclusion, Team &amp; Appendix</div>
+        <ul class="sidebar-links">
+          <li><a class="active" href="final-recommendation.html"><span class="sidebar-code">REC</span><span>Final Recommendation</span></a></li>
+          <li><a href="meet-the-team.html"><span class="sidebar-code">TM-01</span><span>Meet the Team</span></a></li>
+          <li><a href="appendix.html"><span class="sidebar-code">APP-02</span><span>Appendix</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div class="eyebrow">Portfolio &amp; Business Plan Conclusion</div>
+      <h1>Final Recommendation</h1>
+      <p class="lead">
+        Objective decision synthesis and cross-disciplinary evidence trace concluding the LiftTable
+        engineering design portfolio and business plan.
+      </p>
+
+      <!-- Selected Decision Option -->
+      <section class="rec-verdict-box" aria-label="Selected Final Recommendation">
+        <span class="rec-verdict-tag">Selected Decision &bull; Option 2</span>
+        <h2>Recommend Continued Development Subject to Specified Technical, Market &amp; Financial Conditions</h2>
+        <p>
+          <strong>We recommend moving forward with LiftTable</strong> into a funded, pre-launch
+          pilot production run rather than halting development or prematurely committing full-scale
+          capital. Across customer discovery, competitive positioning, engineering analysis, and
+          five proof-of-concept verification tests, LiftTable has demonstrated strong product-market
+          fit, sub-2-second one-handed tool retrieval, and high static safety margins. However,
+          releasing capital for full-volume manufacturing equipment ($198.7k) and overseas inventory
+          must be gated on closing the specific MVP hardware, supply-chain, and line-capacity
+          conditions identified in our risk, validation, and manufacturing analyses.
+        </p>
+      </section>
+
+      <!-- Decision Framework Comparison -->
+      <section class="content-section" id="decision-framework">
+        <h2>Decision Framework Evaluation</h2>
+        <p>
+          Evaluating all five portfolio decision pathways against our empirical test data and cost
+          model confirms why <strong>Option 2</strong> is the most rigorous path forward:
+        </p>
+        <div class="rec-options-grid">
+          <div class="rec-option-card">
+            <div class="rec-option-num">Option 1 &bull; Not Selected</div>
+            <div class="rec-option-text"><strong>Unconditional full investment:</strong> Premature before verifying the taller MVP scissor lift, 3/16-in. platform deflection, and 10-minute line cycle time.</div>
+          </div>
+          <div class="rec-option-card selected">
+            <div class="rec-option-num">Option 2 &bull; Selected</div>
+            <div class="rec-option-text"><strong>Proceed subject to conditions:</strong> Fund a controlled pilot lot to verify MVP hardware, supplier pricing, and cycle times before full capital release.</div>
+          </div>
+          <div class="rec-option-card">
+            <div class="rec-option-num">Option 3 &bull; Not Selected</div>
+            <div class="rec-option-text"><strong>Pause for early discovery:</strong> Unnecessary; proof-of-concept testing already met all speed, retention, span, lift, and clearance targets.</div>
+          </div>
+          <div class="rec-option-card">
+            <div class="rec-option-num">Option 4 &bull; Not Selected</div>
+            <div class="rec-option-text"><strong>License / transfer concept:</strong> In-house waterjet and assembly fabrication captures strong unit margins ($272.04 delivered BOM) without surrendering product value.</div>
+          </div>
+          <div class="rec-option-card">
+            <div class="rec-option-num">Option 5 &bull; Not Selected</div>
+            <div class="rec-option-text"><strong>Discontinue product:</strong> Contradicted by validated ergonomic demand, clear competitive whitespace, and viable unit economics.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comprehensive Evidence Matrix -->
+      <section class="content-section" id="supporting-evidence">
+        <h2>Traceable Evidence Supporting the Recommendation</h2>
+        <p>
+          The table below synthesizes the strongest quantitative and qualitative findings across
+          all ten analytical areas of the LiftTable portfolio:
+        </p>
+
+        <div class="table-wrap rec-table-wrap">
+          <table class="rec-table">
+            <thead>
+              <tr>
+                <th>Analytical Domain</th>
+                <th>Key Empirical &amp; Analytical Evidence</th>
+                <th>Implication for Go-Forward Decision</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>1. Customer &amp; Market Research</strong>
+                </td>
+                <td>DIY home auto enthusiasts and independent technicians working on jack-stand vehicles experience repetitive workflow interruptions, neck/shoulder fatigue, and lost fasteners when sliding out to reach floor tool trays.</td>
+                <td>Confirms an urgent, recurring ergonomic pain point among a large, reachable customer base willing to invest in garage productivity gear.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>2. Competitive Analysis</strong>
+                </td>
+                <td>Conventional creepers ($50&ndash;$150) offer mobility without overhead tool access, while two-post automotive lifts ($3,000+) require high ceilings, concrete anchoring, and commercial budgets.</td>
+                <td>Establishes clear white-space positioning for a garage-compatible, mobile overhead tool system at a mid-tier price point.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>3. Product Differentiation</strong>
+                </td>
+                <td>Combines a 12-to-55 in. powered lift stroke (allowing standing-height magnetic tool loading) with a captive 30 &times; 12 in. sliding magnetic board (16 magnets, 25 lb capacity, small-parts pouch) and 8 locking casters.</td>
+                <td>Eliminates the safety and ergonomic burden of lifting or carrying a loaded tool board while keeping tools directly above the chest during supine work.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>4. Engineering Analysis</strong>
+                </td>
+                <td>Dual synchronized 12 V Hall-feedback actuators prevent uneven rail tilt; 6061-T6 aluminum links and a 3/16-in. upper platform balance stiffness with low weight; mechanical lower-guide lock pins provide positive height restraint.</td>
+                <td>Demonstrates a sound mechanical and electrical architecture engineered specifically around load paths, roller alignment, and fail-safe retention.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>5. FMEA Risk Assessment</strong>
+                </td>
+                <td>Identified overhead tool detachment (highest RPN = 216), uneven scissor actuation, trolley derailment, and power-loss descent as top hazards, driving design controls (M3 through-bolted magnets, Hall feedback, rail end stops, and lock pins).</td>
+                <td>Provides clear, prioritized safety gates that must be verified on production-intent hardware prior to human-subject testing or commercial release.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>6. Proof-of-Concept Results</strong>
+                </td>
+                <td>Functional POC prototypes validated supine magnetic tool reach beneath an elevated board, single-magnet overhead dead-weight suspension, polyethylene span bending, and electric scissor-lift actuation and clearance.</td>
+                <td>De-risked core subsystem physics at low cost before committing to custom aluminum plate machining and dual-lift integration.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>7. Validation &amp; Verification</strong>
+                </td>
+                <td>
+                  <strong>Speed:</strong> 1.74 s mean retrieval (&le; 6.0 s target) &amp; 1.53 s replacement (&le; 4.0 s target).<br />
+                  <strong>Usability:</strong> 4.5/5.0 rating with 0 collisions.<br />
+                  <strong>Retention:</strong> 14.2 lb/magnet static hold (SF = 8.96 vs. 25 lb across 16 magnets).<br />
+                  <strong>Span:</strong> &lt; 1/16 in. sag at 50 lb mid-span load (SF = 2.0 on lower-modulus HDPE).<br />
+                  <strong>Lift &amp; Clearance:</strong> 105 lb lift &amp; 3-min hold (SF = 3.0, 0 drift) and ~9.0 in. collapsed height (~10.0 in. spare clearance beneath a 20.0 in. bar).
+                </td>
+                <td>Every quantitative POC test met or exceeded its target criterion, proving baseline feasibility while pinpointing MVP-specific deltas (taller lift stroke, curved chrome tools, and cantilevered board extension).</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>8. Manufacturing Feasibility</strong>
+                </td>
+                <td>A 9,000 ft&sup2; facility with 12 operators on one 9-hour shift (250 days/yr, 85% uptime) yields 11,475 units/yr against 11,300 demand using 4 waterjets, 1 CNC router, saw/drill stations, and a 50-min assembly-to-pack line.</td>
+                <td>Confirms production feasibility with $198,729.64 in equipment, while highlighting a tight 175-unit capacity margin and zero scrap allowance on rails, guides, and bases that require pilot validation.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>9. Cost &amp; Financial Forecasts</strong>
+                </td>
+                <td>Delivered BOM cost is $272.04/unit (including tax and inbound freight) plus $77.27 conversion cost, supporting strong gross margins at retail; actuators and controllers represent $70.27 (26% of BOM), and the upper platform requires a 30% supplier deposit.</td>
+                <td>Demonstrates attractive unit economics and scalable profitability once volume actuator quotes, supplier credit terms, and waterjet vs. outsourced blank trade-offs are locked in.</td>
+              </tr>
+              <tr>
+                <td class="rec-domain-cell">
+                  <strong>10. Social &amp; Environmental Impact</strong>
+                </td>
+                <td>Reduces repetitive neck, shoulder, and lower-back strain for aging DIY mechanics and technicians, lowers barriers to affordable at-home vehicle repair, and relies on recyclable 6061 aluminum and steel with modular bolt-on wear parts.</td>
+                <td>Delivers measurable occupational health, economic accessibility, and end-of-life recyclability benefits alongside commercial returns.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Specified Conditions to Proceed -->
+      <section class="content-section" id="conditions-to-proceed">
+        <h2>Specified Conditions Required Before Full Capital Release</h2>
+        <p>
+          In accordance with <strong>Option 2</strong>, full capital commitment for volume equipment
+          and production inventory is contingent on satisfying three concrete pilot gates:
+        </p>
+
+        <div class="rec-gate-grid">
+          <div class="rec-gate-card">
+            <h3>1. Technical &amp; Safety Conditions</h3>
+            <ul>
+              <li>Verify synchronized Hall-sensor travel and side-to-side rail levelness on the taller MVP scissor lifts under asymmetric tool loads, power loss, and sensor-fault conditions.</li>
+              <li>Validate 3/16-in. upper platform deflection, lower-guide lock-pin shear/engagement strength, positive trolley end-stop retention, and tip stability with the 25 lb board fully extended.</li>
+              <li>Complete pull-off testing with curved, chrome-plated automotive tools and add high-contrast visual zone markings around all 16 magnets.</li>
+            </ul>
+          </div>
+
+          <div class="rec-gate-card">
+            <h3>2. Market &amp; Usability Conditions</h3>
+            <ul>
+              <li>Conduct multi-user supine validation trials (n &ge; 5 across varied arm lengths) on the integrated MVP sliding assembly to confirm &le; 6.0 s retrieval and &le; 4.0 s replacement across all 16 magnet locations.</li>
+              <li>Validate customer conversion and willingness to pay at the target retail price point through pre-order or pilot shop demonstrations prior to scaling inventory.</li>
+            </ul>
+          </div>
+
+          <div class="rec-gate-card">
+            <h3>3. Manufacturing &amp; Financial Conditions</h3>
+            <ul>
+              <li>Build a pilot lot using production fixtures to confirm the 10-minute station cycle time, paint drying buffer, and &ge; 98.5% first-pass yield (and increase raw stock orders to cover scrap).</li>
+              <li>Lock in binding volume pricing and lead times for the 22,600 feedback actuators and 11,300 controllers, compare outsourced vs. in-house waterjet blanks, and negotiate net-30/60 supplier terms to offset the 30% platform deposit.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
