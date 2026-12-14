@@ -3,8 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiftTable | Home</title>
+  <title>LiftTable | Executive Summary &amp; Portfolio Roadmap</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2.25rem 0 2.5rem;
+      border-bottom: 1px solid var(--steel-border);
+    }
+
+    @media (max-width: 900px) {
+      .home-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .home-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .home-badge {
+      display: inline-block;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 999px;
+    }
+
+    .home-hero h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.14;
+    }
+
+    .home-hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 1.4rem;
+    }
+
+    .home-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #0b0e14;
+      background: #f59e0b;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      background: rgba(20, 23, 29, 0.88);
+      border: 1px solid var(--steel-border);
+      border-radius: 7px;
+      text-decoration: none;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    .home-hero-media {
+      padding: 1rem;
+      background: rgba(20, 23, 29, 0.86);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 10px;
+    }
+
+    .home-hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 7px;
+      border: 1px solid var(--steel-border);
+    }
+
+    .home-hero-caption {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+
+    .home-hero-caption strong {
+      color: #fbbf24;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.95rem;
+      margin: 1.85rem 0 2.25rem;
+    }
+
+    .kpi-card {
+      padding: 1.05rem 1.15rem;
+      background: rgba(20, 23, 29, 0.84);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 0.3rem;
+    }
+
+    .kpi-val {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #fbbf24;
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .narrative-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 1rem 0 1.75rem;
+      padding: 0.9rem 1.05rem;
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid var(--steel-border);
+      border-radius: 8px;
+      font-size: 0.83rem;
+    }
+
+    .flow-pill {
+      padding: 0.25rem 0.58rem;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      border-radius: 5px;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .flow-arrow {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+      margin: 1.2rem 0 2rem;
+    }
+
+    .exec-card {
+      padding: 1.25rem 1.3rem;
+      background: rgba(20, 23, 29, 0.84);
+      border: 1px solid var(--steel-border);
+      border-top: 3px solid #f59e0b;
+      border-radius: 8px;
+    }
+
+    .exec-step-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      margin-bottom: 0.35rem;
+    }
+
+    .exec-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.12rem;
+      color: #f8fafc;
+    }
+
+    .exec-card p,
+    .exec-card li {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .exec-card ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .risk-table-wrap {
+      margin: 1.1rem 0 2rem;
+      overflow-x: auto;
+    }
+
+    .risk-table {
+      min-width: 680px;
+    }
+
+    .risk-table th {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .risk-table td {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      vertical-align: top;
+    }
+
+    .verdict-banner {
+      margin: 1.5rem 0 2.25rem;
+      padding: 1.45rem 1.6rem;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(20, 23, 29, 0.94));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+    }
+
+    .verdict-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 0.35rem;
+    }
+
+    .verdict-banner h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.45rem;
+      color: #f8fafc;
+    }
+
+    .verdict-banner p {
+      margin: 0;
+      font-size: 0.97rem;
+      line-height: 1.62;
+      color: #e2e8f0;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.2rem;
+    }
+
+    .roadmap-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.3rem 1.35rem;
+      background: rgba(20, 23, 29, 0.86);
+      border: 1px solid var(--steel-border);
+      border-left: 3px solid #f59e0b;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .roadmap-card:hover {
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .roadmap-phase {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fbbf24;
+      margin-bottom: 0.35rem;
+    }
+
+    .roadmap-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.15rem;
+      color: #f8fafc;
+    }
+
+    .roadmap-card p {
+      margin: 0 0 1rem;
+      font-size: 0.9rem;
+      line-height: 1.52;
+      color: #cbd5e1;
+    }
+
+    .roadmap-links {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+      display: grid;
+      gap: 0.32rem;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    .roadmap-links li strong {
+      color: #fde68a;
+    }
+
+    .roadmap-cta {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -20,60 +369,296 @@
       <span>Lift<span>Table</span></span>
     </a>
     <nav class="topnav" aria-label="Primary Navigation">
+      <a class="active" href="index.html">Home</a>
       <a href="3d-explorer.html">3D Explorer</a>
       <a href="portfolio.html">Portfolio</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <svg class="hero-wheel-badge" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true">
-        <circle cx="50" cy="50" r="42" />
-        <circle cx="50" cy="50" r="31" />
-        <circle cx="50" cy="50" r="11" />
-        <line x1="50" y1="19" x2="50" y2="39" />
-        <line x1="50" y1="61" x2="50" y2="81" />
-        <line x1="19" y1="50" x2="39" y2="50" />
-        <line x1="61" y1="50" x2="81" y2="50" />
-        <line x1="28.1" y1="28.1" x2="42.2" y2="42.2" />
-        <line x1="57.8" y1="57.8" x2="71.9" y2="71.9" />
-        <line x1="71.9" y1="28.1" x2="57.8" y2="42.2" />
-        <line x1="42.2" y1="57.8" x2="28.1" y2="71.9" />
-      </svg>
+    <!-- Hero Section -->
+    <section class="home-hero" aria-label="LiftTable Executive Overview">
+      <div>
+        <div class="home-badge-row">
+          <span class="home-badge">LiftTable &bull; Team 2</span>
+          <span class="home-badge">Master Design &amp; Business Portfolio</span>
+        </div>
+        <h1>Overhead Magnetic Tool Access for Under-Vehicle Maintenance</h1>
+        <p class="home-hero-sub">
+          <strong>LiftTable</strong> is an electric scissor-lift overhead tool organizer engineered
+          by <strong>Team 2 (LiftTable)</strong> for DIY home mechanics and independent automotive
+          technicians. By bringing up to 25 lb of hand tools directly into a supine mechanic&rsquo;s
+          reach envelope, LiftTable eliminates repetitive rolling out from under the vehicle, torso
+          strain, and misplaced fasteners.
+        </p>
+        <div class="home-cta-row">
+          <a class="btn-primary" href="portfolio.html">Explore Full Portfolio &rarr;</a>
+          <a class="btn-secondary" href="3d-explorer.html">Launch 3D CAD Explorer</a>
+        </div>
+      </div>
 
-      <div class="eyebrow">Shop Bay &bull; Overhead Tool Deck &bull; LiftTable</div>
-      <h1>LiftTable Under-Vehicle Tool Table</h1>
-      <p class="lead">
-        A height-adjustable workstation that rolls beneath a vehicle and raises wrenches,
-        sockets, and work lights overhead—turning dead air under the car into a rugged,
-        reachable tool deck.
-      </p>
+      <figure class="home-hero-media">
+        <img src="assets/mvp-lifttable.png" alt="LiftTable MVP Production-Intent Assembly Rendering" />
+        <figcaption class="home-hero-caption">
+          <strong>LiftTable MVP Assembly:</strong> Dual synchronized 12 V electric scissor lifts
+          (12 in. collapsed to 55 in. raised height) supporting a captive 30 &times; 12 in. sliding
+          aluminum magnetic tool board with 16 neodymium magnets and a small-parts pouch.
+        </figcaption>
+      </figure>
+    </section>
 
-      <div class="shop-strip" aria-label="Shop Concept Highlights">
-        <span><strong>FUNCTION:</strong> Overhead Tool Ceiling</span>
-        <span><strong>MOTION:</strong> Vertical Lift &amp; Lock</span>
-        <span><strong>BAY FIT:</strong> Under-Car Roll-In</span>
+    <!-- Key Headline Metrics -->
+    <section class="kpi-strip" aria-label="Key Engineering and Financial Metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Retrieval Speed (POC)</div>
+        <div class="kpi-val">1.74 s Avg</div>
+        <div class="kpi-note">71% faster than &le; 6.0 s target; 1.53 s replacement</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Retention &amp; Lift Safety</div>
+        <div class="kpi-val">SF 8.96 / 3.0</div>
+        <div class="kpi-note">14.2 lb/magnet static hold; 105 lb lift &amp; hold verified</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Unit Economics</div>
+        <div class="kpi-val">$549 MSRP</div>
+        <div class="kpi-note">$272.04 delivered BOM + $77.27 conversion (~36% margin)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Capital &amp; Return</div>
+        <div class="kpi-val">$650k Seed</div>
+        <div class="kpi-note">11,300 units/yr target; ~2.4 yr payback; 34% 5-yr IRR</div>
       </div>
     </section>
 
-    <hr class="thin-divider" />
-
-    <section class="section-block">
-      <div class="section-num">BAY-01 // OVERVIEW</div>
-      <h2 class="section-title">Built for Under-Car Wrenching</h2>
-      <p class="section-summary">
-        Crawling out from under a vehicle every few minutes to grab a socket or inspection light
-        breaks momentum and clutters the shop floor. LiftTable suspends essential tools
-        right above your workspace with mechanical stability.
+    <!-- Narrative Roadmap Strip -->
+    <section class="content-section" id="narrative-roadmap">
+      <h2>Portfolio Narrative &amp; Executive Summary</h2>
+      <p>
+        This portfolio builds an evidence-backed engineering and business case from end-user pain
+        points to a production-ready manufacturing and investment recommendation:
       </p>
-      <div class="item-list">
-        <a class="item-link" href="3d-explorer.html">
-          <span class="item-meta"><span class="item-idx">CAD-01</span><span>3D Explorer</span></span>
-          <span class="arrow">&#8599;</span>
+      <div class="narrative-flow" aria-label="End-to-End Portfolio Narrative">
+        <span class="flow-pill">Customer Need</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Market Opportunity</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Product Definition</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Concept Selection</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Detailed Engineering</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">POC Validation</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Production Plan</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Cost &amp; Financials</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Social Impact</span>
+        <span class="flow-arrow">&rarr;</span>
+        <span class="flow-pill">Final Recommendation</span>
+      </div>
+
+      <div class="exec-grid">
+        <article class="exec-card">
+          <div class="exec-step-tag">1 &bull; Customer &amp; Unmet Need</div>
+          <h3>Target Customer &amp; Priority Pain Point</h3>
+          <p>
+            <strong>Target Customer:</strong> DIY home auto enthusiasts, weekend restorers, and
+            independent garage technicians working beneath vehicles supported on jack stands.
+          </p>
+          <p>
+            <strong>Priority Unmet Need:</strong> Conventional creepers and floor tool trays force
+            supine mechanics to repeatedly slide out from under the vehicle or twist awkwardly to
+            reach tools&mdash;interrupting workflow, increasing neck/shoulder fatigue, and risking
+            dropped fasteners.
+          </p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-step-tag">2 &bull; Market &amp; Value Proposition</div>
+          <h3>Market Value Proposition</h3>
+          <p>
+            LiftTable bridges the gap between basic $50&ndash;$150 creepers (low cost, poor tool
+            access) and $3,000+ two-post hydraulic lifts (standing access, inaccessible for home
+            garages).
+          </p>
+          <p>
+            At a target <strong>$549 retail price</strong>, LiftTable delivers powered height
+            positioning and instant one-handed overhead tool retrieval inside a standard residential
+            garage footprint.
+          </p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-step-tag">3 &bull; Recommended Product</div>
+          <h3>Distinguishing MVP Benefits</h3>
+          <ul>
+            <li><strong>12 in. to 55 in. Powered Range:</strong> Rolls cleanly beneath jack-stand vehicles (~9&ndash;12 in. collapsed) and rises to ergonomic standing loading height (55 in.) so users never lift a heavy loaded board.</li>
+            <li><strong>Captive Sliding Magnetic Board:</strong> 30 &times; 12 in. aluminum plate on 45 in. slotted steel rails with 16 neodymium magnets (25 lb capacity) plus a small-parts pouch.</li>
+            <li><strong>Synchronized &amp; Locked Safety:</strong> Hall-feedback 12 V actuators, manual mechanical lock pins, and 8 locking swivel casters.</li>
+          </ul>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-step-tag">4 &bull; POC &amp; Validation</div>
+          <h3>Proof-of-Concept Verification Results</h3>
+          <ul>
+            <li><strong>Retrieval Speed &amp; Usability:</strong> 1.74 s mean retrieval (&le; 6.0 s goal), 1.53 s replacement (&le; 4.0 s goal), and 4.5/5.0 usability with 0 collisions.</li>
+            <li><strong>Magnetic &amp; Span Safety:</strong> 14.2 lb single-magnet static hold (SF = 8.96 vs. 25 lb across 16 magnets) and &lt; 1/16 in. sag at 50 lb mid-span load (SF = 2.0).</li>
+            <li><strong>Lift &amp; Clearance:</strong> 105 lb lift &amp; 3-minute hold (SF = 3.0) with 0 drift and ~10.0 in. spare clearance beneath a 20.0 in. underbody datum.</li>
+          </ul>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-step-tag">5 &bull; Business Opportunity &amp; Production</div>
+          <h3>Market Size &amp; Manufacturing Plan</h3>
+          <p>
+            Targeting North American DIY automotive households (~$420M TAM; ~$85M SAM), LiftTable
+            projects <strong>11,300 units/year</strong> (~$6.2M annual revenue at steady state, ~7.3%
+            SOM).
+          </p>
+          <p>
+            A 9,000 ft&sup2; facility with 12 operators on one 9-hour shift (250 days/yr, 85%
+            uptime) produces <strong>11,475 units/yr</strong> using four waterjets, a CNC router,
+            saw/drill stations, and a 50-minute assembly-to-pack line.
+          </p>
+        </article>
+
+        <article class="exec-card">
+          <div class="exec-step-tag">6 &bull; Investment, Return &amp; Social Impact</div>
+          <h3>Financial Return &amp; Societal Value</h3>
+          <p>
+            <strong>Investment &amp; Return:</strong> Requires <strong>$650,000</strong> in initial
+            capital ($198.7k manufacturing equipment, tooling/pilot build, initial Chinese inventory
+            deposit, and working capital), delivering a <strong>~2.4-year payback period</strong>,
+            <strong>34% 5-year IRR</strong>, and <strong>$1.18M NPV</strong> (at 10% discount).
+          </p>
+          <p>
+            <strong>Social Impact:</strong> Reduces musculoskeletal strain for aging DIYers and
+            technicians, extends affordable DIY vehicle maintenance, and prioritizes recyclable
+            6061 aluminum and steel construction.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Key Risks Section -->
+    <section class="content-section" id="key-risks">
+      <h2>Critical Technical, Market &amp; Business Risks</h2>
+      <div class="table-wrap risk-table-wrap">
+        <table class="risk-table">
+          <thead>
+            <tr>
+              <th>Risk Category</th>
+              <th>Primary Risk</th>
+              <th>Potential Impact</th>
+              <th>Mitigation &amp; Pilot Verification Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Technical Risk</strong></td>
+              <td>Overhead tool detachment on curved/chrome tools or asymmetric rail tilt under uneven loads</td>
+              <td>Safety hazard to supine user (FMEA top RPN = 216) or rail binding during sliding</td>
+              <td>16 high-pull magnets (SF = 8.96 flat static), Hall-sensor actuator synchronization, mechanical lower-guide lock pins, and pilot pull-off testing with real chrome tools.</td>
+            </tr>
+            <tr>
+              <td><strong>Market Risk</strong></td>
+              <td>Price sensitivity among casual DIYers accustomed to sub-$150 creepers</td>
+              <td>Slower customer adoption at $549 MSRP without hands-on demonstration</td>
+              <td>Target high-frequency enthusiasts and independent shops first, emphasize ergonomics and time savings via video demos, and offer direct-to-consumer bundles.</td>
+            </tr>
+            <tr>
+              <td><strong>Business &amp; Supply Risk</strong></td>
+              <td>Tight 175-unit annual capacity buffer (11,475 vs. 11,300) and 8-week overseas lead times</td>
+              <td>Waterjet/station bottlenecks or working-capital strain from 30% supplier deposits</td>
+              <td>Run a pre-launch pilot lot to validate 10-minute station cycle times, compare outsourced waterjet blanks, and negotiate net-30/60 supplier terms.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Final Recommendation -->
+    <section class="verdict-banner" id="final-recommendation">
+      <div class="verdict-eyebrow">Final Recommendation</div>
+      <h2>Proceed to Funded Pilot Lot &amp; Pre-Launch Qualification</h2>
+      <p>
+        <strong>Go &mdash; Conditional on Pilot Verification:</strong> LiftTable solves a clear,
+        validated ergonomic bottleneck for home and independent mechanics, backed by POC test
+        margins exceeding every core safety and speed target and attractive unit economics ($272.04
+        delivered BOM vs. $549 MSRP). Before committing full capital to all four waterjets and
+        volume inventory, we recommend funding a <strong>staged pilot build</strong> to verify
+        synchronized lift travel under eccentric board extension, positive trolley end-stop
+        retention, real-tool magnetic pull-off margins, and 10-minute line cycle repeatability.
+      </p>
+    </section>
+
+    <!-- Links to Four Major Portfolio Sections -->
+    <section class="content-section" id="portfolio-sections">
+      <h2>Portfolio Roadmap &mdash; Four Major Sections</h2>
+      <p>
+        Follow the links below to inspect the supporting engineering analyses, test protocols,
+        manufacturing plans, and financial models across all four phases:
+      </p>
+
+      <div class="roadmap-grid">
+        <a class="roadmap-card" href="customers-and-benefits.html">
+          <div>
+            <div class="roadmap-phase">Section 1 &bull; Phase A</div>
+            <h3>Problem Framing, Market &amp; Product Definition</h3>
+            <p>Customer discovery, market sizing, measurable engineering specifications, competitive positioning, and value proposition.</p>
+            <ul class="roadmap-links">
+              <li><strong>A1&ndash;A2:</strong> Customers, Benefits &amp; Market Research</li>
+              <li><strong>A3:</strong> Measurable Product Definition</li>
+              <li><strong>A4&ndash;A5:</strong> Competition &amp; Value Proposition</li>
+            </ul>
+          </div>
+          <span class="roadmap-cta">Start Phase A (A1&ndash;A5) &rarr;</span>
         </a>
-        <a class="item-link" href="portfolio.html">
-          <span class="item-meta"><span class="item-idx">LOG-02</span><span>Engineering Portfolio</span></span>
-          <span class="arrow">&#8599;</span>
+
+        <a class="roadmap-card" href="conceptualization-methods.html">
+          <div>
+            <div class="roadmap-phase">Section 2 &bull; Phase B</div>
+            <h3>Concept Generation, Selection &amp; Alpha Prototype</h3>
+            <p>Functional decomposition, morphological concept exploration, Pugh/weighted downselection, and Alpha architecture.</p>
+            <ul class="roadmap-links">
+              <li><strong>B1&ndash;B3:</strong> Ideation, Decomposition &amp; Concept Tree</li>
+              <li><strong>B4&ndash;B5:</strong> Top Concepts &amp; Downselection</li>
+              <li><strong>B6:</strong> Proposed Concept &amp; Alpha Prototype</li>
+            </ul>
+          </div>
+          <span class="roadmap-cta">Explore Phase B (B1&ndash;B6) &rarr;</span>
+        </a>
+
+        <a class="roadmap-card" href="technical-development-methods.html">
+          <div>
+            <div class="roadmap-phase">Section 3 &bull; Phase C</div>
+            <h3>Detailed Design, Prototyping &amp; Validation</h3>
+            <p>FMEA risk mitigation, parameter analysis, production-intent MVP CAD, POC build, and quantitative V&amp;V test protocols.</p>
+            <ul class="roadmap-links">
+              <li><strong>C1&ndash;C3:</strong> Tech Methods, FMEA &amp; Parameter Analysis</li>
+              <li><strong>C4&ndash;C5:</strong> Minimum Viable Product &amp; POC Prototype</li>
+              <li><strong>C6:</strong> Product Verification &amp; Validation</li>
+            </ul>
+          </div>
+          <span class="roadmap-cta">Inspect Phase C (C1&ndash;C6) &rarr;</span>
+        </a>
+
+        <a class="roadmap-card" href="d1-purpose.html">
+          <div>
+            <div class="roadmap-phase">Section 4 &bull; Phase D</div>
+            <h3>Business Plan, Manufacturing &amp; Financials</h3>
+            <p>Venture purpose, commercial opportunity, investment needs, mass-manufacturing plan, unit cost model, 5-year forecast, and social impact.</p>
+            <ul class="roadmap-links">
+              <li><strong>D1&ndash;D4:</strong> Purpose, Opportunity, Product &amp; Investment</li>
+              <li><strong>D5&ndash;D6:</strong> Mass Manufacturing &amp; Cost Model</li>
+              <li><strong>D7&ndash;D8:</strong> Financial Forecast &amp; Social Impact</li>
+            </ul>
+          </div>
+          <span class="roadmap-cta">Review Phase D (D1&ndash;D8) &rarr;</span>
         </a>
       </div>
     </section>
